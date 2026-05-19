@@ -1,0 +1,13 @@
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+node_modules/
+
+# User-generated working files
+work/
+scratch/
+outputs/
+*.local.md

@@ -1,0 +1,42 @@
+# Conference Planning — Project Configuration
+#
+# Claude Code reads this file to track which phase the user is in.
+# Update this file as you progress through the phases.
+
+version: "0.1.0"
+
+event:
+  name: ""              # e.g., "ArchConf 2027"
+  target_attendees: 0   # e.g., 1500
+  open_date: ""         # e.g., "2027-10"
+  is_first_time: true   # true for first-ever events (enables "without historical data" path)
+
+phases:
+  phase_1_axis_definition:
+    status: pending     # pending | in_progress | completed
+    notes: ""
+  phase_2_matrix_a:
+    status: pending
+    notes: ""
+  phase_3_matrix_b:
+    status: pending
+    notes: ""
+  phase_4_core_themes:
+    status: pending
+    notes: ""
+  phase_4_5_internal_validation:
+    status: pending
+    notes: ""
+  phase_4_6_session_theme_structuring:
+    status: pending
+    notes: ""
+  phase_5_speaker_research:
+    status: pending
+    notes: ""
+
+# Customization: skip/adapt phases for your context
+adaptation:
+  use_matrix_a: true      # set false for very small events (<100 attendees)
+  use_matrix_b: true      # set false if you only need top-level themes
+  use_internal_validation: true
+  use_historical_data: false   # true only if you have past event data

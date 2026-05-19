@@ -1,0 +1,59 @@
+# Conference Planning
+
+> A reusable framework for planning software/technical conferences from scratch.
+> Designed for LLM agents (Claude Code, etc.) to act as a planning companion
+> for human organizers.
+
+The repository centers on `CLAUDE.md` (agent instructions), `skills/` (callable
+procedures), and `templates/` (output schemas). The user's actual conference
+data is **never** stored here — only the framework lives in this repo.
+
+## Key files
+
+- [README.md](README.md): Human-facing overview and 30-minute quickstart
+- [CLAUDE.md](CLAUDE.md): Agent instructions for Claude Code
+- [AGENTS.md](AGENTS.md): Agent instructions for non-Claude LLM agents
+- [DESIGN.md](DESIGN.md): Design philosophy (read once)
+- [conference-planning.yml](conference-planning.yml): Project state schema
+
+## Docs
+
+- [docs/overview.md](docs/overview.md): The fundamental question and the framework diagram
+- [docs/getting-started.md](docs/getting-started.md): 30-min walkthrough
+- [docs/flow.md](docs/flow.md): Phase-by-phase flow
+- [docs/glossary.md](docs/glossary.md): Terms (Matrix A/B, P1-P6, etc.)
+- [docs/when-to-use.md](docs/when-to-use.md): When to use vs. skip the framework
+
+## Skills (callable procedures)
+
+Phase skills:
+- [skills/phase-1-axis-definition/skill.md](skills/phase-1-axis-definition/skill.md)
+- [skills/phase-2-matrix-a/skill.md](skills/phase-2-matrix-a/skill.md)
+- [skills/phase-3-matrix-b/skill.md](skills/phase-3-matrix-b/skill.md)
+- [skills/phase-4-core-themes/skill.md](skills/phase-4-core-themes/skill.md)
+- [skills/phase-4-5-internal-validation/skill.md](skills/phase-4-5-internal-validation/skill.md)
+- [skills/phase-4-6-session-theme-structuring/skill.md](skills/phase-4-6-session-theme-structuring/skill.md)
+
+Analysis (no-past-data alternatives):
+- [skills/analysis/matrix-b-genre-aggregation/skill.md](skills/analysis/matrix-b-genre-aggregation/skill.md)
+- [skills/analysis/adjacent-conference-analysis/skill.md](skills/analysis/adjacent-conference-analysis/skill.md)
+
+Validation:
+- [skills/validation/hardgate-evaluation/skill.md](skills/validation/hardgate-evaluation/skill.md)
+
+## Templates
+
+- [templates/matrix-a.md](templates/matrix-a.md): Size × Purpose template
+- [templates/matrix-b.md](templates/matrix-b.md): Job × Purpose template
+- [templates/session-theme-structure.md](templates/session-theme-structure.md): Top/Mid/Sub themes template
+
+## Reference / methodology
+
+- [methodology/conference-planning-framework.md](methodology/conference-planning-framework.md): Detailed background
+- [decisions/](decisions/): ADRs explaining methodology choices
+- [failure-patterns.md](failure-patterns.md): 20 common pitfalls
+
+## Optional
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): How to contribute case studies and improvements
+- [LICENSE](LICENSE): MIT
