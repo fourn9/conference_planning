@@ -1,111 +1,105 @@
-# DESIGN.md — Why this framework exists
+# DESIGN.md — なぜこのフレームワークが存在するか
 
-> Read once if you want to understand the philosophy. Optional for daily use.
+> 哲学を理解したい場合は一度読んでください。日常使用には任意です。
 
-## The problem
+## 問題
 
-Conference planning is high-stakes (months of work, significant budget) and
-high-variance (a single bad theme cascades into bad speakers and bad attendance).
-Most resources online are either:
+カンファレンス企画はハイステークス（数ヶ月の作業、相当な予算）でハイバリアンス
+（テーマが 1 つ外れると登壇者が外れ、参加者が外れる連鎖）。ネット上の多くの
+リソースは：
 
-- **Generic event planning** (venue, catering, registration) — useful but
-  misses the hardest part: deciding *what the conference is about*
-- **Post-mortems of single conferences** — interesting but not reusable
-- **Speaker-side advice** ("how to land a talk") — wrong angle for organizers
+- **汎用イベント企画**（会場、ケータリング、登録） — 役立つが最難関を逃す：
+  *カンファレンスが何についてか* を決めること
+- **単一カンファレンスのポストモーテム** — 興味深いが再利用できない
+- **登壇者側のアドバイス**（「talk を勝ち取る方法」） — 主催者には角度違い
 
-This framework focuses on the **organizer-side hardest part**:
+このフレームワークは **主催者側の最難関** に焦点を当てます：
 
-> **Given a target audience, how do you decide the themes that will fill seats
-> *and* deliver lasting value, then find speakers to match?**
+> **ターゲット聴衆が決まっているとき、座席を満たし、長期的な価値を届けるテーマを
+> どう決め、それに合う登壇者をどう見つけるか？**
 
-## Three core insights
+## 3 つのコアインサイト
 
-### 1. The 3D research frame: Size × Purpose × Job
+### 1. 3D リサーチフレーム：規模 × 目的 × 職種
 
-People often segment by *one* axis (company size, job role, or industry).
-Single-axis segmentation produces vague personas. Three axes (size × purpose ×
-job) is unwieldy as a single matrix but tractable when **split into two 2D
-matrices**:
+人は単一軸でセグメントすることが多い（企業規模、職種、業界のいずれか）。
+単一軸セグメントは曖昧なペルソナを生む。3 軸（規模 × 目的 × 職種）は単一マトリクスとしては
+扱いにくいが、**2 つの 2D マトリクスに分割** すれば実用的：
 
-- **Matrix A** (size × purpose): What companies are trying to do, from IR /
-  strategy sources
-- **Matrix B** (job × purpose): What engineers care about, from technical
-  sources
+- **Matrix A**（規模 × 目的）：企業が何をしようとしているか — IR ／戦略ソース
+- **Matrix B**（職種 × 目的）：エンジニアが何を気にしているか — 技術ソース
 
-The two matrices are connected through the **purpose axis**, which is the
-shared spine.
+2 つのマトリクスは **目的軸** を共通の背骨として接続される。
 
-See `decisions/0002-3d-research-framework.md`.
+詳細は `decisions/0002-3d-research-framework.md`。
 
-### 2. Hard-gate everything, accept "no result"
+### 2. すべてにハードゲート、「該当なし」を受け入れる
 
-Speaker and source research will produce false positives unless every candidate
-is checked against explicit gates. **It is better to find zero qualified
-candidates for a theme than to pad with weak ones.** "No candidate" is signal,
-not failure — it means the theme needs refinement, or that no one is yet
-talking about it publicly.
+登壇者やソースのリサーチは、明示的なゲートで候補をチェックしないと偽陽性を生む。
+**弱い候補で水増しするより、テーマに資格のある候補ゼロを受け入れる方が良い。**
+「候補なし」は失敗ではなくシグナル — テーマの精緻化が必要か、まだ誰も公に
+語っていないかを意味する。
 
-See `decisions/0003-matrix-b-research-hardgate-and-process.md`.
+詳細は `decisions/0003-matrix-b-research-hardgate-and-process.md`。
 
-### 3. Theme granularity is asymmetric on purpose
+### 3. テーマ粒度は意図的に非対称
 
-A conference has three structural layers:
+カンファレンスには 3 つの構造層がある：
 
-| Layer | Question | Right granularity |
+| 層 | 問い | 適切な粒度 |
 |---|---|---|
-| Strategy / philosophy | Why and what | Abstract, ~3 themes |
-| Implementation / operations | How (by layer) | Specialist, ~5-6 themes |
-| Organization / people | Who | Hierarchical, ~4 themes |
+| 戦略・設計思想 | なぜ・何を | 抽象、約 3 テーマ |
+| 実装・運用 | どう（層別に） | 専門領域、約 5〜6 テーマ |
+| 組織・人 | 誰が | 階層、約 4 テーマ |
 
-Forcing uniform granularity across these layers produces unnatural buckets.
-The framework asks you to **accept asymmetry**.
+これらの層に **粒度を均等に強制する** と不自然なバケットを生む。
+フレームワークは **非対称を受け入れる** ことを求める。
 
-See `decisions/0004-session-theme-structuring-methodology.md`.
+詳細は `decisions/0004-session-theme-structuring-methodology.md`。
 
-## Why an "agent companion" instead of a book
+## なぜ「本」ではなく「エージェント伴走者」か
 
-A book on conference planning would be:
+カンファレンス企画の本は：
 
-- Read once, partially absorbed, then forgotten
-- Static (no follow-up when you're stuck on a specific phase)
-- One-directional (no questions, no critical review)
+- 一度読み、部分的に吸収し、忘れる
+- 静的（特定フェーズで詰まったときフォローがない）
+- 一方向（質問できない、批判的見直しができない）
 
-An agent companion can:
+エージェント伴走者は：
 
-- Be invoked on demand at any phase
-- Hold your project state (which phase, what's done, what's open)
-- Ask "is this really correct?" — and you can ask the same back
-- Call the right skill at the right time without you remembering the file structure
+- 任意のフェーズでオンデマンドに呼び出せる
+- プロジェクト状態を保持できる（どのフェーズ、何が完了、何が未解決）
+- 「本当にそうか？」を問える — あなたも同じことを問い返せる
+- ファイル構造を覚えなくても適切なタイミングで適切なスキルを呼ぶ
 
-This is why the repo centers on `CLAUDE.md` + `skills/` + `conference-planning.yml`
-rather than `BOOK.md`.
+これが、リポが `BOOK.md` ではなく `CLAUDE.md` ＋ `skills/` ＋
+`conference-planning.yml` を中心とする理由。
 
-## What this framework is NOT
+## このフレームワークが **目指さない** もの
 
-- **A turnkey conference-in-a-box.** You still make every decision. The agent
-  guides; you choose.
-- **A speaker database.** This repo never lists actual people. Speaker research
-  is a skill you execute on your own data.
-- **A budget / logistics tool.** It focuses on theme and target work, not on
-  venue, catering, registration, or sponsor contracts.
-- **A finished product.** v0.1 is MVP. Many skills will improve through
-  community feedback (Issues / PRs).
+- **すぐ動くカンファレンス・イン・ザ・ボックス**：すべての判断は依然としてあなたが
+  下す。エージェントはガイド、あなたが選ぶ。
+- **登壇者データベース**：このリポには実在人物名を含めない。登壇者リサーチは
+  あなた自身のデータで実行するスキル。
+- **予算／物流ツール**：会場、ケータリング、登録、スポンサー契約には触れない。
+  テーマとターゲット作業に集中。
+- **完成品**：v0.1 は MVP。多くのスキルはコミュニティフィードバック（Issue / PR）で
+  改善されていく。
 
-## Trade-offs we accepted
+## 受け入れたトレードオフ
 
-| Trade-off | Why |
+| トレードオフ | 理由 |
 |---|---|
-| Opinionated defaults (5 sizes, 6 purposes, 7 jobs) | Removes early decision paralysis; you can adapt later |
-| Markdown only, no code execution | Maximum portability; any LLM agent can use it |
-| Single-language docs (English with Japanese terms in skills) | Reflects the framework's origin; PRs to localize welcome |
-| Public repo without case studies | Protects sources; the framework is generic enough without them |
+| Opinionated なデフォルト（5 規模、6 目的、7 職種） | 早期の判断麻痺を防ぐ。後で適応可能 |
+| Markdown のみ、コード実行なし | 最大の移植性。任意の LLM エージェントが使える |
+| 単一言語ドキュメント | フレームワークの起源を反映。ローカライズ PR を歓迎 |
+| 公開リポに事例なし | ソースを保護。事例なしでもフレームワークは十分汎用 |
 
-## Open questions (active work)
+## オープン課題（活発な作業中）
 
-- How to capture community case studies without leaking confidential data?
-- How should the framework scale for conferences <100 attendees? (Currently
-  defaults assume 500+)
-- Is there a useful integration with structured data formats (JSON Schema for
-  templates)?
+- 機密データを漏らさずにコミュニティ事例を取り込む方法は？
+- 100 人未満のカンファレンスで本フレームをスケールさせる方法は？
+  （現在のデフォルトは 500+ 想定）
+- テンプレート向けに構造化データ形式（JSON Schema 等）と連携する余地は？
 
-PRs welcome.
+PR を歓迎します。

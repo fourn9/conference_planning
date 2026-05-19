@@ -5,117 +5,113 @@ prerequisites: []
 estimated_time: 2-4 hours
 ---
 
-# Skill: Adjacent Conference Analysis
+# スキル：隣接カンファレンス分析
 
-## Purpose
+## 目的
 
-Build an external "what's hot" distribution by analyzing 2-4 adjacent or
-domain-aligned conferences' published session lists. Used as a no-past-data
-alternative for Phase 4.6 distribution checks.
+2〜4 の隣接または領域整合カンファレンスの公開セッションリストを分析し、
+「何がホットか」の外部分布を構築する。Phase 4.6 分布チェックの過去データなし代替。
 
-## When to call this skill
+## このスキルを呼び出すとき
 
-- Approaching Phase 4.6 without past event data
-- Need an external validation of your theme structure
-- Want to confirm your domain's "current debate landscape"
+- 過去イベントデータなしで Phase 4.6 に接近
+- テーマ構造の外部検証が必要
+- 領域の「現在の議論ランドスケープ」を確認したい
 
-## Steps (for the agent)
+## 手順（エージェント向け）
 
-### Step A.1: Select 2-4 adjacent conferences
+### Step A.1：2〜4 の隣接カンファレンスを選定
 
-Criteria:
+基準：
 
-- Same or adjacent domain (e.g., for a software architecture conference:
-  QCon, GOTO, O'Reilly Software Architecture)
-- Held in the last 12-18 months
-- Session lists publicly available
+- 同一または隣接領域（例：ソフトウェアアーキテクチャカンファレンスの場合：
+  QCon、GOTO、O'Reilly Software Architecture）
+- 直近 12〜18 ヶ月以内に開催
+- セッションリストが公開されている
 
-Suggest a starting list per domain:
+領域ごとの出発リストを提案：
 
-| Domain | Suggested conferences |
+| 領域 | 推奨カンファレンス |
 |---|---|
-| Software architecture | QCon (SF/London/NYC), GOTO Copenhagen/Aarhus, O'Reilly SAC |
-| SRE | SREcon (Americas/EMEA/Asia/Pacific), local SRE meetups |
-| Platform engineering | PlatformCon, KubeCon, Platform Engineering Kaigi (JP) |
-| Data engineering | Data Engineering Summit, Snowflake Summit, Databricks AI Summit |
-| Product management | ProductCon, Mind the Product, pmconf (JP) |
+| ソフトウェアアーキテクチャ | QCon (SF/London/NYC)、GOTO Copenhagen/Aarhus、O'Reilly SAC |
+| SRE | SREcon (Americas/EMEA/Asia/Pacific)、ローカル SRE ミートアップ |
+| プラットフォームエンジニアリング | PlatformCon、KubeCon、Platform Engineering Kaigi (JP) |
+| データエンジニアリング | Data Engineering Summit、Snowflake Summit、Databricks AI Summit |
+| プロダクトマネジメント | ProductCon、Mind the Product、pmconf (JP) |
 
-### Step A.2: Collect session lists
+### Step A.2：セッションリストを収集
 
-For each conference:
+各カンファレンスについて：
 
-- Visit the conference website
-- Copy the schedule / session list
-- Record: title + abstract + track (if available)
+- カンファレンスウェブサイトを訪問
+- スケジュール／セッションリストをコピー
+- 記録：タイトル + アブストラクト + トラック（利用可能なら）
 
-Per conference, expect 30-100+ sessions.
+カンファレンスあたり 30〜100+ セッションを想定。
 
-### Step A.3: Tag by genre
+### Step A.3：ジャンルでタグ付け
 
-Using the same genres as `matrix-b-genre-aggregation` (or your own
-domain-specific genres), tag each session.
+`matrix-b-genre-aggregation` と同じジャンル（または領域固有ジャンル）を使い、
+各セッションにタグ付け。
 
-Sessions can be tagged in multiple genres.
+セッションは複数ジャンルにタグ付け可能。
 
-### Step A.4: Aggregate per conference, then overall
+### Step A.4：カンファレンス別と全体で集計
 
-Per conference:
+カンファレンス別：
 
 ```
-| Genre | Count | % |
+| ジャンル | 数 | % |
 |---|---|---|
-| AI-related | X | Y% |
+| AI 関連 | X | Y% |
 | ... | ... | ... |
 ```
 
-Overall (combining 2-4 conferences):
+全体（2〜4 カンファレンスを統合）：
 
 ```
-| Genre | Conf-1 | Conf-2 | Conf-3 | Overall |
+| ジャンル | Conf-1 | Conf-2 | Conf-3 | 全体 |
 |---|---|---|---|---|
-| AI-related | Y1% | Y2% | Y3% | Yavg% |
+| AI 関連 | Y1% | Y2% | Y3% | Yavg% |
 ```
 
-### Step A.5: Compare to your Matrix B aggregation
+### Step A.5：Matrix B 集計と比較
 
-Side-by-side:
+並列で：
 
-| Genre | Matrix B agg | Adjacent confs | Delta |
+| ジャンル | Matrix B 集計 | 隣接カンファ | デルタ |
 |---|---|---|---|
 | AI | M% | A% | (M-A)% |
 | ... | ... | ... | ... |
 
-Significant deltas (>15 percentage points) are signals:
+大きなデルタ（>15 パーセンテージポイント）はシグナル：
 
-- M > A: your domain may be ahead/behind in this genre
-- M < A: you may be missing what's already mainstream
+- M > A：あなたの領域がこのジャンルで先行／遅行している可能性
+- M < A：既に主流になっているものを見逃している可能性
 
-### Step A.6: Feed into Phase 4.6 missing-topics check
+### Step A.6：Phase 4.6 の抜け論点チェックへ供給
 
-Phase 4.6 Step 4.6.7 will use this as one of multiple inputs for missing-topics
-analysis.
+Phase 4.6 Step 4.6.7 は、抜け論点分析の複数入力の 1 つとしてこれを使う。
 
-## Templates used
+## 使うテンプレート
 
-- (none — output is inline analysis)
+- （なし — アウトプットはインライン分析）
 
-## Validation
+## 検証
 
-- [ ] 2-4 conferences analyzed (1 is not enough for triangulation)
-- [ ] Same genre taxonomy as `matrix-b-genre-aggregation` (so you can compare)
-- [ ] Conference held in last 12-18 months
-- [ ] Session counts match the conferences' actual scale (no missing sessions)
+- [ ] 2〜4 カンファレンス分析（三角測量のため 1 つでは不十分）
+- [ ] `matrix-b-genre-aggregation` と同じジャンル分類（比較可能のため）
+- [ ] 直近 12〜18 ヶ月開催のカンファレンス
+- [ ] セッション数がカンファレンスの実際の規模と一致（セッション漏れなし）
 
-## Related
+## 関連
 
-- Used by: `skills/phase-4-6-session-theme-structuring/` (Step 4.6.7)
-- Companion: `skills/analysis/matrix-b-genre-aggregation/`
-- Substitutes: past-session-distribution
+- 使用者：`skills/phase-4-6-session-theme-structuring/`（Step 4.6.7）
+- 仲間：`skills/analysis/matrix-b-genre-aggregation/`
+- 代替する対象：過去セッション分布
 
-## Failure patterns to watch
+## 注意すべき失敗パターン
 
-- Selecting only one conference (no triangulation; one conference's bias
-  contaminates your data)
-- Selecting only conferences that already match your assumed structure
-  (confirmation bias)
-- Mixing conferences of very different sizes / focuses (apples-to-oranges)
+- 1 つだけのカンファレンス選定（三角測量なし；1 カンファレンスのバイアスがデータを汚染）
+- 既に想定構造に合うカンファレンスだけ選定（確認バイアス）
+- 非常に異なる規模／フォーカスのカンファレンスを混在（リンゴ vs オレンジ）

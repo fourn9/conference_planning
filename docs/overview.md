@@ -1,136 +1,136 @@
-# Overview
+# 概観
 
-A conceptual orientation to the framework. Read this first if you're new.
+フレームワークへの導入。初めての方はまずこのファイルから。
 
-## The fundamental question
+## 根本的な問い
 
-> **What is your conference *for*, and who is it *for*?**
+> **あなたのカンファレンスは *何のため* で、*誰のため* なのか？**
 
-Every framework decision flows from this. The wrong answer cascades:
-wrong themes → wrong speakers → wrong attendees → no return next year.
+フレームワーク上のすべての判断はここから流れる。間違った答えは連鎖する：
+間違ったテーマ → 間違った登壇者 → 間違った参加者 → 次回がない。
 
-## The framework in one diagram
+## フレームワーク一望図
 
 ```
                    ┌──────────────────────────────┐
-                   │  Phase 1: Axis Definition    │
-                   │  (size / purpose / job)      │
+                   │  Phase 1: 軸定義             │
+                   │  （規模／目的／職種）        │
                    └──────────────┬───────────────┘
                                   ↓
               ┌───────────────────┴───────────────────┐
               ↓                                       ↓
    ┌──────────────────────┐              ┌──────────────────────┐
    │  Phase 2: Matrix A   │              │  Phase 3: Matrix B   │
-   │  (size × purpose)    │              │  (job × purpose)     │
-   │  IR / strategy view  │              │  engineering view    │
+   │  （規模 × 目的）     │              │  （職種 × 目的）     │
+   │  IR / 戦略ビュー     │              │  エンジニアリングビュー│
    └──────────┬───────────┘              └──────────┬───────────┘
               └──────────────────┬──────────────────┘
                                  ↓
                   ┌──────────────────────────────┐
-                  │  Phase 4: Core Themes        │
-                  │  + heatmap + audience-shape  │
+                  │  Phase 4: コアテーマ抽出     │
+                  │  + ヒートマップ + 聴衆形     │
                   └──────────────┬───────────────┘
                                  ↓
                   ┌──────────────────────────────┐
-                  │  Phase 4.5: Internal         │
-                  │  Validation (target hearing) │
+                  │  Phase 4.5: 内部検証         │
+                  │  （ターゲットヒアリング）    │
                   └──────────────┬───────────────┘
                                  ↓
                   ┌──────────────────────────────┐
-                  │  Phase 4.6: Session Theme    │
-                  │  Structuring (top→mid→sub)   │
-                  │  + tagline                   │
+                  │  Phase 4.6: セッションテーマ │
+                  │  構造化（大→中→小）         │
+                  │  + キャッチコピー            │
                   └──────────────┬───────────────┘
                                  ↓
                   ┌──────────────────────────────┐
-                  │  Phase 5: Speaker Research   │
-                  │  (hard-gate evaluation)      │
+                  │  Phase 5: 登壇者リサーチ     │
+                  │  （ハードゲート評価）        │
                   └──────────────────────────────┘
 ```
 
-## The three structural layers (output of Phase 4.6)
+## 3 つの構造層（Phase 4.6 のアウトプット）
 
 ```
         ┌─────────────────────────────────────────────────┐
         │                                                 │
-        │      Tagline (one-sentence summary)             │
+        │       キャッチコピー（一文サマリ）              │
         │                                                 │
         ├─────────────────────────────────────────────────┤
         │                                                 │
-        │  Top theme A      Top theme B    Top theme C    │
-        │  (Strategy)       (Implementation) (People)     │
+        │  大テーマ A      大テーマ B      大テーマ C     │
+        │  （戦略）        （実装）        （組織・人）   │
         │                                                 │
-        │   Mid-1            Mid-1           Mid-1        │
-        │   Mid-2            Mid-2           Mid-2        │
-        │     :                :               :          │
+        │   中 1            中 1             中 1         │
+        │   中 2            中 2             中 2         │
+        │     :              :                 :          │
         │                                                 │
-        │     Sub-themes underneath each Mid              │
+        │     各中テーマの下に小テーマ                    │
         │                                                 │
         └─────────────────────────────────────────────────┘
 
-        Cross-cutting horizontal layer:
-        Design philosophy / core principles
+        横軸（クロスカット）：
+        設計思想・コア原則
 ```
 
-Top themes are intentionally **non-uniform in granularity**:
+大テーマは **意図的に粒度が非対称**：
 
-- Strategy ≈ 3 mid themes (abstract)
-- Implementation ≈ 5-6 mid themes (specialist by layer)
-- People ≈ 4 mid themes (hierarchical)
+- 戦略 ≈ 3 中テーマ（抽象）
+- 実装 ≈ 5〜6 中テーマ（レイヤー別の専門）
+- 組織・人 ≈ 4 中テーマ（階層的）
 
-See `decisions/0004-session-theme-structuring-methodology.md` for why.
+理由は `decisions/0004-session-theme-structuring-methodology.md` を参照。
 
-## Why two matrices instead of one
+## なぜ 1 つではなく 2 つのマトリクスか
 
-Single matrices oversimplify. Software architecture conferences (for example)
-have two distinct evidence sources:
+単一マトリクスは単純化しすぎる。ソフトウェアアーキテクチャ系カンファレンス
+（例として）には 2 つの異なる証拠源がある：
 
-| Matrix | Source | Question it answers |
+| マトリクス | ソース | 答える問い |
 |---|---|---|
-| **A** (size × purpose) | IR docs, mid-term plans, executive interviews | What are companies of this size investing in? |
-| **B** (job × purpose) | Tech blogs, conference talks, engineering podcasts | What do engineers in this job care about? |
+| **A**（規模 × 目的） | IR 文書、中期計画、経営層インタビュー | この規模の企業は何に投資しているか？ |
+| **B**（職種 × 目的） | 技術ブログ、カンファレンス登壇、エンジニアリングポッドキャスト | この職種のエンジニアは何を気にしているか？ |
 
-The two views can disagree. **Where they disagree, you have a research signal.**
-The framework treats this disagreement as evidence to investigate, not noise.
+2 つのビューは食い違うことがある。**食い違ったところは、リサーチのシグナル。**
+フレームワークはこの食い違いをノイズではなく、調査すべき証拠として扱う。
 
-## Why hard gates matter
+## なぜハードゲートが重要か
 
-Without explicit gates, candidate research drifts toward:
+明示的なゲートなしでは、候補リサーチは以下にドリフトする：
 
-- **Big names** (regardless of recent activity)
-- **Same-company concentration** (you keep finding the same 3 companies)
-- **Topic-keyword matches** (article mentions "microservices" → counted as MS expert)
+- **大物に偏る**（最近の活動と無関係に）
+- **同一企業集中**（同じ 3 社ばかり見つかる）
+- **トピックキーワード一致**（記事に「マイクロサービス」と書いてあったら MS 専門家と数えてしまう）
 
-Hard gates force you to confirm:
+ハードゲートは以下を強制する：
 
-1. The person/source actually exists and is identifiable (G1)
-2. They have **recent** output (G2 — 2024+ for 2026 events)
-3. They have **first-hand** experience (G3-G5)
-4. The content **textually matches** the theme (G6-G7)
+1. 人物／ソースが実在し、識別可能（G1）
+2. **直近の** アウトプットがある（G2 — 2026 年のイベントなら 2024 年以降）
+3. **当事者** 経験（G3-G5）
+4. 内容が **テーマと文脈的に一致**（G6-G7）
 
-Result: **fewer candidates, higher quality.** See
-`decisions/0003-matrix-b-research-hardgate-and-process.md`.
+結果：**候補は少なくなるが、質は高い。**
+`decisions/0003-matrix-b-research-hardgate-and-process.md` を参照。
 
-## How to use this with Claude Code
+## Claude Code との使い方
 
-When you start Claude Code in this directory, it reads `CLAUDE.md` and
-becomes your companion. Tell it about your event in plain language:
+このディレクトリで Claude Code を起動すると、`CLAUDE.md` を読んで伴走者になる。
+平易な言葉でイベントについて伝える：
 
-> "I'm planning a SaaS engineering conference. ~1000 people, mostly backend
-> engineers and tech leads at startups and mid-size companies. We haven't run
-> this before. Where should I start?"
+> 「SaaS エンジニアリングカンファレンスを企画したい。約 1000 人、主にスタートアップと
+> 中規模企業のバックエンドエンジニアとテックリード。初回開催。
+> どこから始める？」
 
-Claude will:
+Claude は：
 
-1. Help you fill in `conference-planning.yml`
-2. Suggest the right axes for your domain
-3. Call the appropriate skill
-4. Validate outputs and warn on failure patterns
-5. Keep state so you can come back tomorrow and pick up
+1. `conference-planning.yml` の記入を手伝う
+2. あなたの領域に合う軸を提案
+3. 該当スキルを呼び出す
+4. アウトプットを検証し、失敗パターンに該当しそうなら警告
+5. 状態を保持し、明日続きから再開できる
 
-## Next steps
+## 次に読むもの
 
-- [`getting-started.md`](getting-started.md) — concrete 30-minute walkthrough
-- [`flow.md`](flow.md) — detailed phase-by-phase flow
-- [`glossary.md`](glossary.md) — terms (Matrix A/B, P1-P6, audience-shape, etc.)
-- [`when-to-use.md`](when-to-use.md) — when to use this framework, when to skip
+- [`getting-started.md`](getting-started.md) — 30 分の具体的な walkthrough
+- [`flow.md`](flow.md) — フェーズ別の詳細フロー
+- [`glossary.md`](glossary.md) — 用語（Matrix A/B、P1-P6、audience-shape 等）
+- [`when-to-use.md`](when-to-use.md) — いつ使うか、いつスキップするか

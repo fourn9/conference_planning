@@ -1,75 +1,73 @@
-# Contributing
+# コントリビューションガイド
 
-Thank you for considering a contribution. This framework is a living
-opinionated guide — community feedback makes it better.
+ご検討ありがとうございます。このフレームワークは **生きた opinionated ガイド** です —
+コミュニティのフィードバックで進化していきます。
 
-## Ways to contribute
+## 貢献の方法
 
-### 1. Share a case study (most valuable)
+### 1. 事例共有（最も価値が高い）
 
-If you used this framework (or part of it) for your own conference:
+このフレームワークを（あるいはその一部を）自分のカンファレンスで使った場合：
 
-- Open an Issue with the **case-study** template
-- Share: conference type/size, which phases you used, what worked, what
-  didn't, what you'd change
+- **case-study** テンプレートで Issue を開く
+- 共有内容：カンファレンス種別／規模、どのフェーズを使ったか、何がうまくいったか、
+  何がうまくいかなかったか、何を変えるか
 
-You do **not** need to disclose your conference name, sponsors, or any
-confidential data. The framework values: "did the methodology hold up?"
-not "what was the event?".
+実際のカンファレンス名、スポンサー、機密データを開示する **必要はありません**。
+このフレームワークが評価するのは「方法論は通用したか？」であって「どのイベントか？」
+ではありません。
 
-### 2. Suggest improvements
+### 2. 改善提案
 
-- Open an Issue with the **feedback** template
-- Describe: which file, what change, what problem it solves
+- **feedback** テンプレートで Issue を開く
+- 対象ファイル、変更内容、解決される問題を記述
 
-### 3. Report bugs / typos
+### 3. バグ／typo 報告
 
-- Open an Issue with the **bug-or-typo** template
-- Or open a PR directly for small fixes
+- **bug-or-typo** テンプレートで Issue を開く
+- 小さな修正は直接 PR を開いても OK
 
-### 4. Add a skill
+### 4. スキル追加
 
-If you've developed a useful procedure that fits an existing phase or a new
-phase:
+既存フェーズに合う、または新フェーズの有用な手順を作った場合：
 
-- Follow the standard skill structure (see `skills/README.md`)
-- Open a PR
-- Include a `skill.md` with: name, phase, prerequisites, estimated_time,
-  purpose, steps, validation, related
+- 標準スキル構造に従う（`skills/README.md` を参照）
+- PR を開く
+- `skill.md` に：name、phase、prerequisites、estimated_time、purpose、steps、validation、
+  related を含める
 
-### 5. Improve documentation
+### 5. ドキュメント改善
 
-- Open an Issue or PR for docs/, methodology/, or glossary improvements
+- docs/、methodology/、glossary の改善 Issue や PR を歓迎
 
-### 6. Localization
+### 6. 翻訳・ローカライズ
 
-Currently the framework is English with some Japanese terms reflecting its
-origin. PRs to translate to other languages welcome — the framework
-generalizes.
+現在のフレームワークは日本語と英語が混在しています（起源を反映）。
+他言語への翻訳 PR を歓迎 — フレームワーク自体は領域非依存です。
 
-## Confidentiality
+## 機密保持
 
-Please **do not** include in PRs or Issues:
+PR や Issue に以下を **含めない** でください：
 
-- Real names of speakers / candidates / clients
-- Real company names that could be tied to a confidential conference
-- Sponsor revenue / pricing data
-- Confidential audience or attendee data
-- Proprietary research methodologies of your employer
+- 登壇者／候補者／クライアントの実名
+- 機密カンファレンスと紐付け可能な実在企業名
+- スポンサー収益／価格データ
+- 機密の参加者・来場者データ
+- 雇用主の独自リサーチ方法論
 
-Generic patterns and abstracted lessons are encouraged.
+抽象化されたパターンと教訓は歓迎します。
 
-## Code of conduct
+## 行動規範
 
-- Be kind and constructive
-- No spam, no unrelated promotion
-- Disagree with the framework? Open an Issue with rationale — we'll discuss
+- 親切に、建設的に
+- スパム、無関係な宣伝なし
+- フレームワークに反対？理由を付けて Issue を開いてください — 議論しましょう
 
-## License
+## ライセンス
 
-By contributing, you agree your contributions are MIT-licensed (same as
-the repo). See `LICENSE`.
+貢献することで、コントリビューションは MIT ライセンス（リポと同じ）に同意したものと
+みなされます。詳細は `LICENSE` を参照。
 
-## Questions
+## 質問
 
-Open a `question` Issue or ping fourn9 on GitHub.
+`question` Issue を開くか、GitHub で fourn9 にメンションしてください。

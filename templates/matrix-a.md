@@ -1,18 +1,18 @@
-# Matrix A — Size × Purpose
+# Matrix A — 規模 × 目的
 
-> **Template**: Replace the placeholders with your event's actual data.
-> Output goes to *your* working directory, NOT into this repo.
+> **テンプレート**：イベントの実際のデータでプレースホルダを置き換えてください。
+> アウトプットは *あなたの* 作業ディレクトリへ、このリポには入れません。
 
-## Event
+## イベント
 
-- **Conference**: [Your conference name]
-- **Date**: [YYYY-MM]
-- **Audience size**: [target attendee count]
+- **カンファレンス**：[あなたのカンファレンス名]
+- **日付**：[YYYY-MM]
+- **想定参加者数**：[ターゲット参加者数]
 
-## Axes
+## 軸
 
-### Size segments (5)
-| ID | Segment | Definition |
+### 規模セグメント（5）
+| ID | セグメント | 定義 |
 |----|---------|-----------|
 | S1 | [...] | [...] |
 | S2 | [...] | [...] |
@@ -20,49 +20,48 @@
 | S4 | [...] | [...] |
 | S5 | [...] | [...] |
 
-### Purpose (P1-P6, default — adapt as needed)
-- P1: New launch
-- P2: Scaling
-- P3: Multi-product integration
-- P4: Modernization
-- P5: AI add-on
-- P6: AI-native
+### 目的（P1-P6、デフォルト — 必要に応じて適応）
+- P1：新規立ち上げ
+- P2：スケール
+- P3：マルチプロダクト統合
+- P4：モダナイゼーション
+- P5：AI 組み込み
+- P6：AI ネイティブ
 
-## Matrix
+## マトリクス
 
-| Size \ Purpose | P1 | P2 | P3 | P4 | P5 | P6 |
+| 規模 \ 目的 | P1 | P2 | P3 | P4 | P5 | P6 |
 |---|---|---|---|---|---|---|
-| S1 | ◎/○/△/× + one-liner | | | | | |
+| S1 | ◎/○/△/× + 一行 | | | | | |
 | S2 | | | | | | |
 | S3 | | | | | | |
 | S4 | | | | | | |
 | S5 | | | | | | |
 
-Activity level legend: ◎ main battlefield / ○ sub / △ limited / × not applicable
+活動レベル凡例：◎ 主戦場 / ○ サブ / △ 限定 / × 該当少
 
-## Reference URLs per segment
+## セグメント別参考 URL
 
 ### S1
-- [Source] | YYYY-MM-DD | URL | one-line summary
+- [ソース] | YYYY-MM-DD | URL | 一行サマリ
 - ...
 
 ### S2
 - ...
 
-(Repeat for S3-S5)
+（S3-S5 まで繰り返し）
 
-## Notes
+## メモ
 
-- Companies named in this matrix are *examples*, not a closed list (see
-  `decisions/0003`).
-- Re-research any cell that you cannot confirm with two independent sources.
-- Activity level inferred from explicit investment signals (IR, M&A, hiring),
-  NOT from technical blog topics.
+- このマトリクスで言及される企業は *例*、closed list ではない（`decisions/0003` 参照）。
+- 2 つの独立ソースで確認できないセルは再リサーチ。
+- 活動レベルは明示的な投資シグナル（IR、M&A、採用）から推論、
+  技術ブログのトピックからは **しない**。
 
-## Validation checklist
+## 検証チェックリスト
 
-- [ ] All 30 cells (5×6) marked
-- [ ] At least 3 URLs per active segment
-- [ ] Sources include IR / mid-term plan / executive interviews (not tech blogs)
-- [ ] No same-company over-concentration
-- [ ] Time window: last 12 months (or as you defined)
+- [ ] 30 セル（5×6）すべてマーク済み
+- [ ] アクティブセグメントあたり 3 URL 以上
+- [ ] ソースに IR ／中期計画／経営層インタビューを含む（技術ブログではない）
+- [ ] 同一企業の過剰集中なし
+- [ ] 時間枠：過去 12 ヶ月（または定義した範囲）

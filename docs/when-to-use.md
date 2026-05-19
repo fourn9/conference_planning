@@ -1,120 +1,112 @@
-# When to Use This Framework
+# いつ使うか
 
-A short guide to whether this framework fits your situation, and what to do
-when parts of it don't.
+このフレームワークがあなたの状況にフィットするか、フィットしない部分をどう扱うかの短いガイド。
 
-## Use the full framework when
+## フルフレームワークを使う場合
 
-- ✅ New conference, first edition
-- ✅ Major rebrand of an existing conference (>30% theme change)
-- ✅ ≥500 expected attendees
-- ✅ You have ~2-3 weeks for the planning phase
-- ✅ Your domain has enough public material (tech blogs, talks, IR docs) to
-  research from
+- ✅ 新規カンファレンス、初回開催
+- ✅ 既存カンファレンスの大規模リブランド（テーマ変更 >30%）
+- ✅ 想定参加者 500 人以上
+- ✅ 企画フェーズに約 2〜3 週間ある
+- ✅ あなたの領域にリサーチ可能な十分な公開情報がある（技術ブログ、登壇、IR 文書 等）
 
-## Use a subset when
+## 一部を使う場合
 
-| Your situation | What to keep | What to skip |
+| あなたの状況 | 残すもの | スキップするもの |
 |---|---|---|
-| Small internal event (<200) | Phase 1, Phase 4.6 (themes) | Matrix A (Phase 2), most of Matrix B |
-| Annual update of an existing event | Phase 4.5 (validate against last year's audience), Phase 4.6 | Phase 1-3 if axes haven't changed |
-| Strict budget, ~5 days planning total | Phase 1, simplified Matrix B, Phase 4 | Phase 4.5 (internal validation), Phase 4.6 sub-themes |
-| Very specific domain (one company event) | Phase 1, Phase 3 (Job × Purpose) | Phase 2 (Matrix A) — not enough breadth |
+| 小規模社内イベント（<200） | Phase 1、Phase 4.6（テーマ） | Matrix A（Phase 2）、Matrix B の大半 |
+| 既存イベントの年次更新 | Phase 4.5（前回参加者で検証）、Phase 4.6 | 軸が変わらなければ Phase 1-3 |
+| 厳しい予算、合計 5 日 | Phase 1、簡略 Matrix B、Phase 4 | Phase 4.5（内部検証）、Phase 4.6 の小テーマ |
+| 非常に特定の領域（1 社のイベント） | Phase 1、Phase 3（職種 × 目的） | Phase 2（Matrix A）— 十分な広がりがない |
 
-## Skip the framework entirely when
+## 完全にスキップする場合
 
-- ❌ Recurring event with stable themes year-over-year (just iterate on speakers)
-- ❌ Single-topic event where the theme is given (e.g., "ReactConf")
-- ❌ Workshop-only events (no plenary sessions)
-- ❌ <100 attendees with the audience pre-existing (e.g., user group meetup)
+- ❌ 年次安定テーマの繰り返しイベント（登壇者の入れ替えだけで OK）
+- ❌ テーマが所与の単一トピックイベント（例：「ReactConf」）
+- ❌ ワークショップのみのイベント（全体セッションなし）
+- ❌ 既に聴衆が決まっている <100 人のイベント（例：ユーザーグループミートアップ）
 
-## What if I don't have past event data?
+## 過去データがない場合は？
 
-This is the default assumption. Set `is_first_time: true` in
-`conference-planning.yml`.
+これがデフォルトの前提。`conference-planning.yml` で `is_first_time: true` に設定。
 
-Without past data, you cannot use:
+過去データがないと、以下が使えない：
 
-- Past session count per theme
-- Past attendee feedback
-- Past sponsor session distribution
+- 過去のテーマ別セッション数
+- 過去の参加者フィードバック
+- 過去のスポンサーセッション分布
 
-Instead, use these alternative inputs:
+代わりに、以下の代替入力を使う：
 
-### Alternative A: Matrix B genre aggregation
+### 代替策 A：Matrix B ジャンル集計
 
-Your own Matrix B (Phase 3) has 42+ "things to explore" entries across cells.
-Aggregate these by genre. The distribution becomes your "what's hot" proxy.
+あなた自身の Matrix B（Phase 3）には、セル全体で 42+ の「知りたいこと」エントリがある。
+これらをジャンル別に集計する。分布が「何がホットか」の代理データになる。
 
-**Skill**: `skills/analysis/matrix-b-genre-aggregation/`
+**スキル**：`skills/analysis/matrix-b-genre-aggregation/`
 
-### Alternative B: Adjacent conference analysis
+### 代替策 B：隣接カンファレンス分析
 
-Find 2-4 conferences in your domain or adjacent. Collect their session lists
-(public, usually on conference websites). Categorize sessions by genre. The
-distribution becomes your external proxy.
+領域内または隣接領域から 2〜4 つのカンファレンスを見つける。
+セッションリストを取得（公開、通常はカンファレンスサイト）。
+ジャンル別にカテゴリ分けする。分布が外部代理になる。
 
-Example for a software architecture conference:
-- QCon (San Francisco, London, NYC)
-- GOTO (Copenhagen, Aarhus)
+ソフトウェアアーキテクチャ系カンファレンスの例：
+- QCon（San Francisco、London、NYC）
+- GOTO（Copenhagen、Aarhus）
 - O'Reilly Software Architecture
-- domain-specific local conferences
+- 領域固有のローカルカンファレンス
 
-**Skill**: `skills/analysis/adjacent-conference-analysis/`
+**スキル**：`skills/analysis/adjacent-conference-analysis/`
 
-### Alternative C: Pre-event hearing of target attendees
+### 代替策 C：ターゲット参加者へのプレヒアリング
 
-Extend Phase 4.5 to non-internal targets. Send 5-10 potential attendees a
-structured survey:
+Phase 4.5 を非内部のターゲットに拡張する。想定参加者 5〜10 名に構造化アンケートを送る：
 
-- What 3 topics would you most want to hear about?
-- What 3 topics are over-covered already?
-- Which speakers (anywhere) would you cross the country to hear?
+- 最も聞きたいトピック 3 つは？
+- 既にカバーされすぎているトピック 3 つは？
+- どんな登壇者（どこの誰でも）なら国を超えて聞きに行く？
 
-This gives you direct demand signal.
+直接的な需要シグナルが得られる。
 
-### Alternative D: Industry trend reports
+### 代替策 D：業界トレンドレポート
 
-- ThoughtWorks Technology Radar (yearly, 4 quadrants × 4 rings)
-- Gartner Hype Cycle (your domain's chart)
+- ThoughtWorks Technology Radar（年次、4 象限 × 4 リング）
+- Gartner Hype Cycle（あなたの領域のチャート）
 - Stack Overflow Developer Survey
-- State of [language/framework] reports
+- State of [言語 / フレームワーク] レポート
 
-These give you the macro-trend axis.
+マクロトレンド軸が得られる。
 
-## What if my domain is niche?
+## 領域がニッチな場合
 
-For domains with limited public material (e.g., a regional bank engineering
-conference, an internal-only product team event), Matrix A becomes thin. The
-framework still works, but:
+公開情報が限定的な領域（例：地方銀行のエンジニアリングカンファレンス、社内のみの
+プロダクトチームイベント）では、Matrix A が薄くなる。フレームワークは引き続き機能するが：
 
-- Lean more on Phase 3 (Matrix B) and Phase 4.5 (internal validation)
-- Skip or simplify Matrix A
-- The "axis definition" (Phase 1) may need significant adaptation — purpose
-  axis (P1-P6) is engineering-flavored; rename it to match your domain
+- Phase 3（Matrix B）と Phase 4.5（内部検証）により多く依拠する
+- Matrix A をスキップまたは簡略化
+- 「軸定義」（Phase 1）が大幅な適応を要するかも — 目的軸（P1-P6）はエンジニアリング寄り。
+  あなたの領域に合わせて renaming する
 
-## What if my domain is non-technical?
+## 領域が非技術系の場合
 
-The structural ideas (size × purpose × job decomposition, hard gates, theme
-structuring) generalize. But the default axes and example skills assume a
-technical audience. Adapt:
+構造的アイデア（規模 × 目的 × 職種の分解、ハードゲート、テーマ構造化）は汎化する。
+しかしデフォルト軸と例示スキルは技術系聴衆を前提としている。適応：
 
-- Replace "Job" axis with role types appropriate to your industry
-- Replace "Purpose" axis with strategic priorities relevant to your audience
-- Most failure patterns still apply (AI bias may not, but
-  "same-company concentration" and "expert-overload" definitely do)
+- 「職種」軸を、業界に応じた役割タイプに置き換え
+- 「目的」軸を、聴衆に関連する戦略的優先事項に置き換え
+- 失敗パターンの多くは依然として適用（AI バイアスは無関係かもしれないが、
+  「同一企業集中」と「専門家過剰」は確実に該当）
 
-If you adapt the framework for a non-technical conference, **please share a
-case study via an Issue**. We'd love to broaden the examples.
+非技術系カンファレンス用にフレームワークを適応したら、**Issue で事例を共有してください**。
+例を広げたい。
 
-## Mixing approaches
+## アプローチを混ぜる
 
-Most real planning uses 2-3 alternatives in combination:
+実際の企画の多くは 2〜3 つの代替策を組み合わせて使う：
 
-- Matrix B genre aggregation (your own data) + Adjacent conference analysis
-  (external view) is the most common combination for first-time events.
-- For an annual update, past data + pre-event hearing of last year's attendees
-  works well.
+- Matrix B ジャンル集計（自分のデータ）＋ 隣接カンファレンス分析（外部ビュー）が初回イベントで
+  最も一般的な組み合わせ。
+- 年次更新では、過去データ ＋ 昨年参加者へのプレヒアリングが良い。
 
-Don't feel obligated to use only one input source. The framework rewards
-**triangulation**.
+1 つの入力源だけに縛られる義務はない。フレームワークは **三角測量** を報いる。

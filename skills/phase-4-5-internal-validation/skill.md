@@ -5,147 +5,144 @@ prerequisites: [phase-3-matrix-b, phase-4-core-themes]
 estimated_time: 2-3 days (calendar)
 ---
 
-# Skill: Phase 4.5 — Internal Validation
+# スキル：Phase 4.5 — 内部検証
 
-## Purpose
+## 目的
 
-Test the Matrix B and core-theme hypotheses against real engineers in your
-target audience. Catch hypotheses that are externally-derived but don't match
-internal experience.
+Matrix B とコアテーマ仮説を、ターゲット聴衆の実際のエンジニアに対して検証する。
+外部由来だが内部経験と合わない仮説を捉える。
 
-## When to call this skill
+## このスキルを呼び出すとき
 
-- Phase 3 and Phase 4 are `completed`
-- `conference-planning.yml` shows `phase_4_5_internal_validation: pending`
-- The user has access to 2-4 engineers who match the target audience
+- Phase 3 と Phase 4 が `completed`
+- `conference-planning.yml` に `phase_4_5_internal_validation: pending`
+- ユーザーがターゲット聴衆に合うエンジニア 2〜4 名にアクセスできる
 
-## Steps (for the agent)
+## 手順（エージェント向け）
 
-### Step 4.5.1: Selector criteria
+### Step 4.5.1：選定基準
 
-Help the user select 2-4 internal engineers (or external target-fit engineers
-if internal isn't available):
+ユーザーが 2〜4 名の内部エンジニア（または内部不可なら外部のターゲット適合
+エンジニア）を選ぶのを支援：
 
-- Match the target audience size segment and job category
-- Diverse jobs (BE/FS, SRE, data, etc.) for breadth
-- Willing to engage with a structured DM
+- ターゲット聴衆の規模セグメントと職種カテゴリに合致
+- 多様な職種（BE/FS、SRE、データ 等）で広く
+- 構造化された DM に応じる意思がある
 
-### Step 4.5.2: First-round DM template
+### Step 4.5.2：初回 DM テンプレート
 
-The agent generates a DM for the user to send. Template:
-
-```
-[Engineer name],
-
-Hi — I'm working on a [conference name] for [target date]. The goal is
-[one-line conference goal].
-
-I'm in the planning phase and trying to validate hypotheses about what
-engineers in [job role] actually care about. I'd love to hear your take.
-
-About the conference:
-[2-3 lines]
-
-Hypotheses I'd love to test (built from public sources, so may be wrong):
-[3-5 excerpted "things to explore" from Matrix B for their job × likely
-purpose]
-
-Three quick questions:
-
-1. Among the purposes P1-P6 below, which is closest to your current product
-phase? (Multiple OK; "none of these" is fine.)
-[Insert P1-P6 from your axes.md]
-
-2. What are the actual issues you're hitting and the background context?
-
-3. Among the hypotheses above, which feel right and which feel off? Are
-there other issues that would actually be at the top of your list?
-
-No need to write a lot — even one paragraph helps a lot.
-
-Thanks!
-```
-
-### Step 4.5.3: Receive responses
-
-For each response:
-
-1. Extract their stated purpose (P1-P6 self-locate)
-2. Their stated issues + background
-3. Confirm / contradict each hypothesis you sent
-4. Any new "what they actually care about" that wasn't in your hypotheses
-
-### Step 4.5.4: Pattern map
-
-For each response, ask: does the engineer's mental model match a known
-pattern (Data Mesh, Modular Monolith, Conway's Law, etc.)?
-
-The engineer often won't say the pattern name. **Match by structure**, not by
-name. If you see a structural match, send a second-round DM to confirm.
-
-### Step 4.5.5: Second-round DM template (pattern confirmation)
+エージェントがユーザー送信用の DM を生成。テンプレ：
 
 ```
-[Engineer name],
+[エンジニア名] 様
 
-Thank you for the detailed thoughts!
+[カンファレンス名]（[ターゲット日]）の企画を進めています。目的は
+[一文のカンファレンスゴール]。
 
-Reading your description, I noticed it overlaps structurally with [pattern name]:
-- Your point about [X] maps to [pattern's principle 1]
-- Your concern with [Y] maps to [pattern's principle 2]
+企画フェーズにいて、[職種] のエンジニアが実際に何を気にしているかについての
+仮説を検証したいです。あなたの意見を聞かせてください。
 
-I'd love to confirm: is [pattern name] in your team's discussion as a candidate
-direction? Or is the team thinking in a different way (e.g., maintaining
-centralization, or another architecture entirely)?
+カンファレンスについて：
+[2〜3 行]
 
-This helps me decide whether to feature [pattern] as a standalone track or
-include it within [adjacent topic].
+検証したい仮説（公開ソースから構築、外れている可能性あり）：
+[Matrix B から該当職種 × 想定目的の「知りたいこと」を 3〜5 抜粋]
 
-Thanks for the patience!
+3 つの簡単な質問：
+
+1. 下記の P1〜P6 のうち、現在のプロダクトフェーズに最も近いものは？
+   （複数可、「該当なし」も OK）
+[axes.md から P1-P6 を挿入]
+
+2. 実際にぶつかっている課題と、その背景文脈は何ですか？
+
+3. 上記の仮説のうち、実感と合うもの／ズレるものはありますか？
+   または、リストにない「むしろこちらの方が気になる」課題はありますか？
+
+長文は不要、1 段落でも非常に助かります。
+
+ありがとうございます！
 ```
 
-### Step 4.5.6: Integrate into Matrix B v2
+### Step 4.5.3：回答を受領
 
-For each respondent:
+各回答について：
 
-1. Confirm or adjust hypothesis 4-section per cell
-2. Add missing angles they raised
-3. Note them as "verified by internal engineer X (with consent)"
+1. 自己定位の目的を抽出（P1-P6）
+2. 述べられた課題 + 背景
+3. 送った仮説それぞれを確認 / 反証
+4. 仮説に含まれていなかった「実際に気にしていること」の新規追加
 
-Update `templates/matrix-b.md` to v2.
+### Step 4.5.4：パターンマッピング
 
-### Step 4.5.7: Update state
+各回答について問う：エンジニアのメンタルモデルが既知パターン（Data Mesh、
+モジュラモノリス、Conway の法則 等）に合致するか？
+
+エンジニアはしばしばパターン名を口にしない。**構造で照合**、名前ではない。
+構造的一致が見えたら、第 2 ラウンド DM で確認。
+
+### Step 4.5.5：第 2 ラウンド DM テンプレート（パターン確認）
+
+```
+[エンジニア名] 様
+
+詳細な考えをありがとうございました！
+
+説明を読んで、構造的に [パターン名] と重なるところに気付きました：
+- [X] に関するあなたの指摘は [パターンの原則 1] にマップ
+- [Y] に関する懸念は [パターンの原則 2] にマップ
+
+確認したいのですが：[パターン名] はチームの議論で候補方向として視野にありますか？
+または、別の方向（中央集権を維持、別のアーキテクチャ等）を考えていますか？
+
+これで [パターン] を独立トラックとして立てるか、[隣接トピック] 内に含めるかが
+クリアになります。
+
+ありがとうございます！
+```
+
+### Step 4.5.6：Matrix B v2 に統合
+
+各回答者について：
+
+1. セルごとに仮説 4 セクションを確認または調整
+2. 提起された不足角度を追加
+3. 「内部エンジニア X（合意済み）で検証」とメモ
+
+`templates/matrix-b.md` を v2 に更新。
+
+### Step 4.5.7：状態を更新
 
 ```yaml
 phases:
   phase_4_5_internal_validation:
     status: completed
-    notes: "Validated against [count] engineers. Added [X] missing angles. [Y] hypotheses corrected."
+    notes: "[X] 名のエンジニアで検証。[Y] の不足角度を追加。[Z] 仮説を修正。"
 ```
 
-Log to `decisions-log.md`.
+`decisions-log.md` にログ。
 
-## Templates used
+## 使うテンプレート
 
-- DM templates above
-- `templates/matrix-b.md` (for v2 updates)
+- 上記の DM テンプレート
+- `templates/matrix-b.md`（v2 更新用）
 
-## Validation
+## 検証
 
-- [ ] 2-4 respondents (not just 1)
-- [ ] Job diversity (BE/FS, SRE, data, etc.)
-- [ ] Each respondent had a chance to add new angles
-- [ ] Pattern-matching done structurally, not by name
-- [ ] Second-round confirmation sent where applicable
+- [ ] 2〜4 名の回答者（1 名だけではない）
+- [ ] 職種多様性（BE/FS、SRE、データ 等）
+- [ ] 各回答者に新規角度追加の機会
+- [ ] パターンマッピングを構造で実施、名前ではない
+- [ ] 該当する場合、第 2 ラウンド確認 DM を送信
 
-## Related
+## 関連
 
-- Methodology: `methodology/conference-planning-framework.md` (Phase 4.5)
-- Next skill: `skills/phase-4-6-session-theme-structuring/`
+- 方法論：`methodology/conference-planning-framework.md`（Phase 4.5）
+- 次スキル：`skills/phase-4-6-session-theme-structuring/`
 
-## Failure patterns to watch
+## 注意すべき失敗パターン
 
-- Validating with only 1 engineer (single-person bias)
-- Asking too abstract a question (#10) — engineers struggle to respond to
-  "P1-P6 alone"; the template above includes hypotheses for context
-- Skipping the second-round DM when patterns emerge (loses precision)
+- 1 名のエンジニアだけで検証（単一人物バイアス）
+- 抽象的すぎる質問（#10） — エンジニアが「P1-P6 だけ」に応えるのに苦労する。
+  上のテンプレは仮説を含めて文脈提供
+- パターンが浮上したのに第 2 ラウンド DM をスキップ（精度を失う）

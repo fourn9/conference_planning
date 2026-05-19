@@ -1,129 +1,124 @@
 # Conference Planning
 
-> **Set up Claude Code as your conference planning companion in 30 minutes.**
+> **Claude Code を、30 分でカンファレンス企画の伴走者にする。**
 
-A reusable framework for planning software/technical conferences from scratch.
-Designed so that **Claude Code (or any LLM-driven agent) acts as your companion** through
-research, target definition, theme structuring, and speaker research.
+ソフトウェア／技術系カンファレンスをゼロから企画するための、再利用可能なフレームワークです。
+**Claude Code（または任意の LLM エージェント）が伴走者として動く** ことを前提に設計されています。
+リサーチ、ターゲット定義、テーマ構造化、登壇者リサーチを段階的に進められます。
 
-## Who this is for
+## こんな人のためのもの
 
-- First-time conference organizers
-- Teams re-branding an existing conference at scale
-- Anyone designing a 100〜10,000 attendee technical event
+- 初めてカンファレンスを企画する人
+- 既存カンファレンスの大規模リブランディング担当者
+- 100〜10,000 人規模の技術イベントを設計する人
 
-You do **not** need past event data to use this framework. Skills are provided for
-the "starting from scratch" path as well.
+**過去のイベントデータがなくても使えます。**「ゼロから始める」場合の代替スキルも用意しています。
 
-## What's inside
+## 中身
 
-| Path | Purpose |
+| パス | 役割 |
 |---|---|
-| `CLAUDE.md` | Top-level instructions Claude Code reads on startup. Defines how the agent companions you. |
-| `AGENTS.md` | Generic agent-facing prerequisites (for non-Claude agents). |
-| `DESIGN.md` | Design philosophy of the framework (read once, optional). |
-| `conference-planning.yml` | Project state file. Phase progress lives here. |
-| `docs/` | Human-readable concept guides (overview, glossary, flow). |
-| `skills/` | Executable skills the agent calls during each phase. |
-| `templates/` | Output templates the agent fills in. |
-| `decisions/` | Architecture Decision Records (the "why" behind methodology choices). |
-| `methodology/` | Detailed methodology (background theory; agents reference this on demand). |
-| `failure-patterns.md` | Common pitfalls and how to avoid them. |
-| `llms.txt` / `llms-full.txt` | LLM-standard index for AI agents discovering the repo. |
+| `CLAUDE.md` | Claude Code が起動時に読む最重要指示書。エージェントとしての伴走方法を定義 |
+| `AGENTS.md` | 汎用エージェント向けの前提（Claude 以外のエージェント用） |
+| `DESIGN.md` | フレームワークの設計思想（一度読めば OK） |
+| `conference-planning.yml` | プロジェクト状態ファイル。フェーズ進捗を管理 |
+| `docs/` | 人間向けのコンセプトガイド（概観、用語集、フロー） |
+| `skills/` | エージェントが各フェーズで呼び出す実行可能スキル |
+| `templates/` | エージェントが埋めるアウトプットのひな型 |
+| `decisions/` | Architecture Decision Record（方法論の「なぜ」） |
+| `methodology/` | 詳細な方法論（背景理論。エージェントが必要に応じて参照） |
+| `failure-patterns.md` | よくある失敗パターンと対策 |
+| `llms.txt` / `llms-full.txt` | LLM 標準索引（AI エージェントがリポを発見しやすいよう） |
 
-## 30-minute quick start
+## 30 分でクイックスタート
 
-### 1. Clone the repo (or fork it)
+### 1. リポジトリを clone（または fork）
 
 ```bash
 git clone https://github.com/fourn9/conference_planning.git
 cd conference_planning
 ```
 
-### 2. Fill in your event basics
+### 2. イベント基本情報を記入
 
-Edit `conference-planning.yml`:
+`conference-planning.yml` を編集：
 
 ```yaml
 event:
-  name: "Your Conference Name"
+  name: "あなたのカンファレンス名"
   target_attendees: 1500
   open_date: "2027-10"
-  is_first_time: true   # true if you have no past event data
+  is_first_time: true   # 過去データがない場合は true
 ```
 
-### 3. Start Claude Code in this directory
+### 3. このディレクトリで Claude Code を起動
 
 ```bash
 claude
 ```
 
-Claude Code automatically reads `CLAUDE.md` and understands the full framework.
+Claude Code は自動的に `CLAUDE.md` を読み込み、フレームワーク全体を理解します。
 
-### 4. Tell Claude what you want
+### 4. Claude に伝える
 
-Example prompts:
+たとえば：
 
-> "I want to plan a software architecture conference. Target audience is tech leads
-> at mid-to-large companies. ~1500 attendees. We don't have past event data.
-> Start with Phase 1."
+> 「ソフトウェアアーキテクチャ系のカンファレンスを企画したい。
+> 対象は中〜大規模企業のテックリードで、1500 人規模。
+> 過去のイベントデータはない。Phase 1 から始めたい。」
 
-Claude will then:
+すると Claude は：
 
-1. Check your `conference-planning.yml` state
-2. Suggest the next concrete action (axis definition, Matrix A research, etc.)
-3. Call the appropriate skill in `skills/`
-4. Generate outputs in `templates/` format
-5. Update `conference-planning.yml` as phases complete
-6. Log decisions to `decisions-log.md` (auto-created)
+1. `conference-planning.yml` の状態を確認
+2. 次の具体的なアクションを提案（軸定義、Matrix A リサーチ など）
+3. 該当する `skills/` を呼び出す
+4. `templates/` フォーマットで成果物を生成
+5. フェーズ完了に応じて `conference-planning.yml` を更新
+6. `decisions-log.md` に判断記録を追記（自動作成）
 
-## The phases
+## フェーズ全体
 
-| Phase | What you produce | Time |
+| フェーズ | 成果物 | 時間目安 |
 |---|---|---|
-| Phase 1: Axis Definition | Size segments × Purpose axis (P1-P6) × Job axis | ~30 min |
-| Phase 2: Matrix A | "Size × Purpose" map from IR/strategy sources | ~half day |
-| Phase 3: Matrix B | "Job × Purpose" map from engineering sources | 3-5 hours |
-| Phase 4: Core Themes | Cross-cutting themes, heatmap, audience-shape clusters | 2-4 hours |
-| Phase 4.5: Internal Validation | DM hearings with 2-4 target-fit engineers | 2-3 days |
-| Phase 4.6: Session Theme Structuring | Top/Mid/Sub theme hierarchy + tagline | 2-3 days |
-| Phase 5: Speaker Research | Speaker candidates with hard-gate evaluation | days-weeks |
+| Phase 1: 軸定義 | 規模セグメント × 目的軸（P1-P6）× 職種軸 | 約 30 分 |
+| Phase 2: Matrix A | 「規模 × 目的」マップ（IR・戦略ソース） | 半日 |
+| Phase 3: Matrix B | 「職種 × 目的」マップ（エンジニアリングソース） | 3〜5 時間 |
+| Phase 4: コアテーマ抽出 | クロスカットテーマ、ヒートマップ、聴衆形クラスタ | 2〜4 時間 |
+| Phase 4.5: 内部検証 | ターゲット適合エンジニア 2〜4 名への DM ヒアリング | 2〜3 日 |
+| Phase 4.6: セッションテーマ構造化 | 大／中／小テーマ階層 + キャッチコピー | 2〜3 日 |
+| Phase 5: 登壇者リサーチ | ハードゲート評価済みの候補リスト | 数日〜数週 |
 
-Detailed flow: see [`docs/flow.md`](docs/flow.md).
+詳細フロー：[`docs/flow.md`](docs/flow.md)
 
-## No past event data? No problem.
+## 過去データがない場合も対応
 
-If you're planning a first-time event (or chose not to use past data),
-the framework provides alternative inputs:
+初めてのイベント（または過去データを使わない選択）の場合、以下の代替入力を用意：
 
-- **Matrix B genre aggregation** — distill genres from your own Matrix B
-- **Adjacent conference analysis** — analyze session distributions of similar
-  conferences (QCon, GOTO, etc.)
-- **Target audience pre-hearing** — survey 5-10 potential attendees directly
-- **Industry trend reports** — ThoughtWorks Tech Radar, Gartner Hype Cycle, etc.
+- **Matrix B ジャンル集計** — 自分の Matrix B からジャンル分布を抽出
+- **隣接カンファレンス分析** — 同領域の他カンファレンス（QCon、GOTO 等）のセッション分布を分析
+- **ターゲット聴衆へのプレヒアリング** — 想定参加者 5〜10 名へ直接調査
+- **業界トレンドレポート** — ThoughtWorks Tech Radar、Gartner Hype Cycle 等
 
-See [`docs/when-to-use.md`](docs/when-to-use.md) and
-[`skills/analysis/`](skills/analysis/) for the "without historical data" path.
+詳細：[`docs/when-to-use.md`](docs/when-to-use.md) と [`skills/analysis/`](skills/analysis/)
 
-## Contributing
+## コントリビュート
 
-This is an opinionated framework distilled from real conference planning experience.
-Feedback, case studies, and improvements are very welcome.
+実際のカンファレンス企画から抽出した opinionated なフレームワークです。
+フィードバック、事例共有、改善提案を歓迎します。
 
-- **Improvement suggestions**: Open an Issue with the `feedback` template
-- **Case studies** ("I used this for X conference"): Use the `case-study` template
-- **Bugs / typos**: `bug-or-typo` template
-- **Questions**: `question` template
+- **改善提案**: Issue の `feedback` テンプレート
+- **事例共有**（「X カンファレンスで使った」など）: `case-study` テンプレート
+- **バグ／typo**: `bug-or-typo` テンプレート
+- **質問**: `question` テンプレート
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for details.
+詳しくは [`CONTRIBUTING.md`](CONTRIBUTING.md) を参照。
 
-## License
+## ライセンス
 
-MIT. See [`LICENSE`](LICENSE).
+MIT。詳細は [`LICENSE`](LICENSE) を参照。
 
-## Acknowledgments
+## 謝辞
 
-This framework was distilled from one large-scale conference planning project.
-The methodology is generic enough to apply to any technical conference of any size.
-Specific event names, sponsors, and personal data are intentionally excluded from this
-public repository.
+本フレームワークは、ある大規模カンファレンス企画プロジェクトから抽出されました。
+方法論は任意の規模・任意の技術系カンファレンスに適用可能なよう汎用化されています。
+特定のイベント名、スポンサー、個人情報は本公開リポジトリから意図的に除外されています。

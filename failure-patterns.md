@@ -1,206 +1,203 @@
-# Failure Patterns
+# 失敗パターン集
 
-Twenty patterns to avoid when using this framework. Numbered for cross-reference
-from skills and ADRs.
-
----
-
-## Research-phase failures
-
-### #1 — Tech-blog lens for Matrix A
-
-**Symptom**: Matrix A built from "what's discussed on tech blogs"
-
-**Result**: Confuses business strategy with engineering trend; misjudges main
-battlefields per size segment
-
-**Fix**: Matrix A must start from IR / mid-term plans / executive interviews.
-Tech blogs are corroborating evidence, not primary.
-
-### #2 — Mixing What/Background/Why/Explore in Matrix B
-
-**Symptom**: A single cell merges observation, context, hypothesis, and
-exploration ideas
-
-**Result**: No separation between fact and hypothesis; not testable
-
-**Fix**: Use 4 numbered sections (Issue / Background / Reason / Explore) with
-parallel numbering. See Phase 3 skill.
-
-### #3 — "Things to explore" written as hearing questions
-
-**Symptom**: "What did Company X do?" written into the explore section
-
-**Result**: Cannot become session themes directly
-
-**Fix**: Write explore entries as abstract topics, e.g., "patterns for
-parallel runs during legacy modernization"
-
-### #4 — Proper-noun-dependent explore entries
-
-**Symptom**: "Company-X-style microservices migration"
-
-**Result**: Other speakers can't address it; theme is locked to one company
-
-**Fix**: Abstract first. Link to specific companies only in the speaker
-research phase.
-
-### #5 — Single-size-segment core themes
-
-**Symptom**: A theme that only matters to one size segment promoted to "core"
-
-**Result**: Most of your audience won't show up
-
-**Fix**: Phase 4-c: confirm multiple size segments mark ◎ before promoting
-
-### #6 — Broken numbering across the 4 sections
-
-**Symptom**: Issue has 3 entries, Background has 4, Reason has 2
-
-**Result**: Cannot trace which background backs which issue
-
-**Fix**: Same count across all four. Mark "limited" if some genuinely have
-no entry.
-
-### #7 — Mechanical-only clustering
-
-**Symptom**: Cluster by Active P-set overlap, accept "splits into 3 clean groups"
-
-**Result**: Misses actual audience structure
-
-**Fix**: Phase 4-b (heatmap) + 4-c (audience-shape clustering). Question
-any "clean 3-way split".
-
-### #8 — Role-similarity binding
-
-**Symptom**: Group TL × EM as "leadership", SRE × infra as "operations"
-
-**Result**: Doesn't match actual issue structure
-
-**Fix**: Group by same-issue-different-angle, not by role taxonomic similarity.
-
-### #9 — Skipping internal validation
-
-**Symptom**: Matrix B finalized purely from public sources
-
-**Result**: Hidden biases (web-app default, microservices default) survive
-unchecked
-
-**Fix**: Phase 4.5 with 2-4 internal engineers.
-
-### #10 — Too-abstract internal-validation prompts
-
-**Symptom**: Ask engineers "which of P1-P6 is your phase?" alone
-
-**Result**: Engineers reply "too abstract to answer"
-
-**Fix**: Send the P axis + your specific Matrix B hypotheses + "match or not?"
-all in one prompt.
+このフレームワークを使うとき避けるべき 20 のパターン。スキルや ADR からクロスリファレンスできるよう番号付き。
 
 ---
 
-## Matrix B hard-gate failures (ADR-0003)
+## リサーチフェーズの失敗
 
-### #11 — Method-keyword search for Matrix B
+### #1 — 技術記事レンズで Matrix A を作る
 
-**Symptom**: Search "ADR", "DDD", "ASDD" — adopt hit results
+**症状**：「技術記事で議論されている内容」から Matrix A を作る
 
-**Result**: Get concept articles, handbooks, attendee summaries — not
-first-hand author work
+**結果**：事業戦略と技術トレンドを混同し、規模ごとの主戦場を見誤る
 
-**Fix**: G3 (first-hand) + G7 (context). Search by person/event, not by method.
+**対策**：Matrix A は必ず IR・中期経営計画・経営層インタビューから始める。
+技術記事は補強証拠であって、主軸ではない。
 
-### #12 — Adjacent-job leakage
+### #2 — 課題／背景／理由／知りたいことを Matrix B 内で混在させる
 
-**Symptom**: VPoE / architect / ML engineer / startup CTO articles slip into
-BE/FS or TL cells
+**症状**：1 つのセルが、観察された事象、文脈、仮説、探索アイデアを混ぜている
 
-**Result**: Same author would be OK in TL but NG in BE/FS — inconsistency
-appears across rows
+**結果**：事実と仮説の区別がない、検証可能性が落ちる
 
-**Fix**: G5 per row. Apply adjacent-job rules in `skills/validation/hardgate-evaluation/`.
+**対策**：4 セクション（課題／背景／理由／知りたいこと）に番号付きで対応させる。
+Phase 3 スキル参照。
 
-### #13 — Company-level (not product-level) phase assessment
+### #3 — 「知りたいこと」をヒアリング質問形式で書く
 
-**Symptom**: "Company-X is growth-stage" applied to a whole company; ignores
-business unit differences
+**症状**：「LINE ヤフーで何をしましたか？」のような質問形式
 
-**Result**: Misclassifies authors
+**結果**：セッションテーマに直接変換できない
 
-**Fix**: G2 must include "product/business-unit-level phase identifiable".
-Reassess per product.
+**対策**：「知りたいこと」は **ターゲットがイベントで聞きたい話＝セッションテーマ素材**
+として書く。質問はヒアリング設計時に別途作る。
 
-### #14 — Industry-summary articles as first-hand
+### #4 — 特定企業の事例名で「知りたいこと」を書く
 
-**Symptom**: "Industry REST API trends" treated as practitioner output
+**症状**：「LINE ヤフー型 -1→1 新規開発の実装ディテール」
 
-**Result**: Lacks "what they actually decided" — Phase 4 base weakens
+**結果**：トピックの抽象度が低く、他企業が話せない
 
-**Fix**: G3 first-hand check. Industry summaries go to "background knowledge",
-not Matrix B cells.
+**対策**：「-1→1 型新規開発のアーキパターン」のように抽象トピックで書く。
+具体企業は登壇者リサーチ時に紐付け。
 
-### #15 — Mixing criteria with assumptions
+### #5 — 単一規模のセッションをコアに据える
 
-**Symptom**: Selection rule includes phase issues ("ADR is formalizing"),
-organization conditions ("they have dedicated SRE"), architecture assumptions
-("they're on a shared DB")
+**症状**：1 規模だけに刺さるトピック（例：非 IT 大手限定の SAP 2027）をコアテーマにする
 
-**Result**: claude.ai cannot judge from external evidence; misses non-matching
-patterns
+**結果**：聴講者層の大半に刺さらない
 
-**Fix**: Criteria = 3 elements (service attributes / external signals /
-architecture signals). Issue/org/assumption belong to the cell content, not
-the selection rule.
+**対策**：必ず Matrix A で「複数規模が ◎」を確認してからコアに据える。
+
+### #6 — 番号付き縦対応を崩す
+
+**症状**：課題 3 項目、背景 4 項目、理由 2 項目、知りたいこと 5 項目のような不揃い
+
+**結果**：どの行がどのトピックの話か追跡できない
+
+**対策**：必ず同数の番号で揃える。空欄になる箇所は「該当少」と明示。
+
+### #7 — 機械的クラスタリングで満足する
+
+**症状**：Active P-set の重なりだけでクラスタを作り「綺麗に 3 つに割れた」で終わる
+
+**結果**：実際の聴衆構造を捉え損ね、企画上の解像度が出ない
+
+**対策**：Phase 4-b トピック起点ヒートマップ＋ 4-c audience-shape クラスタリングを必ず通す。
+「3 つに割れた」と見えたら一度疑う。
+
+### #8 — 役割の近さで職種ペアを束ねる
+
+**症状**：「TL ↔ EM は文化変革で近い」「SRE ↔ インフラは技術領域が近い」と直感で束ねる
+
+**結果**：実際の課題コードと一致せず、セッション設計時に話がかみ合わない
+
+**対策**：**「同じ課題コードを別角度で見ているか」** で束ね直す。
+
+### #9 — 内部検証なしに Matrix B を確定する
+
+**症状**：外部公開情報だけで Matrix B を完成版として登壇者リサーチに進む
+
+**結果**：「Web アプリ前提」「マイクロサービス推奨前提」等の暗黙バイアスが残る
+
+**対策**：Phase 4.5 で必ず内部エンジニア 2〜4 名にヒアリングし、不足軸を補ってから
+登壇者リサーチに進む。
+
+### #10 — 仮説を抽象的すぎる表現で内部質問する
+
+**症状**：「P1〜P6 のどれですか」「課題は何ですか」だけを聞く
+
+**結果**：相手から「抽象的すぎてイメージしづらい」と返され、具体性のある回答が得られない
+
+**対策**：質問時に **(a) P 軸の定義をコピペで添える (b) Matrix B の課題仮説を抜粋して提示
+(c) 「実感と合うか・ズレるか」「むしろこっちの方が気になる論点は？」と並べて聞く**
+の 3 点セットで投げる。
 
 ---
 
-## Session-theme structuring failures (ADR-0004)
+## Matrix B ハードゲートの失敗（ADR-0003）
 
-### #16 — Forcing uniform granularity
+### #11 — 手法名キーワード検索で Matrix B を埋める
 
-**Symptom**: All top themes have exactly N mid themes
+**症状**：「ADR」「ASDD」「DDD」等の手法名キーワードで検索し、ヒットした記事を採用する
 
-**Result**: Strategy (abstract) and Implementation (specialist) and
-Organization (hierarchical) are forced into unnatural buckets
+**結果**：概念解説・ハンドブック・参加レポ・学習記事ばかりが集まり、当事者の現場アーキ
+判断は得られない
 
-**Fix**: Accept asymmetry. Strategy ≈ 3, Implementation ≈ 5-6, Organization
-≈ 4. See ADR-0004.
+**対策**：G3（自社プロダクトでの判断）と G7（検索の深さ）を必ず通す。手法名ではなく
+「人物・事象起点で本文を読み込んでから採否判定」する。
 
-### #17 — "One theme = one session" thinking
+### #12 — 職種カテゴリの「縁」が壊れる
 
-**Symptom**: Calculate "should we add a 5th top theme to fit 5 sessions"
+**症状**：VPoE／アーキテクト／ML エンジニア／スタートアップ CTO 等、Matrix B 対象 7 職種に
+収まらない隣接職種の記事を、BE/FS や TL 行にそのまま入れてしまう
 
-**Result**: Themes become quota labels, not sorting axes
+**結果**：同じ著者が「TL 行では OK、BE/FS 行では NG」になる構造的な行間齟齬が発生
 
-**Fix**: Themes are CFP / speaker sorting axes. Session count is decided
-separately.
+**対策**：隣接職種ルールに従い、行ごとに G5 厳密適合をチェック。前提知識枠への振り分けも併用する。
 
-### #18 — AI overrepresentation
+### #13 — 会社単位でフェーズを判断する
 
-**Symptom**: Every mid theme has an AI angle
+**症状**：「Sansan はメガベンチャー」のように会社単位で P 帰属を判定し、
+事業ユニット別の違いを無視する
 
-**Result**: Non-AI core ideas (legacy modernization, organization,
-foundational principles) get crowded out; target audience may turn off
+**結果**：同じ会社内でも事業ユニットごとにフェーズが異なるのに、平均化された誤帰属が起きる
 
-**Fix**: AI as one topic among many. Phase 4.6 critical review explicitly
-checks AI bias.
+**対策**：ハードゲート G2「**所属プロダクト（事業ユニット粒度）** のフェーズが特定可能」を
+必ず通す。会社単位ではなくプロダクト単位で再判定する。
 
-### #19 — Binary-trap framing
+### #14 — 業界トレンド・他社事例を自社事例として誤採用
 
-**Symptom**: Mid theme split as "Expand vs Consolidate", "Centralize vs
-Decentralize"
+**症状**：「業界の REST API トレンド」「Backend for Agent の概念整理」のような
+業界解説・他社事例まとめを、当事者の自社判断と混同して採用する
 
-**Result**: A third option (e.g., "stay independent") gets lost
+**結果**：「現場で何を判断したか」の一次情報が不足し、コアテーマ抽出の根拠が弱くなる
 
-**Fix**: Try 3-way or spectrum framings. "Expand / Connect / Separate" beats
-"Expand vs Consolidate".
+**対策**：ハードゲート G3「**自社プロダクトでの** アーキ判断・実装」を必ず通す。
+業界トレンド系の有用な記事は前提知識枠に分離する。
 
-### #20 — Label-only sub themes
+### #15 — 判定基準にフェーズ課題・組織体制・経営宣言を混ぜる
 
-**Symptom**: Sub themes are taxonomy labels ("Microservices", "Data platform")
+**症状**：判定基準を書くときに、フェーズ課題（「ADR 運用形骸化」「自律と統制」）／
+組織体制（「専任 SRE を置く余裕がない」）／アーキ前提決め打ち（「数十単位のマイクロサービス」）／
+経営宣言（「AI-First 宣言」）を混ぜて記述する
 
-**Result**: CFP applicants/speakers can't see what's actually being debated
+**結果**：claude.ai が「このプロダクトがそのフェーズに該当するか」を **外部から客観判断する材料**
+として使えない
 
-**Fix**: Write as discussion points: "Service boundary redrawing and
-modular-monolith rollback", "Data platform genre normalization across multiple
-products".
+**対策**：判定基準は **3 要素（サービス属性／プレス・外部表記／アーキシグナル）** で構成。
+組織体制／アーキ前提決め打ち／フェーズ課題／経営宣言は判定基準に入れない。
+
+---
+
+## セッションテーマ構造化の失敗（ADR-0004）
+
+### #16 — 全テーマで抽象度を揃えようとする
+
+**症状**：戦略・実装・組織のすべてで「中テーマ数」「小テーマ数」を機械的に揃える
+
+**結果**：戦略系（抽象化可能）と実装系（専門領域分かれ）と組織系（階層構造）の
+本質的な性質差が消え、無理に揃えた粒度が不自然になる
+
+**対策**：各大テーマの本質に合わせて粒度を非対称に許容する
+（戦略 ≈ 3／実装 ≈ 5-6／組織 ≈ 4）。
+
+### #17 — 1 テーマ = 1 セッションと考える
+
+**症状**：「中テーマ数 = セッション数」と捉え、テーマを増やすか減らすかをセッション数で判断する
+
+**結果**：テーマ構造化が「セッション割り当て」に矮小化され、CFP の応募者振り分け軸・
+登壇者リサーチのグルーピング軸として機能しなくなる
+
+**対策**：テーマは **整理用** であり、1 テーマから複数セッションが派生してよい。
+「Why/What・How・Who で切る」枠組みを優先する。
+
+### #18 — AI 偏重で他論点が薄まる
+
+**症状**：AI の重要性に引きずられ、すべての中テーマに AI を関連させようとする／
+AI を独立大テーマにしすぎる
+
+**結果**：「AI 以外の論点（レガシー刷新・組織論・規模拡大の継続痛み）」が薄くなり、
+ターゲット（メガベン以上の TL/EM）が「うちは違う」と離れる
+
+**対策**：「AI 偏重チェック」で見直す。AI を 1 つの論点として扱い、戦略系の中テーマで
+「未来・現在・過去〜未来」のバランスを取る。
+
+### #19 — 二項対立で切って取りこぼす
+
+**症状**：「広げる vs 統合する」「自律 vs 統制」のような二項対立で中テーマを切る
+
+**結果**：「あえて分けたままにする」「ROI で維持を判断する」のような第三の選択肢が抜ける
+
+**対策**：複数軸候補を出し、三つ巴・スペクトラム型の切り方も検討する
+（例：広げる／つなぐ／分ける／取り込む の 4 方向）。
+
+### #20 — 「やっていること」の列挙で論点にならない
+
+**症状**：小テーマが「マイクロサービス化」「データ基盤」のように、やっていることの名前だけになる
+
+**結果**：「実行時に議論されるポイント」が見えず、CFP 応募者・登壇者が何を話せばよいか不明
+
+**対策**：OK/NG 例に従い、「サービス境界の引き直しとモジュラーモノリスへの揺り戻し」
+「既存 DB からの段階的脱却」のような **議論ポイント** で書く。

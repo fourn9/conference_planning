@@ -1,79 +1,74 @@
-# ADR-0001: Research source evaluation and size-phase cross-cut
+# ADR-0001: ソース評価と規模 × フェーズクロスカット
 
 - **Status**: Accepted
 - **Date**: 2026-05
 - **Tags**: research, methodology
 - **Extended by**: [ADR-0002](0002-3d-research-framework.md)
 
-## Context
+## Context（背景・問題）
 
-Early conference research drew from a mix of:
+初期のカンファレンスリサーチは以下の混合から引かれていた：
 
-- Personal tech blogs
-- Company tech blogs
-- Conference talks
-- Concept / handbook articles
-- Survey / list articles
+- 個人の技術ブログ
+- 企業の技術ブログ
+- カンファレンス登壇
+- 概念／ハンドブック記事
+- サーベイ／リスト記事
 
-Without explicit source-quality evaluation, all were weighted equally. Result:
-concept articles and "10 best microservices articles" lists got the same
-weight as first-hand engineer accounts. Personas built on this mix were
-average-ed and didn't reflect real practitioner experience.
+明示的なソース品質評価なしには、すべてが等しく重み付けされた。結果：概念記事と
+「マイクロサービスのベスト記事 10 選」のようなリストが、当事者エンジニアの一人称
+アカウントと同じ重みを得ていた。この混合の上に構築されたペルソナは平均化され、
+実際の実践者経験を反映しなかった。
 
-Additionally, when segmenting by company size alone, "what each size cares
-about" was inferred from the cross-cut of unevaluated sources — circular.
+加えて、企業規模だけでセグメントすると、「各規模が何を気にしているか」は評価されていない
+ソースのクロスカットから推論されていた — 循環的。
 
-## Decision
+## Decision（決定）
 
-Introduce two practices:
+2 つの実践を導入：
 
-### 1. Source-quality evaluation
+### 1. ソース品質評価
 
-Each source URL is tagged with:
+各ソース URL に以下のタグを付ける：
 
-- **Author's role** (explicit / inferred / unknown)
-- **First-hand degree** (first-hand / second-hand / third-hand)
-- **Time window** (current standard: 2024-01 to today; startups extend to
-  2021)
+- **著者の役割**（明示／推測／不明）
+- **当事者度**（一人称／二次／三次）
+- **時間枠**（現在の標準：2024-01 〜 今日；スタートアップは 2021 まで延長）
 
-### 2. Size × Phase cross-cut
+### 2. 規模 × フェーズクロスカット
 
-Companies × purpose (P1-P6) becomes a 2D cross-cut. Each cell uses sources
-filtered through the source-quality evaluation above.
+企業 × 目的（P1-P6）が 2D クロスカットになる。各セルは上記のソース品質評価で
+フィルタされたソースを使う。
 
-This breaks the circularity: business strategy (IR/strategy) feeds size
-classification, then engineering content (filtered) feeds the phase-level
-detail.
+これが循環性を破る：事業戦略（IR ／戦略）が規模分類を養い、その後エンジニアリング
+コンテンツ（フィルタ済み）がフェーズレベルの詳細を養う。
 
-## Consequences
+## Consequences（結果・影響）
 
 ### Positive
-- Source quality becomes auditable
-- Persona work has a concrete evidence base
-- Circular reasoning between "size" and "topics" broken
+- ソース品質が監査可能になる
+- ペルソナ作業に具体的な証拠ベースができる
+- 「規模」と「トピック」の循環推論が壊れる
 
 ### Negative / Trade-offs
-- Higher upfront cost per URL (must check author role, date, hand-degree)
-- Source pool shrinks (~50-70% rejection initially)
+- URL あたりの事前コスト増加（著者の役割、日付、当事者度をチェックする必要）
+- ソースプールが縮小（最初は 50-70% 却下）
 
 ### Risks
-- "First-hand" is a judgment call; teams must align on edge cases
-- Startups have fewer 2024+ sources — extended time window per ADR
+- 「一人称」は判断の余地あり；チームはエッジケースで合意する必要
+- スタートアップは 2024+ のソースが少ない — 延長時間枠を ADR で
 
-## Alternatives Considered
+## Alternatives Considered（検討した代替案）
 
-### Alt A: No source evaluation, weight everything equally
+### 代替案 A：ソース評価なし、すべて等しく重み付け
 
-Rejected — produced averaged personas that no one recognized.
+却下 — 誰も認識しない平均化ペルソナを生む。
 
-### Alt B: Source evaluation but no cross-cut (size only)
+### 代替案 B：ソース評価あり、クロスカットなし（規模のみ）
 
-Rejected — still left "what each size cares about" inferred from a
-self-validating sample.
+却下 — それでも「各規模が何を気にしているか」が自己検証サンプルから推論される。
 
 ## References
 
-- Extended by ADR-0002 (3D framework introduces purpose axis as a first-class
-  cross-cut)
-- Skill: `skills/validation/hardgate-evaluation/` (operationalizes the source
-  evaluation)
+- ADR-0002 に拡張（3D フレームワークは目的軸を一級クロスカットとして導入）
+- スキル：`skills/validation/hardgate-evaluation/`（ソース評価を運用化）

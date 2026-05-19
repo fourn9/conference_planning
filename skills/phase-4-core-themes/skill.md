@@ -5,110 +5,105 @@ prerequisites: [phase-3-matrix-b]
 estimated_time: 2-4 hours
 ---
 
-# Skill: Phase 4 — Core Theme Extraction
+# スキル：Phase 4 — コアテーマ抽出
 
-## Purpose
+## 目的
 
-Extract cross-cutting themes from Matrix B that will become session topics.
-Layer them with a heatmap and audience-shape clustering to surface clusters
-that wouldn't be visible from raw cell data.
+Matrix B から、セッショントピックになるクロスカットテーマを抽出する。
+生セルデータからは見えないクラスタを浮かび上がらせるため、ヒートマップと
+audience-shape クラスタリングを重ねる。
 
-## When to call this skill
+## このスキルを呼び出すとき
 
-- Phase 3 is `completed`
-- `conference-planning.yml` shows `phase_4_core_themes: pending`
+- Phase 3 が `completed`
+- `conference-planning.yml` に `phase_4_core_themes: pending`
 
-## Steps (for the agent)
+## 手順（エージェント向け）
 
-### Step 4.1: Mechanical extraction (4-a)
+### Step 4.1：機械的抽出（4-a）
 
-For each "things to explore" entry across all Matrix B cells, identify
-themes that appear in 2+ cells (different jobs × purposes).
+Matrix B 全セルにわたる「知りたいこと」エントリについて、
+2+ セル（異なる職種 × 目的）に出現するテーマを特定する。
 
-These are candidate cross-cutting themes (T1, T2, T3, …).
+これらが候補クロスカットテーマ（T1、T2、T3、…）。
 
-### Step 4.2: Topic-origin heatmap (4-b)
+### Step 4.2：トピック起点ヒートマップ（4-b）
 
-For each candidate theme, assign a per-job × per-size temperature mark:
+各候補テーマについて、規模 × 職種ごとの温度マークを割り当てる：
 
-| Temperature | Meaning |
+| 温度 | 意味 |
 |---|---|
-| ◎ | Self-relevant; will attend |
-| ○ | Interested |
-| △ | Watches peripherally |
-| × | Not applicable |
+| ◎ | 自分ごと、参加する |
+| ○ | 興味あり |
+| △ | 横目で見る |
+| × | 該当しない |
 
-Build one heatmap per topic (T1, T2, …, T16). Topics typically settle to
-10-16 cross-cutting themes.
+トピックごとに 1 ヒートマップ。トピックは通常 10〜16 クロスカットテーマに落ち着く。
 
-### Step 4.3: Audience-shape clustering (4-c)
+### Step 4.3：audience-shape クラスタリング（4-c）
 
-Group topics not by topic similarity but by **who would attend**:
+トピックを類似性ではなく、**誰が参加するか** で束ねる：
 
-- Topics with similar temperature patterns (same hot zones) belong in the
-  same audience cluster
-- Topics with broad ◎ across multiple sizes/jobs are KEYNOTE candidates
-- Topics with narrow ◎ are TRACK candidates
+- 同じ温度パターン（同じホットゾーン）のトピックは同じ聴衆クラスタに属する
+- 複数規模 × 職種で広く ◎ のトピックは KEYNOTE 候補
+- ◎ が狭いトピックは TRACK 候補
 
-Common clusters (your domain will produce its own):
-- Legacy / regulation axis (non-tech ↔ tech enterprise)
-- Platform / governance axis (tech enterprise ↔ growth-stage)
-- First-specialization axis (growth-stage ↔ startup)
-- Pre-PMF axis (startup ↔ pre-PMF)
-- AI common (horizontal across all sizes)
+典型的クラスタ（あなたの領域は独自に生成する）：
+- レガシー / 規制軸（非 IT ↔ IT 大手）
+- プラットフォーム / 統制軸（IT 大手 ↔ 成長期）
+- 最初の専任化軸（成長期 ↔ スタートアップ）
+- PMF 前軸（スタートアップ ↔ PMF 前）
+- AI 共通（全規模を横断）
 
-### Step 4.4: Rank by reach
+### Step 4.4：リーチでランク付け
 
-| Reach | Condition | Use |
+| リーチ | 条件 | 用途 |
 |---|---|---|
-| Widest | 6 jobs × 5 sizes | Keynote axis |
-| Wide | 4-5 jobs × 4-5 sizes | Main-track |
-| Narrow / hot | 2-3 jobs × 1-2 sizes | Sub-track / pickup |
+| 最広 | 6 職種 × 5 規模 | 基調軸 |
+| 広 | 4〜5 職種 × 4〜5 規模 | メイントラック |
+| 狭 / ホット | 2〜3 職種 × 1〜2 規模 | サブトラック / ピックアップ |
 
-### Step 4.5: Identify keynote-axis candidates
+### Step 4.5：基調軸候補を特定
 
-Topics in the "widest" category that fit a thought-leadership angle.
-These will pair with Phase 5 speaker research.
+「最広」カテゴリの中で、ソートリーダーシップ角度に合うトピック。
+これらが Phase 5 登壇者リサーチとペアリングされる。
 
-### Step 4.6: Genre balance check
+### Step 4.6：ジャンルバランスチェック
 
-If your Phase 3 already flagged AI overrepresentation, actively scout for
-non-AI cross-cutting themes (e.g., "evolutionary architecture", "audit logs",
-"event-driven backends") to add to candidate pool.
+Phase 3 で AI 過剰表現がフラグされていたら、非 AI のクロスカットテーマ
+（例：「進化的アーキテクチャ」「監査ログ」「イベント駆動バックエンド」）を
+意識的に探して候補プールに追加。
 
-### Step 4.7: Update state
+### Step 4.7：状態を更新
 
 ```yaml
 phases:
   phase_4_core_themes:
     status: completed
-    notes: "16 cross-cutting themes. 3 widest-reach keynote candidates. 4 audience-shape clusters."
+    notes: "16 クロスカットテーマ。3 つの最広リーチ基調候補。4 つの audience-shape クラスタ。"
 ```
 
-Log to `decisions-log.md` with the keynote-candidate count and the cluster
-structure.
+`decisions-log.md` に基調候補数とクラスタ構造をログ。
 
-## Templates used
+## 使うテンプレート
 
-- `templates/session-theme-structure.md` (later — Phase 4.6 fills it)
+- `templates/session-theme-structure.md`（後で — Phase 4.6 で記入）
 
-## Validation
+## 検証
 
-- [ ] Each candidate theme has a heatmap, not just a count
-- [ ] Audience-shape clusters are documented (which sizes × jobs anchor each)
-- [ ] Keynote candidates flagged with rationale
-- [ ] AI bias check applied (if flagged in Phase 3)
+- [ ] 各候補テーマが数だけでなくヒートマップを持つ
+- [ ] audience-shape クラスタが文書化されている（どの規模 × 職種がアンカーか）
+- [ ] 基調候補が根拠と共にフラグされている
+- [ ] AI バイアスチェックを適用（Phase 3 でフラグされていれば）
 
-## Related
+## 関連
 
-- ADR: `decisions/0002-3d-research-framework.md`
-- Methodology: `methodology/conference-planning-framework.md` (Phase 4)
-- Next skill: `skills/phase-4-5-internal-validation/`
+- ADR：`decisions/0002-3d-research-framework.md`
+- 方法論：`methodology/conference-planning-framework.md`（Phase 4）
+- 次スキル：`skills/phase-4-5-internal-validation/`
 
-## Failure patterns to watch
+## 注意すべき失敗パターン
 
-- Settling for a "clean 3-cluster split" (#7) — the actual audience structure
-  often has 4-5 cluster shapes
-- Grouping topics by superficial similarity (#8) — use the heatmap, not the
-  topic name
-- AI dominance crowding out non-AI clusters (#18)
+- 「綺麗な 3 クラスタ分割」で満足（#7） — 実際の聴衆構造はしばしば 4〜5 クラスタ形状
+- トピックの表層的類似性でグループ化（#8） — トピック名ではなくヒートマップを使う
+- AI 支配が非 AI クラスタを押しのける（#18）

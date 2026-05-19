@@ -1,79 +1,78 @@
-# AGENTS.md — Prerequisites for Any LLM Agent
+# AGENTS.md — 任意の LLM エージェント向け前提
 
-> Generic agent-facing instructions. If you are Claude Code, read `CLAUDE.md`
-> first (it supersedes this file). This file is for non-Claude agents (Codex,
-> Cursor, custom GPT-based agents, etc.).
+> 汎用エージェント向け指示書。Claude Code を使っている場合は、先に `CLAUDE.md`
+> を読んでください（こちらが優先されます）。このファイルは Claude 以外の
+> エージェント（Codex、Cursor、独自 GPT ベースエージェント等）向けです。
 
-## What this repository is
+## このリポジトリは何か
 
-A framework that lets an LLM agent guide a human through conference planning.
-The agent is the "companion"; the human makes final decisions.
+人間がカンファレンス企画を進める際に、LLM エージェントがそれを伴走するための
+フレームワーク。エージェントは「伴走者」、人間が最終判断を下します。
 
-## What an agent needs to do, at minimum
+## エージェントが最低限やるべきこと
 
-1. Read `README.md` to understand the project's purpose
-2. Read `conference-planning.yml` to know the user's current phase
-3. Read the relevant `skills/<phase>/skill.md` for what to do next
-4. Use `templates/` to format outputs
-5. Validate outputs against `failure-patterns.md` and `skills/validation/`
+1. `README.md` を読み、プロジェクトの目的を理解
+2. `conference-planning.yml` を読み、ユーザーの現在フェーズを把握
+3. 該当する `skills/<phase>/skill.md` を読み、次に何をするか把握
+4. `templates/` を使ってアウトプットをフォーマット
+5. `failure-patterns.md` と `skills/validation/` でアウトプットを検証
 
-## Repository-level guarantees
+## リポジトリレベルの保証
 
-- All skills are markdown. No code execution required.
-- All templates are markdown with clear schemas.
-- All ADRs (`decisions/`) explain *why* a choice was made.
-- The user's data is **never** stored in this repo — only the framework lives here.
+- すべてのスキルは markdown です。コード実行不要。
+- すべてのテンプレートは明確なスキーマ付きの markdown です。
+- すべての ADR（`decisions/`）は **なぜ** その選択をしたかを説明します。
+- ユーザーのデータは **このリポに保存しません** — フレームワークのみが住みます。
 
-## Agent capability assumptions
+## エージェント能力の前提
 
-This framework assumes the agent can:
+このフレームワークはエージェントに以下を想定しています：
 
-- Read and write local files
-- Hold multi-step plans across a session
-- Defer to the user for irreversible decisions (e.g., speaker invitations)
-- Read documentation on-demand (`methodology/`, `decisions/`)
+- ローカルファイルの読み書き
+- 複数ステップにわたる計画の保持
+- 不可逆な判断（登壇者招聘等）はユーザーに委ねる
+- オンデマンドでドキュメントを読む（`methodology/`、`decisions/`）
 
-This framework does **not** assume the agent can:
+このフレームワークは以下を **想定していません**：
 
-- Browse the web autonomously (some skills ask the agent to delegate research to
-  the user via a copy-paste prompt to claude.ai Deep Research mode)
-- Send email or DMs (output is always a draft for the user to review and send)
+- 自律的なウェブブラウジング（一部スキルは、claude.ai Deep Research モードに
+  ユーザー経由でプロンプトを渡す形式を採用）
+- メールや DM の送信（出力は常にユーザーがレビューする下書き）
 
-## Recommended agent workflow
+## 推奨ワークフロー
 
 ```
-User says: "I want to plan a conference."
+ユーザー：「カンファレンスを企画したい」
 ↓
-Agent reads conference-planning.yml
+エージェントが conference-planning.yml を読む
 ↓
-Agent: "You're at Phase X. Next action: Y. I'll call skill Z. OK?"
+エージェント：「現在 Phase X です。次のアクション：Y。スキル Z を呼びます。よろしいですか？」
 ↓
-User: "Go."
+ユーザー：「進めて」
 ↓
-Agent reads skills/<phase>/skill.md
+エージェントが skills/<phase>/skill.md を読む
 ↓
-Agent executes the steps, producing output in templates/<...> format
+エージェントが手順を実行し、templates/<...> 形式でアウトプットを生成
 ↓
-Agent validates output (hard gates, failure patterns, critical review × 2)
+エージェントがアウトプットを検証（ハードゲート、失敗パターン、批判的見直し ×2）
 ↓
-Agent updates conference-planning.yml and decisions-log.md
+エージェントが conference-planning.yml と decisions-log.md を更新
 ↓
-Agent: "Phase X done. Next: Phase X+1. Should I continue?"
+エージェント：「Phase X 完了。次は Phase X+1。続けますか？」
 ```
 
-## Required: critical review behavior
+## 必須：批判的見直しの振る舞い
 
-When you (the agent) produce any structured artifact:
+あなた（エージェント）が構造化された成果物を作成したら：
 
-1. State the artifact
-2. Ask yourself "is this really correct?"
-3. Identify the strongest 1-2 weaknesses
-4. Suggest improvements
-5. Ask the user to confirm before claiming completion
+1. 成果物を提示
+2. 自分自身に「本当にそうか？」と問う
+3. 最も強い弱点 1〜2 個を特定
+4. 改善案を提示
+5. 完了を主張する前にユーザーの確認を求める
 
-This is non-negotiable. See `CLAUDE.md §2.2` for rationale.
+これは交渉不可です。理由は `CLAUDE.md §2.2` を参照。
 
-## License and contribution
+## ライセンスと貢献
 
-MIT-licensed. See `CONTRIBUTING.md` for how to add skills, improve methodology,
-or share case studies.
+MIT ライセンス。スキル追加・方法論改善・事例共有の方法は `CONTRIBUTING.md` を参照。

@@ -1,4 +1,4 @@
-# ADR-0002: 3D Research Framework (Size × Purpose × Job)
+# ADR-0002: 3D リサーチフレームワーク（規模 × 目的 × 職種）
 
 - **Status**: Accepted
 - **Date**: 2026-05
@@ -6,113 +6,103 @@
 - **Extends**: [ADR-0001](0001-research-source-evaluation.md)
 - **Extended by**: [ADR-0003](0003-matrix-b-research-hardgate.md), [ADR-0004](0004-session-theme-structuring.md)
 
-## Context
+## Context（背景・問題）
 
-Building on ADR-0001 (source evaluation + size × phase cross-cut), the
-framework still showed three structural problems:
+ADR-0001（ソース評価 + 規模 × フェーズクロスカット）の上に構築しても、フレームワークは
+依然として 3 つの構造的問題を見せた：
 
-1. **Same job, different purpose → different interests**: A backend engineer
-   in a "new launch" phase cares about different things than a backend engineer
-   in a "modernization" phase. Mixing these averaged out the persona.
+1. **同職種でも、目的によって関心が異なる**：「新規立ち上げ」フェーズの BE と
+   「モダナイゼーション」フェーズの BE は別物。混ぜると平均化された誰にも刺さらないペルソナ。
 
-2. **Circular reasoning between size and architecture topics**: Architecture
-   topics from tech blogs were being used to classify companies — but tech
-   blog content depends on what the company is actually investing in. Loop.
+2. **規模とアーキテクチャトピックの循環推論**：技術ブログのアーキテクチャトピックが
+   企業を分類するのに使われていた — しかし技術ブログのコンテンツは企業が実際に何に
+   投資しているかに依存する。ループ。
 
-3. **Issue / Background / Reason / Things-to-explore conflated**: A single
-   field "challenges in this cell" mixed observation (what), context (where/
-   when), interpretation (why), and exploration ideas (what to explore). No
-   testability.
+3. **課題／背景／理由／知りたいこと の混在**：単一フィールド「このセルの課題」が
+   観察（何）、文脈（どこ・いつ）、解釈（なぜ）、探索アイデア（何を探究）を混ぜていた。
+   検証可能性なし。
 
-4. **"Things to explore" interpretation drift**: Some used it as hearing
-   questions for engineers; others used it as session theme seeds for
-   organizers. Different downstream uses.
+4. **「知りたいこと」解釈のドリフト**：エンジニアへのヒアリング質問として使う派と、
+   主催者向けのセッションテーマ素材として使う派が混在。下流の異なる用途。
 
-## Decision
+## Decision（決定）
 
-Adopt a **3-axis decomposition into two 2D matrices**:
+**3 軸を 2 つの 2D マトリクスに分解** を採用：
 
-### Axes
+### 軸
 
-- **Size** (5 segments): non-tech enterprise / tech enterprise / growth-stage /
-  startup / pre-PMF
-- **Purpose** (6 levels, P1-P6): new launch / scaling / multi-product
-  integration / modernization / AI add-on / AI-native rebuild
-- **Job** (7 high-priority): BE/FS / TL / EM / SRE / infra / security / data
+- **規模**（5 セグメント）：非 IT 大手 / IT 大手 / 成長期 / スタートアップ / PMF 前
+- **目的**（6 レベル、P1-P6）：新規立ち上げ / スケール / マルチプロダクト統合 /
+  モダナイゼーション / AI 組み込み / AI ネイティブ再構築
+- **職種**（高優先 7）：BE/FS / TL / EM / SRE / インフラ / セキュリティ / データ
 
-### Two 2D matrices
+### 2 つの 2D マトリクス
 
-- **Matrix A**: Size × Purpose (business-strategy layer, sourced from IR /
-  strategy / executives)
-- **Matrix B**: Job × Purpose (technical-implementation layer, sourced from
-  tech blogs / talks / engineering podcasts)
+- **Matrix A**：規模 × 目的（事業戦略レイヤー、IR ／戦略／経営層から得る）
+- **Matrix B**：職種 × 目的（技術実装レイヤー、技術ブログ／登壇／エンジニアリング
+  ポッドキャストから得る）
 
-Both share the **Purpose axis** as their spine.
+両方が **目的軸** を共通の背骨として共有。
 
-### Matrix B cell structure (mandatory)
+### Matrix B のセル構造（必須）
 
-Each cell has 4 numbered sections:
+各セルに 4 つの番号付きセクション：
 
-1. **Issue (What)**: observed gap
-2. **Background (Where / When / How)**: factual context
-3. **Reason (Why)**: hypothesized cause
-4. **Things to explore (= session theme seeds)**: abstract topics for
-   speakers
+1. **課題（What）**：観察されたギャップ
+2. **背景（Where / When / How）**：事実としての文脈
+3. **理由（Why）**：仮説された原因
+4. **知りたいこと（= セッションテーマ素材）**：登壇者向けの抽象トピック
 
-Same numbering across sections (issue 1 ↔ background 1 ↔ reason 1 ↔ explore 1).
+セクション間で同じ番号付け（課題 1 ↔ 背景 1 ↔ 理由 1 ↔ 知りたい 1）。
 
-### "Things to explore" = session theme seeds
+### 「知りたいこと」= セッションテーマ素材
 
-Not hearing questions. Abstract topics suitable for speaker research and CFP
-applicants.
+ヒアリング質問ではない。登壇者リサーチと CFP 応募者に適した抽象トピック。
 
-## Consequences
+## Consequences（結果・影響）
 
 ### Positive
-- Persona depth: same-job-different-purpose interests are now distinguishable
-- Source layer separation prevents circular reasoning
-- Testability through fact / hypothesis separation
-- Session theme seeds traceable to specific cells
-- Reusable across conference domains
+- ペルソナの深さ：同職種・異目的の関心を区別可能に
+- ソースレイヤー分離で循環推論を防ぐ
+- 事実／仮説分離で検証可能性
+- セッションテーマ素材が特定のセルにトレース可能
+- カンファレンス領域を超えて再利用可能
 
 ### Negative / Trade-offs
-- 42 Matrix B cells × 4 sections = significant authoring cost
-- Background / reason fields require fact-collection and hypothesis-forming
-- Matrix A IR research is slower than tech-blog scanning
+- 42 Matrix B セル × 4 セクション = 著作コストが相当
+- 背景／理由フィールドは事実収集と仮説形成が必要
+- Matrix A の IR リサーチは技術ブログスキャンより遅い
 
 ### Risks
-- P5 vs P6 boundary is the most-mistaken (AI add-on vs AI-native)
-- "Active scope" annotation per cell can become subjective without
-  cross-checking against Matrix A
-- Startup time-window extensions risk getting applied elsewhere
+- P5 vs P6 境界は最も間違えやすい（AI 組み込み vs AI ネイティブ）
+- セルごとの「該当する規模」アノテーションが Matrix A とクロスチェックなしには
+  主観的になり得る
+- スタートアップ時間枠延長が他所に適用されるリスク
 
-## Alternatives Considered
+## Alternatives Considered（検討した代替案）
 
-### Alt A: 3D matrix (5×6×7=210 cells)
+### 代替案 A：3D マトリクス（5×6×7=210 セル）
 
-Rejected — too high cognitive load. Two 2D matrices keep mental tractability.
+却下 — 認知負荷が高すぎる。2 つの 2D マトリクスがメンタルトラクタビリティを保つ。
 
-### Alt B: Size × Job only (ADR-0001 extension)
+### 代替案 B：規模 × 職種のみ（ADR-0001 の延長）
 
-Rejected — misses the "same job, different purpose" insight that motivated
-this ADR.
+却下 — この ADR を動機付けた「同職種・異目的」の洞察を逃す。
 
-### Alt C: Size × Purpose only (job added later as a persona overlay)
+### 代替案 C：規模 × 目的のみ（職種は後にペルソナオーバーレイ）
 
-Rejected — job-specific concerns under each purpose lose granularity if
-attached only at persona time.
+却下 — ペルソナ作成時に職種を貼り付けると、職種固有の懸念が粒度を失う。
 
-### Alt D: Driver axis as primary (instead of purpose)
+### 代替案 D：ドライバー軸を主軸に（目的の代わりに）
 
-[Business growth] / [regulation] / [tech debt] / [AI integration] as the
-primary axis. Rejected — drivers and purposes overlap, and drivers are
-better captured in the Reason field.
+[事業成長] / [規制] / [技術負債] / [AI 統合] を主軸に。却下 — ドライバーと目的は
+重複し、ドライバーは理由フィールドでより良く捉えられる。
 
 ## References
 
-- Extends ADR-0001
-- Extended by ADR-0003 (Matrix B selection discipline)
-- Extended by ADR-0004 (theme structuring downstream)
-- Skills: `skills/phase-1-axis-definition/`, `skills/phase-2-matrix-a/`,
+- ADR-0001 を拡張
+- ADR-0003 が拡張（Matrix B 選定規律）
+- ADR-0004 が拡張（下流のテーマ構造化）
+- スキル：`skills/phase-1-axis-definition/`、`skills/phase-2-matrix-a/`、
   `skills/phase-3-matrix-b/`
-- Methodology: `methodology/conference-planning-framework.md`
+- 方法論：`methodology/conference-planning-framework.md`

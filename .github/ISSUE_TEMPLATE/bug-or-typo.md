@@ -1,19 +1,19 @@
 ---
-name: Bug / Typo / Broken link
-about: Report small fixes
+name: バグ / typo / リンク切れ
+about: 小さな修正の報告
 title: '[Fix] '
 labels: ['bug']
 assignees: []
 ---
 
-## Where
+## どこ
 
-File / path: ...
+ファイル / パス：...
 
-## What's wrong
+## 何が間違っているか
 
-(e.g., typo, broken link, inconsistent reference, contradiction with another file)
+（例：typo、リンク切れ、参照の不整合、別ファイルとの矛盾）
 
-## Suggested fix
+## 修正案
 
-(or just describe the problem and we'll fix)
+（または問題を説明してください、こちらで修正します）

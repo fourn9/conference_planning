@@ -1,37 +1,34 @@
 # Decisions
 
-Architecture Decision Records (ADRs) explaining *why* the framework makes
-specific methodology choices.
+フレームワークが特定の方法論判断を下した *なぜ* を説明する Architecture Decision Record（ADR）。
 
-## When to consult ADRs
+## ADR を参照するタイミング
 
-- You disagree with a framework default and want to know if alternatives were
-  considered
-- You're adapting the framework for a new domain and want to know if your
-  change conflicts with existing reasoning
-- Claude / your LLM agent references an ADR — read it to understand the
-  trade-off
+- フレームワークのデフォルトに同意できず、代替が検討されたか知りたい
+- 新しい領域にフレームワークを適応していて、変更が既存の推論と衝突しないか
+  知りたい
+- Claude ／あなたの LLM エージェントが ADR を参照 — トレードオフを理解するために
+  読む
 
-## ADR index
+## ADR インデックス
 
-- [0001 — Research source evaluation and size-phase cross-cut](0001-research-source-evaluation.md) — 2026-05
-- [0002 — 3D Research Framework (size × purpose × job)](0002-3d-research-framework.md) — 2026-05
-- [0003 — Matrix B research hardgate and process discipline](0003-matrix-b-research-hardgate.md) — 2026-05
-- [0004 — Session theme structuring methodology](0004-session-theme-structuring.md) — 2026-05
+- [0001 — ソース評価と規模 × フェーズクロスカット](0001-research-source-evaluation.md) — 2026-05
+- [0002 — 3D リサーチフレームワーク（規模 × 目的 × 職種）](0002-3d-research-framework.md) — 2026-05
+- [0003 — Matrix B リサーチの採否ハードゲートとプロセス規律](0003-matrix-b-research-hardgate.md) — 2026-05
+- [0004 — セッションテーマ構造化方法論](0004-session-theme-structuring.md) — 2026-05
 
-## Creating a new ADR
+## 新しい ADR の作成
 
-Use `template.md` as a starting point. Open a PR — discuss in Issues first
-if you're unsure whether it warrants an ADR vs. a smaller methodology update.
+`template.md` を出発点として使用。PR を開く — ADR か小さな方法論更新かが不明なら
+先に Issue で議論する。
 
-## Numbering
+## 番号付け
 
-Sequential. New ADRs get the next number. Numbers are never reused even if an
-ADR is superseded.
+連番。新しい ADR には次の番号が付く。番号は ADR が置き換えられても再利用されない。
 
-## Lifecycle states
+## ライフサイクル状態
 
-- **Proposed**: Draft, under discussion
-- **Accepted**: Adopted by the framework (current default behavior)
-- **Superseded**: Replaced by a later ADR (cross-reference both)
-- **Deprecated**: No longer recommended but kept for reference
+- **Proposed**：ドラフト、議論中
+- **Accepted**：フレームワークに採用（現在のデフォルト動作）
+- **Superseded**：後の ADR で置き換え（両方をクロスリファレンス）
+- **Deprecated**：もはや推奨しないが参考のため保持

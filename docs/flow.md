@@ -1,188 +1,178 @@
-# Flow — Phase-by-Phase
+# フロー — フェーズ別詳細
 
-The full conference planning flow. Claude Code follows this when guiding you.
+カンファレンス企画の全フロー。Claude Code がガイドする際にこれを辿ります。
 
-## Phase 1: Axis Definition
+## Phase 1：軸定義
 
-**Goal**: Define the three axes that will structure all later research.
+**目的**：後のすべてのリサーチを構造化する 3 つの軸を定義する。
 
-**Default axes** (adapt to your domain):
+**デフォルト軸**（あなたの領域に適応）：
 
-- **Size** (5 segments): non-tech enterprise / tech enterprise / growth-stage /
-  startup / pre-PMF
-- **Purpose** (6, P1-P6): new launch / scaling / integration / modernization /
-  AI add-on / AI-native
-- **Job** (7): BE/FS / tech lead / EM / SRE / infra / security / data
+- **規模**（5 セグメント）：非 IT 大手 / IT 大手 / 成長期 / スタートアップ / PMF 前
+- **目的**（6、P1-P6）：新規立ち上げ / スケール / 統合 / モダナイゼーション /
+  AI 組込 / AI ネイティブ
+- **職種**（7）：BE/FS / テックリード / EM / SRE / インフラ / セキュリティ / データ
 
-**Skill**: `skills/phase-1-axis-definition/`
+**スキル**：`skills/phase-1-axis-definition/`
 
-**Time**: 30 min
+**時間**：30 分
 
-**Output**: short markdown file with the three axes for your context.
-
----
-
-## Phase 2: Matrix A — Size × Purpose
-
-**Goal**: Map what companies of each size are actually investing in (purpose).
-
-**Source**: IR documents, mid-term plans, executive interviews, hiring pages,
-press releases. **NOT** tech blogs (those come in Phase 3).
-
-**Skill**: `skills/phase-2-matrix-a/`
-
-**Time**: Half a day (most delegated to claude.ai Deep Research)
-
-**Output**: 5 × 6 matrix with activity-level marks (◎○△×) and reference URLs.
-
-**Why first**: Anchors all later work in actual business strategy, not
-technical hype.
+**アウトプット**：あなたのコンテキストでの 3 軸を含む短い markdown ファイル。
 
 ---
 
-## Phase 3: Matrix B — Job × Purpose
+## Phase 2：Matrix A — 規模 × 目的
 
-**Goal**: Map what engineers in each job care about (under each purpose).
+**目的**：各規模の企業が実際に何に投資しているか（目的）をマップする。
 
-**Source**: Tech blogs, conference talks, podcasts, books — first-hand engineer
-output (not concept articles or trend summaries).
+**ソース**：IR 文書、中期計画、経営層インタビュー、採用ページ、プレスリリース。
+**技術ブログではない**（それは Phase 3）。
 
-**Skill**: `skills/phase-3-matrix-b/`
+**スキル**：`skills/phase-2-matrix-a/`
 
-**Time**: 3-5 hours (also delegated to claude.ai with hard-gate validation)
+**時間**：半日（大半は claude.ai Deep Research に委譲）
 
-**Output**: 7 × 6 matrix. Each cell has 4 sections:
-- Issues (What)
-- Background (Where/When/How)
-- Reasons (Why — hypotheses)
-- Things to explore (= session theme seeds)
+**アウトプット**：5 × 6 マトリクス、活動レベルマーク（◎○△×）と参考 URL 付き。
 
-**Validation**: G1-G7 hard gates (`skills/validation/hardgate-evaluation/`).
-Expect a 15-25% adoption rate from raw research.
+**なぜ最初に**：その後の作業すべてを、技術的な誇大宣伝ではなく実際の事業戦略に
+アンカーする。
 
 ---
 
-## Phase 4: Core Theme Extraction
+## Phase 3：Matrix B — 職種 × 目的
 
-**Goal**: Pull out the cross-cutting themes that will become session topics.
+**目的**：各職種のエンジニアが何を気にしているか（目的別）をマップする。
 
-Three sub-steps:
+**ソース**：技術ブログ、カンファレンス登壇、ポッドキャスト、書籍 — 当事者エンジニアの
+アウトプット（概念解説や業界トレンド記事ではない）。
 
-- **4-a Mechanical extraction**: themes that appear in multiple Matrix B cells
-- **4-b Topic-origin heatmap**: assign ◎○△× per (size × job) for each topic
-- **4-c Audience-shape clustering**: group topics by who'd attend, not by topic
-  similarity
+**スキル**：`skills/phase-3-matrix-b/`
 
-**Skill**: `skills/phase-4-core-themes/`
+**時間**：3〜5 時間（こちらも claude.ai に委譲、ハードゲート検証付き）
 
-**Time**: 2-4 hours
+**アウトプット**：7 × 6 マトリクス。各セルには 4 セクション：
+- 課題（What）
+- 背景（Where/When/How）
+- 理由（Why — 仮説）
+- 知りたいこと（= セッションテーマ素材）
 
-**Output**: Ranked list of cross-cutting themes (e.g., T1-T16), with intended
-audience clusters.
-
----
-
-## Phase 4.5: Internal Validation
-
-**Goal**: Test your Matrix B and core theme hypotheses against real engineers
-in your target.
-
-**Method**: Send 2-4 target-fit engineers a structured DM with:
-- The purpose axis definition (for them to self-locate)
-- Your hypotheses about their challenges (for confirm/deny)
-- An invitation to add what's missing
-
-**Skill**: `skills/phase-4-5-internal-validation/`
-
-**Time**: 2-3 days (calendar time; <2 hours of your actual work)
-
-**Output**: Matrix B v2 with adjustments. New angles added (the framework
-itself was improved this way — see `decisions/0002`).
+**検証**：G1-G7 ハードゲート（`skills/validation/hardgate-evaluation/`）。
+生リサーチからの採用率は通常 15-25%。
 
 ---
 
-## Phase 4.6: Session Theme Structuring
+## Phase 4：コアテーマ抽出
 
-**Goal**: Turn cross-cutting themes into a hierarchy (top → mid → sub themes)
-that CFP applicants and speakers can locate themselves in.
+**目的**：セッショントピックになる、クロスカットテーマを引き出す。
 
-**Sub-steps** (handled by the skill):
+3 つのサブステップ：
 
-1. Input review + tagline candidate
-2. Top-theme provisional setup (3-5)
-3. **Accept granularity asymmetry** (top theme A might have 3 mids, top theme
-   B might have 6 mids)
-4. Mid-theme axis selection (time / layer / decision / contrast / phase / agent
-   / hierarchy)
-5. Sub-theme = "discussion points when executing", not labels
-6. Critical review loop ×2 minimum
-7. Missing-topic check (against past data OR adjacent conferences if no past
-   data)
-8. Horizontal layer (design philosophy) + tagline finalization
+- **4-a 機械的抽出**：複数 Matrix B セルに出現するテーマ
+- **4-b トピック起点ヒートマップ**：各トピックを規模 × 職種で ◎○△× 割り当て
+- **4-c audience-shape クラスタリング**：トピック類似性ではなく、誰が参加するかで束ねる
 
-**Skill**: `skills/phase-4-6-session-theme-structuring/`
+**スキル**：`skills/phase-4-core-themes/`
 
-**Time**: 2-3 days
+**時間**：2〜4 時間
 
-**Output**: top theme × mid theme × sub theme structure + tagline.
+**アウトプット**：クロスカットテーマのランク付きリスト（例：T1-T16）、聴衆クラスタ付き。
 
 ---
 
-## Phase 5: Speaker Research
+## Phase 4.5：内部検証
 
-**Goal**: For each sub theme that needs a session, identify 1-3 candidate
-speakers with G1-G7 verification.
+**目的**：Matrix B とコアテーマ仮説を、ターゲットの実際のエンジニアに対して検証する。
 
-This phase is intentionally lightly templated. Each event needs a custom
-research prompt depending on the domain. Use Phase 3's claude.ai prompt as a
-starting template, but research **people**, not URLs.
+**方法**：ターゲット適合エンジニア 2〜4 名に、構造化された DM を送る：
+- 目的軸定義（自己定位用）
+- 彼らの課題に関するあなたの仮説（確認・反証用）
+- 抜け論点の追加招待
 
-**Hard gates (people version)**:
-- G1: Identifiable name, current employer, role
-- G2: Recent (2024+) verifiable output
-- G3: First-hand experience at relevant scale
-- G4: URLs are real and the person actually said it
-- G5: Strict theme match
-- G6: Output beyond title — actual content
-- G7: Contextual match, not just keyword
+**スキル**：`skills/phase-4-5-internal-validation/`
 
-Plus, for sponsor-conflict avoidance:
-- Sponsor likelihood check (do they post jobs on your sponsor judgement
-  source?)
-- Same-company concentration (max 1 candidate per company)
-- Conflict of interest with your platform
+**時間**：2〜3 日（カレンダー時間；実作業 <2 時間）
 
-**Skill**: Extend the framework yourself (Phase 5 is intentionally pluggable).
+**アウトプット**：調整付きの Matrix B v2。新しい角度が追加される（フレームワーク自身も
+この方法で改善されてきた — `decisions/0002` 参照）。
 
 ---
 
-## Cross-phase: Decisions Log
+## Phase 4.6：セッションテーマ構造化
 
-Throughout all phases, Claude appends 1-3 line summaries to `decisions-log.md`
-(auto-created in your working directory). Use this as your timeline of
-"what we decided, when, why."
+**目的**：クロスカットテーマを階層（大→中→小）に変換し、CFP 応募者と登壇者が
+自分を位置付けられるようにする。
 
-When a recurring decision pattern emerges, Claude will suggest promoting it
-to an ADR in `decisions/` (you can copy `decisions/template.md`).
+**サブステップ**（スキルが扱う）：
+
+1. 入力レビュー ＋ キャッチコピー候補
+2. 大テーマの仮設定（3〜5）
+3. **粒度の非対称性を許容**（大テーマ A は 3 中テーマ、大テーマ B は 6 中テーマ）
+4. 中テーマの軸選び（時間 / レイヤー / 判断 / 対立 / フェーズ / 主体 / 階層）
+5. 小テーマ = 「実行時の議論ポイント」、ラベルではない
+6. 批判的見直しループ ×2 最低
+7. 抜け論点チェック（過去データ、または過去データがない場合は隣接カンファ）
+8. 横軸（設計思想）＋ キャッチコピー最終化
+
+**スキル**：`skills/phase-4-6-session-theme-structuring/`
+
+**時間**：2〜3 日
+
+**アウトプット**：大テーマ × 中テーマ × 小テーマ構造 ＋ キャッチコピー。
 
 ---
 
-## Time totals
+## Phase 5：登壇者リサーチ
 
-| Path | Calendar time | Actual work time |
+**目的**：セッションが必要な各小テーマについて、G1-G7 検証済みの登壇者候補 1〜3 名を特定。
+
+このフェーズは意図的に軽くテンプレ化されている。各イベントは領域に応じた独自リサーチ
+プロンプトが必要。Phase 3 の claude.ai プロンプトを出発点として使い、**URL ではなく
+人物** をリサーチする。
+
+**ハードゲート（人物版）**：
+- G1：識別可能な氏名、現所属、役職
+- G2：直近（2024+）の検証可能なアウトプット
+- G3：関連スケールでの当事者経験
+- G4：URL が実在し、本人が実際にそう言った
+- G5：テーマへの厳密適合
+- G6：肩書きを超えたコンテンツ — 実際の中身
+- G7：キーワードではなく文脈一致
+
+さらに、スポンサー競合回避用：
+- スポンサー可能性チェック（候補の所属企業が自身の判定先で求人を出しているか？）
+- 同一企業集中（1 企業最大 1 候補）
+- ホストの主事業との利益相反
+
+**スキル**：フレームワーク自身で拡張してください（Phase 5 は意図的にプラガブル）。
+
+---
+
+## クロスフェーズ：判断ログ
+
+全フェーズを通じて、Claude は `decisions-log.md`（あなたの作業ディレクトリに自動作成）に
+1〜3 行のサマリを追記する。これを「何を、いつ、なぜ決めたか」のタイムラインとして使う。
+
+繰り返し現れる判断パターンが見えてきたら、Claude は `decisions/` の ADR 化を提案する
+（`decisions/template.md` をコピーして使う）。
+
+---
+
+## 時間の合計
+
+| パス | カレンダー時間 | 実作業時間 |
 |---|---|---|
-| Full flow (Phase 1 → 4.6) | ~2 weeks | ~5-8 days |
-| Speaker research (Phase 5) | weeks-months | days-weeks |
-| Minimum viable (small event, skip A or B) | ~3-5 days | ~2-3 days |
+| フルフロー（Phase 1 → 4.6） | 約 2 週 | 約 5〜8 日 |
+| 登壇者リサーチ（Phase 5） | 数週〜数ヶ月 | 数日〜数週 |
+| 最小実用版（小イベント、A または B スキップ） | 約 3〜5 日 | 約 2〜3 日 |
 
 ---
 
-## What's NOT in scope
+## 対象外
 
-- Venue selection, catering, registration platforms
-- Sponsor outreach scripts and pricing tiers
-- Day-of-event operations
-- Post-event analysis
+- 会場選定、ケータリング、登録プラットフォーム
+- スポンサー獲得スクリプト、価格ティア
+- 当日運営
+- 事後分析
 
-Those are well-covered elsewhere. This framework focuses on **theme + target +
-speaker research**, the hardest decision layer.
+これらは他で良く扱われている。このフレームワークは **テーマ + ターゲット + 登壇者リサーチ**、
+最も難しい判断層に焦点を当てる。

@@ -1,29 +1,28 @@
 ---
-name: Feedback / Improvement suggestion
-about: Suggest changes to the framework, skills, templates, or docs
+name: フィードバック / 改善提案
+about: フレームワーク、スキル、テンプレート、ドキュメントへの変更提案
 title: '[Feedback] '
 labels: ['feedback']
 assignees: []
 ---
 
-## Which part of the framework?
+## フレームワークのどの部分？
 
-- File or path: (e.g., `skills/phase-3-matrix-b/skill.md`, `docs/flow.md`)
+- ファイルまたはパス：（例：`skills/phase-3-matrix-b/skill.md`、`docs/flow.md`）
 
-## What's the problem / improvement opportunity?
+## 問題 / 改善機会は？
 
-Describe the current state and what should change.
+現在の状態と何が変わるべきかを説明してください。
 
-## Proposed change
+## 提案する変更
 
-If you have a specific change in mind, describe it (or open a PR directly).
+具体的な変更案があれば説明してください（または直接 PR を開いてください）。
 
-## Why this matters
+## なぜ重要か
 
-How does this change affect users of the framework? What problem does it
-solve?
+この変更がフレームワークのユーザーにどう影響しますか？どんな問題を解決しますか？
 
-## Related
+## 関連
 
-- Existing Issues / PRs: ...
-- ADR or methodology references: ...
+- 既存 Issue / PR：...
+- ADR または方法論への参照：...

@@ -1,79 +1,78 @@
-# Matrix B — Job × Purpose
+# Matrix B — 職種 × 目的
 
-> **Template**: Replace the placeholders with your event's actual data.
-> Output goes to *your* working directory, NOT into this repo.
+> **テンプレート**：イベントの実際のデータでプレースホルダを置き換えてください。
+> アウトプットは *あなたの* 作業ディレクトリへ、このリポには入れません。
 
-## Event
+## イベント
 
-- **Conference**: [Your conference name]
-- **Date**: [YYYY-MM]
+- **カンファレンス**：[あなたのカンファレンス名]
+- **日付**：[YYYY-MM]
 
-## Axes
+## 軸
 
-### Jobs (7, default)
-- J1: Backend / Full-stack engineer
-- J2: Tech lead
-- J3: Engineering manager
-- J4: SRE
-- J5: Infrastructure
-- J6: Security
-- J7: Data
+### 職種（7、デフォルト）
+- J1：バックエンド / フルスタックエンジニア
+- J2：テックリード
+- J3：エンジニアリングマネージャー
+- J4：SRE
+- J5：インフラストラクチャ
+- J6：セキュリティ
+- J7：データ
 
-### Purpose (same as Matrix A: P1-P6)
+### 目的（Matrix A と同じ：P1-P6）
 
-## Cell template (use for each of the 42 cells)
+## セルテンプレート（42 セルそれぞれに使用）
 
-### J[n] × P[n] — [Job name] × [Purpose name]
+### J[n] × P[n] — [職種名] × [目的名]
 
-**Active scope**: which size segments this cell mostly applies to (use Matrix A
-to confirm)
+**該当規模**：このセルがほぼ該当する規模セグメント（Matrix A で確認）
 
-**Issues (What — observed gaps)**
+**課題（What — 観察されたギャップ）**
 1. ...
 2. ...
 3. ...
 
-**Background (Where / When / How — factual context)**
-1. ... (background of issue 1)
-2. ... (background of issue 2)
-3. ... (background of issue 3)
+**背景（Where / When / How — 事実としての文脈）**
+1. ...（課題 1 の背景）
+2. ...（課題 2 の背景）
+3. ...（課題 3 の背景）
 
-**Reasons (Why — hypotheses)**
-1. ... (why issue 1 occurs)
-2. ... (why issue 2 occurs)
-3. ... (why issue 3 occurs)
+**理由（Why — 仮説）**
+1. ...（課題 1 がなぜ発生するか）
+2. ...（課題 2 がなぜ発生するか）
+3. ...（課題 3 がなぜ発生するか）
 
-**Things to explore (= session theme seeds)**
+**知りたいこと（= セッションテーマ素材）**
 1. ...
 2. ...
 3. ...
 
-**Reference URLs (G1-G7 verified)**
-- [Source] | YYYY-MM-DD | URL | extracted quote (citation-style)
-- ... (3-5 verified sources per cell, "none found" is acceptable)
+**参考 URL（G1-G7 検証済み）**
+- [ソース] | YYYY-MM-DD | URL | 抽出引用（citation スタイル）
+- ...（セルあたり 3〜5 検証ソース、「該当なし」許容）
 
 ---
 
-## Validation checklist (per cell)
+## 検証チェックリスト（セルごと）
 
-For each cell:
-- [ ] Issue / Background / Reason / Explore are numbered consistently
-  (issue 1 ↔ background 1 ↔ reason 1 ↔ explore 1)
-- [ ] G1-G7 applied to each URL
-- [ ] At least one URL has a verified citation (G4)
-- [ ] Active scope ties to Matrix A
-- [ ] "Things to explore" are abstract topics, not company-specific implementations
-- [ ] No proper-noun-only descriptions ("LineYahoo-style X")
+各セルについて：
+- [ ] 課題／背景／理由／知りたい が一貫して番号付き
+  （課題 1 ↔ 背景 1 ↔ 理由 1 ↔ 知りたい 1）
+- [ ] 各 URL に G1-G7 適用
+- [ ] 少なくとも 1 つの URL に検証済み引用（G4）
+- [ ] 該当規模が Matrix A と整合
+- [ ] 「知りたいこと」は抽象トピック、企業固有実装ではない
+- [ ] 固有名詞のみの記述なし（「LineYahoo-style X」のような）
 
-## Overall validation
+## 全体検証
 
-- [ ] All 42 cells attempted (some may end up as "no candidate found")
-- [ ] Genre distribution (across all "things to explore") doesn't show extreme
-  AI-bias (>60% of cells)
-- [ ] Adjacent-job overlap captured (e.g., authn/authz appearing for BE+infra+security)
-- [ ] Internal validation (Phase 4.5) has been planned
+- [ ] 42 セルすべて試行（一部は「該当者なし」になる）
+- [ ] ジャンル分布（全「知りたいこと」にわたる）が極端な AI バイアスを示さない
+  （セルの >60%）
+- [ ] 隣接職種オーバーラップを捕捉（例：認証認可が BE+ インフラ + セキュリティで出現）
+- [ ] 内部検証（Phase 4.5）が計画済み
 
-## Output management
+## アウトプット管理
 
-This file is YOURS. Keep it in your private working directory or repo. The
-public framework repo never holds your matrix.
+このファイルは **あなたのもの**。プライベート作業ディレクトリまたはリポで保管。
+公開フレームワークリポはあなたのマトリクスを保持しない。

@@ -5,102 +5,98 @@ prerequisites: [phase-3-matrix-b]
 estimated_time: 1-2 hours
 ---
 
-# Skill: Matrix B Genre Aggregation
+# スキル：Matrix B ジャンル集計
 
-## Purpose
+## 目的
 
-Substitute for "past session distribution" when no past event data exists.
-Aggregates "things to explore" across all Matrix B cells by genre to produce
-a distribution proxy.
+過去イベントデータがない場合の「過去セッション分布」の代替。
+Matrix B 全セルにわたる「知りたいこと」をジャンル別に集計し、分布代理を生成する。
 
-## When to call this skill
+## このスキルを呼び出すとき
 
-- Approaching Phase 4.6 without past event data
-- `conference-planning.yml` has `use_historical_data: false` or
-  `is_first_time: true`
-- Need a distribution check for theme balance
+- 過去イベントデータなしで Phase 4.6 に接近
+- `conference-planning.yml` に `use_historical_data: false` または `is_first_time: true`
+- テーマバランスの分布チェックが必要
 
-## Steps (for the agent)
+## 手順（エージェント向け）
 
-### Step A.1: Define genres for this domain
+### Step A.1：この領域のジャンルを定義
 
-Default genres (adapt):
+デフォルトジャンル（適応）：
 
-- AI-related (any topic where AI is the primary lens)
-- Architecture renewal (modernization, legacy)
-- Multi-product / multi-service
-- Data platform
-- Reliability / observability
-- Security
-- Infrastructure / platform
-- Organization / process
+- AI 関連（AI が主レンズになる任意のトピック）
+- アーキテクチャ刷新（モダナイゼーション、レガシー）
+- マルチプロダクト / マルチサービス
+- データ基盤
+- 信頼性 / 可観測性
+- セキュリティ
+- インフラ / プラットフォーム
+- 組織 / プロセス
 
-### Step A.2: Tag each "things to explore" entry
+### Step A.2：各「知りたいこと」エントリにタグ
 
-For each of the 42 Matrix B cells, for each numbered entry in "things to
-explore", tag with one or more genres.
+Matrix B の 42 セルそれぞれについて、「知りたいこと」の各番号付きエントリに
+1 つ以上のジャンルでタグを付ける。
 
-(Entries can have multiple genre tags. Example: "Data API for Agent with
-authn" → AI + Data + Security.)
+（エントリは複数のジャンルタグを持てる。例：「Agent のための認証付き Data API」 →
+AI + データ + セキュリティ。）
 
-### Step A.3: Aggregate
+### Step A.3：集計
 
-Count entries per genre. Compute percentages.
+ジャンル別エントリ数を数える。パーセンテージを計算。
 
-Output:
+アウトプット：
 
 ```
-Genre distribution (Matrix B aggregation):
+ジャンル分布（Matrix B 集計）：
 
-| Genre | Entries | % |
+| ジャンル | エントリ | % |
 |---|---|---|
-| AI-related | X | Y% |
-| Architecture renewal | X | Y% |
-| Multi-product | X | Y% |
-| Data platform | X | Y% |
+| AI 関連 | X | Y% |
+| アーキテクチャ刷新 | X | Y% |
+| マルチプロダクト | X | Y% |
+| データ基盤 | X | Y% |
 | ... | ... | ... |
 ```
 
-### Step A.4: Compare to expected reality
+### Step A.4：期待現実と比較
 
-A balanced distribution (heuristic, depends on domain):
+バランスのとれた分布（経験則、領域による）：
 
-- AI: 20-40% (higher means AI-focused conference; lower means broader)
-- Architecture/modernization: 15-25%
-- Multi-product: 10-20%
-- Data: 5-15%
-- Reliability: 5-10%
-- Security: 5-10%
-- Infrastructure: 5-15%
-- Organization: 10-15%
+- AI：20-40%（高ければ AI フォーカスカンファレンス；低ければ広範囲）
+- アーキテクチャ / モダナイゼーション：15-25%
+- マルチプロダクト：10-20%
+- データ：5-15%
+- 信頼性：5-10%
+- セキュリティ：5-10%
+- インフラ：5-15%
+- 組織：10-15%
 
-If any genre is >50%, that's a strong signal of bias (re-research that area
-or actively scout the underrepresented genres).
+いずれかのジャンルが >50% なら、それはバイアスの強いシグナル（その領域を再リサーチ、
+または不足ジャンルを意識的に偵察）。
 
-### Step A.5: Feed into Phase 4.6 missing-topics check
+### Step A.5：Phase 4.6 の抜け論点チェックへ供給
 
-Phase 4.6 (Step 4.6.7) will use this distribution as the "expected reality"
-for the theme structure being built. The theme structure should roughly
-mirror this distribution.
+Phase 4.6（Step 4.6.7）は、構築中のテーマ構造に対する「期待現実」として
+この分布を使う。テーマ構造は概ねこの分布を反映すべき。
 
-## Templates used
+## 使うテンプレート
 
-- (none — output is inline analysis)
+- （なし — アウトプットはインライン分析）
 
-## Validation
+## 検証
 
-- [ ] Tagging is M:N (one entry can have multiple genres)
-- [ ] Total entries match Matrix B's actual "things to explore" count
-- [ ] At least one comparison to expected distribution noted
+- [ ] タグ付けは M:N（1 エントリが複数ジャンルを持てる）
+- [ ] エントリ総数が Matrix B の実際の「知りたいこと」数と一致
+- [ ] 期待分布との比較メモが少なくとも 1 つ
 
-## Related
+## 関連
 
-- Used by: `skills/phase-4-6-session-theme-structuring/` (Step 4.6.7)
-- Substitutes: past-session-distribution
-- See also: `skills/analysis/adjacent-conference-analysis/`
+- 使用者：`skills/phase-4-6-session-theme-structuring/`（Step 4.6.7）
+- 代替する対象：過去セッション分布
+- 参考：`skills/analysis/adjacent-conference-analysis/`
 
-## Failure patterns to watch
+## 注意すべき失敗パターン
 
-- Single-genre tagging when entries genuinely span multiple genres (loses
-  signal)
-- Comparing to "what the team wants" instead of objective external proxy
+- 単一ジャンルタグ付け（エントリが実際は複数ジャンルにまたがるのに）（シグナル損失）
+- 客観的な外部代理ではなく「チームが望むもの」と比較

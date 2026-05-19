@@ -1,15 +1,15 @@
-# Conference Planning — Project Configuration
+# Conference Planning — プロジェクト設定ファイル
 #
-# Claude Code reads this file to track which phase the user is in.
-# Update this file as you progress through the phases.
+# Claude Code がこのファイルを読み、ユーザーが現在どのフェーズにいるかを把握します。
+# フェーズの進捗に応じて、このファイルを更新してください。
 
 version: "0.1.0"
 
 event:
-  name: ""              # e.g., "ArchConf 2027"
-  target_attendees: 0   # e.g., 1500
-  open_date: ""         # e.g., "2027-10"
-  is_first_time: true   # true for first-ever events (enables "without historical data" path)
+  name: ""              # 例："ArchConf 2027"
+  target_attendees: 0   # 例：1500
+  open_date: ""         # 例："2027-10"
+  is_first_time: true   # 初回開催の場合 true（過去データなしパスが有効化される）
 
 phases:
   phase_1_axis_definition:
@@ -34,9 +34,9 @@ phases:
     status: pending
     notes: ""
 
-# Customization: skip/adapt phases for your context
+# カスタマイズ：自分のコンテキストに合わせてフェーズをスキップ／適応
 adaptation:
-  use_matrix_a: true      # set false for very small events (<100 attendees)
-  use_matrix_b: true      # set false if you only need top-level themes
+  use_matrix_a: true      # 非常に小さいイベント（参加者 <100）なら false に
+  use_matrix_b: true      # トップレベルテーマだけで良いなら false に
   use_internal_validation: true
-  use_historical_data: false   # true only if you have past event data
+  use_historical_data: false   # 過去のイベントデータがある場合のみ true

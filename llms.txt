@@ -1,32 +1,31 @@
 # Conference Planning
 
-> A reusable framework for planning software/technical conferences from scratch.
-> Designed for LLM agents (Claude Code, etc.) to act as a planning companion
-> for human organizers.
+> ソフトウェア／技術系カンファレンスをゼロから企画するための再利用可能なフレームワーク。
+> LLM エージェント（Claude Code 等）が人間主催者の企画伴走者として動くよう設計。
 
-The repository centers on `CLAUDE.md` (agent instructions), `skills/` (callable
-procedures), and `templates/` (output schemas). The user's actual conference
-data is **never** stored here — only the framework lives in this repo.
+リポジトリは `CLAUDE.md`（エージェント指示書）、`skills/`（呼び出し可能な手順）、
+`templates/`（アウトプットスキーマ）を中心に構成。ユーザーの実カンファレンスデータは
+このリポに **保存されません** — フレームワークのみが住みます。
 
-## Key files
+## 主要ファイル
 
-- [README.md](README.md): Human-facing overview and 30-minute quickstart
-- [CLAUDE.md](CLAUDE.md): Agent instructions for Claude Code
-- [AGENTS.md](AGENTS.md): Agent instructions for non-Claude LLM agents
-- [DESIGN.md](DESIGN.md): Design philosophy (read once)
-- [conference-planning.yml](conference-planning.yml): Project state schema
+- [README.md](README.md): 人間向け概観と 30 分クイックスタート
+- [CLAUDE.md](CLAUDE.md): Claude Code 向けエージェント指示書
+- [AGENTS.md](AGENTS.md): Claude 以外の LLM エージェント向け指示書
+- [DESIGN.md](DESIGN.md): 設計思想（一度読めば OK）
+- [conference-planning.yml](conference-planning.yml): プロジェクト状態スキーマ
 
-## Docs
+## ドキュメント
 
-- [docs/overview.md](docs/overview.md): The fundamental question and the framework diagram
-- [docs/getting-started.md](docs/getting-started.md): 30-min walkthrough
-- [docs/flow.md](docs/flow.md): Phase-by-phase flow
-- [docs/glossary.md](docs/glossary.md): Terms (Matrix A/B, P1-P6, etc.)
-- [docs/when-to-use.md](docs/when-to-use.md): When to use vs. skip the framework
+- [docs/overview.md](docs/overview.md): 根本的な問いとフレームワーク図
+- [docs/getting-started.md](docs/getting-started.md): 30 分の手順
+- [docs/flow.md](docs/flow.md): フェーズ別フロー
+- [docs/glossary.md](docs/glossary.md): 用語（Matrix A/B、P1-P6 等）
+- [docs/when-to-use.md](docs/when-to-use.md): いつ使うか／いつスキップするか
 
-## Skills (callable procedures)
+## スキル（呼び出し可能な手順）
 
-Phase skills:
+フェーズスキル：
 - [skills/phase-1-axis-definition/skill.md](skills/phase-1-axis-definition/skill.md)
 - [skills/phase-2-matrix-a/skill.md](skills/phase-2-matrix-a/skill.md)
 - [skills/phase-3-matrix-b/skill.md](skills/phase-3-matrix-b/skill.md)
@@ -34,26 +33,26 @@ Phase skills:
 - [skills/phase-4-5-internal-validation/skill.md](skills/phase-4-5-internal-validation/skill.md)
 - [skills/phase-4-6-session-theme-structuring/skill.md](skills/phase-4-6-session-theme-structuring/skill.md)
 
-Analysis (no-past-data alternatives):
+分析（過去データなし時の代替策）：
 - [skills/analysis/matrix-b-genre-aggregation/skill.md](skills/analysis/matrix-b-genre-aggregation/skill.md)
 - [skills/analysis/adjacent-conference-analysis/skill.md](skills/analysis/adjacent-conference-analysis/skill.md)
 
-Validation:
+検証：
 - [skills/validation/hardgate-evaluation/skill.md](skills/validation/hardgate-evaluation/skill.md)
 
-## Templates
+## テンプレート
 
-- [templates/matrix-a.md](templates/matrix-a.md): Size × Purpose template
-- [templates/matrix-b.md](templates/matrix-b.md): Job × Purpose template
-- [templates/session-theme-structure.md](templates/session-theme-structure.md): Top/Mid/Sub themes template
+- [templates/matrix-a.md](templates/matrix-a.md): 規模 × 目的テンプレート
+- [templates/matrix-b.md](templates/matrix-b.md): 職種 × 目的テンプレート
+- [templates/session-theme-structure.md](templates/session-theme-structure.md): 大／中／小テーマテンプレート
 
-## Reference / methodology
+## 参考・方法論
 
-- [methodology/conference-planning-framework.md](methodology/conference-planning-framework.md): Detailed background
-- [decisions/](decisions/): ADRs explaining methodology choices
-- [failure-patterns.md](failure-patterns.md): 20 common pitfalls
+- [methodology/conference-planning-framework.md](methodology/conference-planning-framework.md): 詳細な背景理論
+- [decisions/](decisions/): 方法論判断の ADR
+- [failure-patterns.md](failure-patterns.md): よくある 20 の失敗パターン
 
-## Optional
+## その他
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): How to contribute case studies and improvements
+- [CONTRIBUTING.md](CONTRIBUTING.md): 事例共有・改善提案の方法
 - [LICENSE](LICENSE): MIT

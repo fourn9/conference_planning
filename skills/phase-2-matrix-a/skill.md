@@ -5,147 +5,143 @@ prerequisites: [phase-1-axis-definition]
 estimated_time: half a day
 ---
 
-# Skill: Phase 2 — Matrix A Creation (Size × Purpose)
+# スキル：Phase 2 — Matrix A 作成（規模 × 目的）
 
-## Purpose
+## 目的
 
-Build the 2D matrix of *company size × purpose*, sourced from IR documents,
-mid-term plans, and executive interviews — **not** from technical blogs.
+*企業規模 × 目的* の 2D マトリクスを、IR 文書、中期計画、経営層インタビューから構築する
+— **技術ブログではない**。
 
-This anchors all later work in real business strategy, not tech hype.
+これがその後のすべての作業を、技術的誇大宣伝ではなく実際の事業戦略にアンカーする。
 
-## When to call this skill
+## このスキルを呼び出すとき
 
-- Phase 1 is `completed`
-- `conference-planning.yml` shows `phase_2_matrix_a: pending`
-- User has confirmed they want to proceed with Matrix A
+- Phase 1 が `completed`
+- `conference-planning.yml` に `phase_2_matrix_a: pending`
+- ユーザーが Matrix A の進行を確認済み
 
-## Steps (for the agent)
+## 手順（エージェント向け）
 
-### Step 2.1: Select 25 companies (5 per size segment)
+### Step 2.1：25 社を選定（規模セグメントごとに 5 社）
 
-Selection criteria (filterable from public data):
+選定基準（公開データからフィルタ可能）：
 
-- IR / mid-term plan / earnings calls reference "next-generation platform",
-  "AI", "modernization", or "software" as a strategy pillar
-- Executive interviews / press confirm 2024-2025+ direction
-- Domain-relevant industry awareness
+- IR ／中期計画／決算説明で「次世代基盤」「AI」「ソフトウェアプラットフォーム」
+  「モダナイゼーション」を戦略の柱として明示
+- 経営層インタビュー／プレスで 2024-2025+ の方向性が確認できる
+- 業界内での認知度
 
-Ask the user for their region and domain. Suggest 5 representative companies
-per segment as a starting list. The user adjusts.
+ユーザーに地域と領域を尋ねる。出発点として、セグメントごとに 5 社を提案。ユーザーが調整する。
 
-### Step 2.2: Prepare the claude.ai Deep Research prompt
+### Step 2.2：claude.ai Deep Research プロンプトを準備
 
-Generate a prompt (the agent does this) using this template:
+エージェントは以下のテンプレでプロンプトを生成：
 
 ```
-# [Conference name] — Company-size purpose investigation
+# [カンファレンス名] — 企業規模別の目的調査
 
-## Goal
-Classify Japanese (or [region]) software companies into 5 size segments and
-determine each segment's current purpose investment, validated from
-business-strategy sources, not tech blogs.
+## 目的
+日本（または [地域]）のソフトウェア企業を 5 つの規模セグメントに分類し、
+各セグメントが現在どの「事業目的」に注力しているかを、技術ブログではなく
+事業戦略レイヤーから多角的に検証する。
 
-## Target segments (5)
-1. Non-tech enterprise: [list 5]
-2. Tech enterprise: [list 5]
-3. Growth-stage: [list 5]
-4. Startup: [list 5]
-5. Pre-PMF: [list 5]
+## 対象セグメント（5）
+1. 非 IT 大手：[5 社をリスト]
+2. IT 大手：[5 社をリスト]
+3. 成長期：[5 社をリスト]
+4. スタートアップ：[5 社をリスト]
+5. PMF 前：[5 社をリスト]
 
-## Purpose categories (P1-P6, activity level ◎○△×)
-P1: New launch
-P2: Scaling
-P3: Multi-product integration
-P4: Modernization
-P5: AI add-on
-P6: AI-native rebuild
+## 目的カテゴリ（P1-P6、活動レベル ◎○△× を判定）
+P1：新規立ち上げ
+P2：スケール
+P3：マルチプロダクト統合
+P4：モダナイゼーション
+P5：AI 組み込み
+P6：AI ネイティブ再構築
 
-## Sources (NOT tech blogs)
-- IR / earnings / mid-term plan
-- Executive interviews / press
-- Recruiting JDs
-- General-press tech news
-- Industry reports
-- Recent conference panels by executives
-Tech blogs only as corroborating evidence, not primary.
+## ソース（技術ブログではない）
+- IR ／決算／中期計画
+- 経営層インタビュー／プレス
+- 採用 JD
+- 一般紙のテックニュース
+- 業界レポート
+- 直近の経営層登壇・パネル
+技術ブログは補強証拠としてのみ、主軸ではない。
 
-## Time window
-2024-01 onward (or 2021 onward for startups with limited coverage).
+## 時間軸
+2024-01 以降（スタートアップのみカバレッジ限定のため 2021 以降）。
 
-## Expected output, per segment
-- Main battlefield (◎) with rationale
-- Specific examples: company × what × source URL
-- Sub battlefield (○) with rationale
-- Limited / N/A (△, ×) with rationale
-- Architectural implications (links to Matrix B)
+## セグメントごとの期待アウトプット
+- 主戦場（◎）と根拠（IR・戦略ベース）
+- 具体事例：社名 × 何をしているか × 根拠 URL
+- サブ戦場（○）と根拠
+- 限定 / 該当少（△、×）と根拠
+- アーキテクチャ的含意（Matrix B との接続点）
 
-## Rules
-- Verify URLs are live
-- Exclude pre-2024 content unless evergreen
-- IR is "official" tone — cross-check with multiple sources
-- Mark unknown / unverified explicitly
+## ルール
+- URL が実在することを検証
+- 2024 年以前のコンテンツは原則含めない（普遍解説は除く）
+- IR は「公式 PR 寄り」のため、複数ソースでクロスチェック
+- 不明・該当ソース未確認は明示する
 ```
 
-The user pastes this into claude.ai Deep Research mode.
+ユーザーが claude.ai Deep Research モードに貼り付ける。
 
-### Step 2.3: Receive and integrate the output
+### Step 2.3：アウトプットを受領・統合
 
-When the user shares the deep-research output:
+ユーザーが Deep Research のアウトプットを共有したら：
 
-1. Save to their working directory (NOT to this repo)
-2. Restructure into `templates/matrix-a.md` format
-3. For each cell, verify ◎○△× has at least one source URL
+1. 作業ディレクトリに保存（このリポではない）
+2. `templates/matrix-a.md` フォーマットに再構成
+3. 各セルについて、◎○△× が少なくとも 1 つのソース URL を持つことを検証
 
-### Step 2.4: Critical review (×2)
+### Step 2.4：批判的見直し（×2）
 
-- "Is this really correct?"
-- Check: same-company concentration, generic phrases, missing
-  industry-specific signals
-- Surface: cells where ◎ was assigned without strong evidence
+- 「本当にそうか？」
+- チェック：同一企業集中、一般的フレーズ、業界固有シグナルの欠如
+- 浮かび上がらせる：強い証拠なしに ◎ が割り当てられたセル
 
-### Step 2.5: Update state
+### Step 2.5：状態を更新
 
-Update `conference-planning.yml`:
+`conference-planning.yml`：
 
 ```yaml
 phases:
   phase_2_matrix_a:
     status: completed
-    notes: "25 companies, X cells with strong evidence, Y cells flagged low-confidence"
+    notes: "25 社、X セルが強い証拠、Y セルを低信頼度とフラグ"
 ```
 
-Log to `decisions-log.md`.
+`decisions-log.md` にログ。
 
-### Step 2.6: Flag low-confidence cells for later
+### Step 2.6：低信頼度セルを後でフラグ
 
-If any cells are marked low-confidence (only 1 source, generic language),
-note them for re-research after Phase 3 may add evidence.
+低信頼度（1 ソースのみ、一般的言語）のセルがあれば、Phase 3 で証拠が追加される可能性を
+考慮して、後の再リサーチ用にメモ。
 
-## Templates used
+## 使うテンプレート
 
 - `templates/matrix-a.md`
 
-## Validation
+## 検証
 
-- [ ] All 30 cells (5×6) have a mark
-- [ ] Activity-level marks are justified by IR / executive sources
-- [ ] No same-company overconcentration (max 2 mentions per company)
-- [ ] Time-window discipline (2024+ for established companies)
-- [ ] Cross-source corroboration for all ◎ marks
+- [ ] 30 セル（5×6）すべてにマーク
+- [ ] 活動レベルが IR ／経営層ソースで根拠付けされている
+- [ ] 同一企業の過剰集中なし（企業ごとに最大 2 言及）
+- [ ] 時間軸の規律（確立企業は 2024+）
+- [ ] すべての ◎ マークにクロスソース照合
 
-## Related
+## 関連
 
-- ADR: `decisions/0002-3d-research-framework.md`
-- Methodology: `methodology/conference-planning-framework.md` (Phase 2)
-- Next skill: `skills/phase-3-matrix-b/`
-- Validation: `skills/validation/hardgate-evaluation/` (lighter version for IR sources)
+- ADR：`decisions/0002-3d-research-framework.md`
+- 方法論：`methodology/conference-planning-framework.md`（Phase 2）
+- 次スキル：`skills/phase-3-matrix-b/`
+- 検証：`skills/validation/hardgate-evaluation/`（IR ソース向けの軽量版）
 
-## Failure patterns to watch
+## 注意すべき失敗パターン
 
-- **Tech-blog lens** (failure pattern #1): Matrix A built from tech-blog
-  topics conflates "what's discussed in tech blogs" with "what executives are
-  investing in"
-- **Same-company concentration** (failure pattern #13)
-- **Generic descriptions**: "Investing in AI" — without a specific source — is
-  not signal
+- **技術ブログレンズ**（失敗パターン #1）：技術ブログのトピックから Matrix A を作ると、
+  「技術ブログで議論されている内容」と「経営層が投資しているもの」を混同する
+- **同一企業集中**（失敗パターン #13）
+- **一般的記述**：「AI に投資」 — 特定のソースなし — はシグナルではない

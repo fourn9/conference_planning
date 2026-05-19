@@ -1,15 +1,14 @@
-# Getting Started
+# はじめに
 
-A 30-minute walkthrough to go from cloning the repo to Phase 1 done.
+リポジトリを clone してから Phase 1 完了までの 30 分ガイド。
 
-## Prerequisites
+## 前提
 
-- Claude Code installed (or any LLM agent that reads `CLAUDE.md` and follows
-  markdown skills)
-- A vague idea of your event (target audience, rough size, domain)
-- 30 minutes
+- Claude Code がインストール済み（または `CLAUDE.md` を読みスキルに従う任意の LLM エージェント）
+- イベントの大まかなイメージ（ターゲット聴衆、規模感、領域）
+- 30 分
 
-## Step 1: Clone and explore (5 min)
+## ステップ 1：clone して探索（5 分）
 
 ```bash
 git clone https://github.com/fourn9/conference_planning.git
@@ -17,7 +16,7 @@ cd conference_planning
 ls
 ```
 
-You should see:
+以下が見えるはず：
 
 ```
 CLAUDE.md  AGENTS.md  DESIGN.md  README.md  LICENSE  CONTRIBUTING.md
@@ -26,145 +25,144 @@ docs/  skills/  templates/  decisions/  methodology/  .github/
 llms.txt  llms-full.txt  failure-patterns.md
 ```
 
-## Step 2: Fill in `conference-planning.yml` (5 min)
+## ステップ 2：`conference-planning.yml` を記入（5 分）
 
-Open `conference-planning.yml` and replace the placeholders:
+`conference-planning.yml` を開いて、プレースホルダを置き換える：
 
 ```yaml
 event:
-  name: "MyTech Conference 2027"      # Your event name
-  target_attendees: 1500              # Roughly how many attendees
+  name: "MyTech Conference 2027"      # あなたのイベント名
+  target_attendees: 1500              # 大まかな参加者数
   open_date: "2027-10"                # YYYY-MM
-  is_first_time: true                 # true if no past edition
+  is_first_time: true                 # 過去開催なしなら true
 ```
 
-Leave the `phases:` section as-is (all pending). Claude will update it.
+`phases:` セクションはそのまま（すべて pending）。Claude が更新する。
 
-For `adaptation:`, leave defaults unless you know you'll skip a phase:
+`adaptation:` はフェーズスキップが分かっている場合のみ変更：
 
 ```yaml
 adaptation:
   use_matrix_a: true
   use_matrix_b: true
   use_internal_validation: true
-  use_historical_data: false   # Important if you have no past data!
+  use_historical_data: false   # 過去データがない場合は重要！
 ```
 
-## Step 3: Start Claude Code (1 min)
+## ステップ 3：Claude Code を起動（1 分）
 
 ```bash
 claude
 ```
 
-Claude reads `CLAUDE.md` automatically and becomes your companion.
+Claude は自動的に `CLAUDE.md` を読み、伴走者になる。
 
-## Step 4: Tell Claude about your event (3 min)
+## ステップ 4：Claude にイベントを伝える（3 分）
 
-Example opening message:
+最初のメッセージ例：
 
-> "I want to plan a SaaS engineering conference. Target: backend and full-stack
-> engineers and tech leads at mid-size companies (50-500 engineers).
-> ~1500 attendees. We haven't run this before. Let's start at Phase 1."
+> 「SaaS エンジニアリングカンファレンスを企画したい。ターゲットは
+> 中規模企業（50〜500 人エンジニア）のバックエンド・フルスタックエンジニアと
+> テックリード。約 1500 人。初回開催。Phase 1 から始めたい。」
 
-Claude will:
+Claude は：
 
-1. Read `conference-planning.yml`
-2. Confirm your goals and adapt the defaults if needed
-3. Suggest Phase 1: Axis Definition
+1. `conference-planning.yml` を読む
+2. ゴールを確認し、必要ならデフォルトを領域に適応
+3. Phase 1：軸定義を提案
 
-## Step 5: Walk through Phase 1 with Claude (15 min)
+## ステップ 5：Claude と Phase 1 を進める（15 分）
 
-Claude will open `skills/phase-1-axis-definition/skill.md` and guide you
-through:
+Claude は `skills/phase-1-axis-definition/skill.md` を開いてガイドする：
 
-- **Size axis**: confirm or adapt the 5 default segments
-- **Purpose axis**: confirm or adapt the 6 default purposes (P1-P6)
-- **Job axis**: confirm or adapt the 7 default jobs
+- **規模軸**：5 つのデフォルトセグメントを確認または調整
+- **目的軸**：6 つのデフォルト目的（P1-P6）を確認または調整
+- **職種軸**：7 つのデフォルト職種を確認または調整
 
-The output is a short markdown file you save to your own working directory
-(NOT into this repo — your event data stays yours).
+アウトプットは短い markdown ファイル。自分の作業ディレクトリに保存
+（このリポには **保存しない** — イベントデータはあなたのもの）。
 
-Example output snippet:
+アウトプット例：
 
 ```markdown
-# MyTech Conference 2027 — Axis Definition
+# MyTech Conference 2027 — 軸定義
 
-## Size segments (5)
-- Enterprise SaaS (1000+ employees)
-- Growth-stage SaaS (200-1000)
-- Series B-C (50-200)
-- Seed-Series A (10-50)
-- Pre-PMF (<10)
+## 規模セグメント（5）
+- エンタープライズ SaaS（1000+ 従業員）
+- 成長期 SaaS（200-1000）
+- Series B-C（50-200）
+- Seed-Series A（10-50）
+- PMF 前（<10）
 
-## Purpose axis (P1-P6, adapted)
-- P1: New product launch
-- P2: Scaling an existing product
-- P3: Multi-product integration
-- P4: Legacy modernization
-- P5: Adding AI features
-- P6: AI-native rebuild
+## 目的軸（P1-P6、適応版）
+- P1：新規プロダクト立ち上げ
+- P2：既存プロダクトのスケール
+- P3：マルチプロダクト統合
+- P4：レガシーモダナイゼーション
+- P5：AI 機能追加
+- P6：AI ネイティブ再構築
 
-## Job axis (7)
-- BE / Full-stack engineer
-- Tech lead
+## 職種軸（7）
+- BE / フルスタックエンジニア
+- テックリード
 - EM
 - SRE
-- Infra
-- Security
-- Data
+- インフラ
+- セキュリティ
+- データ
 ```
 
-## Step 6: Claude updates state (1 min)
+## ステップ 6：Claude が状態を更新（1 分）
 
-Claude will update `conference-planning.yml`:
+Claude が `conference-planning.yml` を更新：
 
 ```yaml
 phases:
   phase_1_axis_definition:
     status: completed
-    notes: "5 size segments, 6 purposes, 7 jobs confirmed. Customizations: ..."
+    notes: "5 規模セグメント、6 目的、7 職種を確定。カスタマイズ：..."
 ```
 
-And append to `decisions-log.md` (auto-created):
+そして `decisions-log.md`（自動作成）に追記：
 
 ```markdown
 ## 2027-04-01
-- Phase 1 done. Size axis adapted for SaaS context (5 segments).
-  Purpose axis kept default. Job axis kept default.
+- Phase 1 完了。規模軸を SaaS コンテキスト用に適応（5 セグメント）。
+  目的軸はデフォルト維持。職種軸はデフォルト維持。
 ```
 
-## You're now ready for Phase 2
+## Phase 2 へ進める準備が整いました
 
-Claude will offer: "Phase 1 done. Should we move on to Phase 2 (Matrix A)?"
+Claude は提案する：「Phase 1 完了。Phase 2（Matrix A）へ進めますか？」
 
-Phase 2 is ~half a day of work (mostly delegated to a deep research model like
-claude.ai). Claude will generate the research prompt for you.
+Phase 2 は約半日（主に claude.ai のような Deep Research モデルに委譲）。
+Claude がリサーチプロンプトを生成する。
 
-## Common next questions
+## よくある次の質問
 
-### "What if I disagree with Claude's suggestion?"
-Push back. Claude is opinionated but not dogmatic. Reference the relevant
-ADR in `decisions/` to see the alternatives that were considered.
+### 「Claude の提案に同意できない場合？」
+反論してください。Claude は opinionated ですが独断的ではない。
+該当する ADR（`decisions/`）を参照すると、検討された代替案が見える。
 
-### "What if I'm stuck and don't know what's right?"
-Ask Claude: "What are the trade-offs here?" Claude will surface the
-decisions/ ADR and the documented alternatives.
+### 「詰まって、何が正しいか分からない場合？」
+Claude に聞く：「ここでのトレードオフは？」 Claude は decisions/ ADR と
+文書化された代替案を提示する。
 
-### "Where does the output of my work live?"
-Outside this repo. The repo provides skills and templates. Your event data
-(matrices, theme lists, speaker shortlists) belongs in your own working
-directory or private repo.
+### 「自分の作業のアウトプットはどこに置く？」
+このリポの外。リポはスキルとテンプレートを提供する。あなたのイベントデータ
+（マトリクス、テーマリスト、登壇者ショートリスト）はあなた自身の作業ディレクトリや
+プライベートリポに属する。
 
-### "Can I skip phases?"
-Yes, for small events (<200 attendees) or low-stakes internal conferences.
-See [`when-to-use.md`](when-to-use.md).
+### 「フェーズをスキップできる？」
+小さなイベント（<200 参加者）や、ステークスの低い社内カンファレンスならイエス。
+[`when-to-use.md`](when-to-use.md) を参照。
 
-### "Can I use this for non-engineering conferences?"
-The default axes are engineering-flavored, but the structure (size × purpose
-× job, hard-gates, theme structuring) generalizes. Adapt the axes in Phase 1.
+### 「非エンジニアリング系カンファレンスでも使える？」
+デフォルト軸はエンジニアリング寄りですが、構造（規模 × 目的 × 職種、ハードゲート、
+テーマ構造化）は汎化する。Phase 1 で軸を適応してください。
 
-## Next reads
+## 次に読むもの
 
-- [`flow.md`](flow.md) — the full phase-by-phase flow
-- [`glossary.md`](glossary.md) — terms you'll see in skills
-- [`../failure-patterns.md`](../failure-patterns.md) — pitfalls to avoid
+- [`flow.md`](flow.md) — フェーズ別フローの全体像
+- [`glossary.md`](glossary.md) — スキルで見る用語
+- [`../failure-patterns.md`](../failure-patterns.md) — 避けるべき落とし穴

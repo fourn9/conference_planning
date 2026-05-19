@@ -1,256 +1,251 @@
-# Conference Planning Framework — Methodology
+# カンファレンス企画フレームワーク — 方法論
 
-> This file is the detailed background reference. For day-to-day execution,
-> use `skills/` (each phase has its own `skill.md`).
+> このファイルは詳細な背景リファレンス。日常の実行には `skills/` を使ってください
+> （各フェーズに `skill.md` があります）。
 
-## Position of this framework
+## このフレームワークの位置付け
 
-A framework for planning **technical / engineering conferences**, focused on
-the hardest decision layer: **theme, target audience, and speaker research**.
+**技術／エンジニアリング系カンファレンス** を企画するためのフレームワーク。
+最も難しい判断層 — **テーマ、ターゲット聴衆、登壇者リサーチ** に焦点を当てています。
 
-Logistics (venue, catering, sponsor contracts, registration) are out of scope.
+物流（会場、ケータリング、スポンサー契約、登録）は対象外。
 
-## Full flow
+## 全体フロー
 
 ```
-[Phase 1] Axis Definition
+[Phase 1] 軸定義
    ↓
-[Phase 2] Matrix A Creation (Size × Purpose) — claude.ai Deep Research
+[Phase 2] Matrix A 作成（規模 × 目的）— claude.ai Deep Research
    ↓
-[Phase 3] Matrix B Creation (Job × Purpose) — claude.ai with hard gates
+[Phase 3] Matrix B 作成（職種 × 目的）— claude.ai + ハードゲート
    ↓
-[Phase 4] Core Theme Extraction
-   ├─ 4-a Mechanical extraction (Active P-set overlap)
-   ├─ 4-b Topic-origin heatmap (◎○△× per size × job for each topic)
-   └─ 4-c Audience-shape clustering
+[Phase 4] コアテーマ抽出
+   ├─ 4-a 機械的抽出（Active P-set 重なり）
+   ├─ 4-b トピック起点ヒートマップ（各トピックを規模 × 職種で ◎○△×）
+   └─ 4-c audience-shape クラスタリング
    ↓
-[Phase 4.5] Internal Validation Hypothesis Loop (2-4 engineers DM)
+[Phase 4.5] 内部検証ヒアリングループ（エンジニア 2〜4 名へ DM）
    ↓
-[Phase 4.6] Session Theme Structuring (Top → Mid → Sub) — ADR-0004
+[Phase 4.6] セッションテーマ構造化（大→中→小）— ADR-0004
    ↓
-[Phase 5] Speaker Candidate Research (extends to your own implementation)
+[Phase 5] 登壇者候補リサーチ（独自実装で拡張）
    ↓
-[Phase 6] Session Design / Hearing Design
+[Phase 6] セッション設計／ヒアリング設計
 ```
 
-Time estimates per phase:
+各フェーズの時間目安：
 
-- Phase 1: 30 minutes
-- Phase 2: Half a day (mostly claude.ai delegation)
-- Phase 3: 3-5 hours
-- Phase 4: 2-4 hours
-- Phase 4.5: 2-3 days (calendar; <2 hours actual work)
-- Phase 4.6: 2-3 days
-- Phase 5: Days to weeks
-- Phase 6: 1-2 days
+- Phase 1: 30 分
+- Phase 2: 半日（主に claude.ai に委譲）
+- Phase 3: 3〜5 時間
+- Phase 4: 2〜4 時間
+- Phase 4.5: 2〜3 日（カレンダー時間；実作業時間 <2 時間）
+- Phase 4.6: 2〜3 日
+- Phase 5: 数日〜数週間
+- Phase 6: 1〜2 日
 
-## Purpose axis (P1-P6) definition
+## 目的軸（P1-P6）の定義
 
-| ID | Purpose | Definition | Typical company examples |
+| ID | 目的 | 定義 | 典型例 |
 |---|---|---|---|
-| **P1** | New product launch | 0→1, MVP, PMF exploration | Startups generally |
-| **P2** | Scaling existing product | 1→N, scalability | Growth-stage |
-| **P3** | Multi-product integration | M&A, internal consolidation, platforming | Multi-product mid-to-large |
-| **P4** | Modernization | Legacy modernization, 7Rs (regardless of AI) | Non-tech enterprises rebuilding core systems |
-| **P5** | AI add-on | Bolt-on AI features, existing arch preserved | "Add AI search to existing product" |
-| **P6** | AI-native | Architecture rebuilt around AI, or born with AI | "AI-first reimagining of product" |
+| **P1** | 新規サービス立ち上げ | 0→1、MVP、PMF 探索 | スタートアップ全般 |
+| **P2** | 既存サービスの拡張・スケール | 1→N、スケーラビリティ | 成長期 |
+| **P3** | 複数サービスの統合・共通基盤化 | M&A、社内サービス統一、プラットフォーム化 | マルチプロダクト中〜大 |
+| **P4** | 既存システムの刷新・モダナイゼーション | レガシー脱却、7R（AI に関係なく） | 非 IT 大手の基幹刷新 |
+| **P5** | AI 機能の組み込み（Add-on） | 既存サービスに後付け、既存アーキは維持 | 「既存サービスに AI 検索追加」 |
+| **P6** | AI ネイティブ化 | AI 中核に再構築 or 最初から AI 前提 | 「AI ファースト再考」 |
 
-### P5 vs P6 boundary (the most commonly confused)
+### P5 vs P6 の境界（最も混同しやすい）
 
-| Aspect | P5 AI add-on | P6 AI-native |
+| 観点 | P5 AI 組込 | P6 AI ネイティブ |
 |---|---|---|
-| Existing arch | Preserved (API addition, sidecar) | Rebuilt or from scratch |
-| AI position | One feature among many | System core |
-| Failure impact | Existing functions still work | System-wide impact |
-| Design mindset | "How to connect AI?" | "Re-conceive everything around AI" |
+| 既存アーキへの扱い | 保持（API 追加・サイドカー的） | 再構築 or ゼロから |
+| AI の位置づけ | 機能の 1 つ | システムの中核 |
+| 失敗時の影響 | 既存機能は動く | システム全体が止まる |
+| 設計時の思考 | "どう接続するか" | "AI を前提に全てを再考" |
 
-## Activity level (◎○△×)
+## 活動レベル（◎○△×）
 
-| Mark | Meaning | Inference basis |
+| 記号 | 意味 | 判定基準 |
 |---|---|---|
-| ◎ | Main battlefield | IR / mid-term plan explicit; exec investment commitment |
-| ○ | Sub-battlefield | Some BUs / departments doing it; recent press as primary signal |
-| △ | Limited | Early exploration or one-team experimentation |
-| × | Not applicable | Rare due to business profile |
+| ◎ | 主戦場 | IR・中計で明示宣言、経営層が投資配分含めてコミット |
+| ○ | サブ戦場 | 一部事業／部門で進行、または近年のプレスで主要発信あり |
+| △ | 限定的 | 一部の試行・検討段階 |
+| × | 該当少 | 事業特性上ほぼ発生しない |
 
-## Matrix A construction
+## Matrix A の構築
 
-See `skills/phase-2-matrix-a/skill.md` for the execution skill. Key
-methodology points:
+実行スキルは `skills/phase-2-matrix-a/skill.md`。主要な方法論ポイント：
 
-### Source priority
+### ソース優先順位
 
-1. IR / earnings / mid-term plan (most authoritative)
-2. Executive interviews (PRs, press releases — last 12 months)
-3. Recruiting JDs (current direction signals)
-4. Industry general press
-5. Recent panel / conference exec appearances
+1. IR・決算・中期経営計画（最も権威的）
+2. 経営層インタビュー（PR、プレスリリース — 過去 12 ヶ月）
+3. 採用ポジション・JD（現在の方向性シグナル）
+4. 一般紙のテックニュース
+5. 直近の経営層登壇・パネル
 
-**Tech blogs ONLY as corroborating evidence**, never primary for Matrix A.
+**技術ブログは補強証拠としてのみ**、Matrix A の主軸にしない。
 
-### Time window
+### 時間軸
 
-Established companies: 2024-01 onward.
-Pre-PMF: 2021 onward (limited coverage).
+確立企業：2024-01 以降。
+スタートアップ：2021 以降（カバレッジ限定的のため）。
 
-### Output format
+### 出力フォーマット
 
-Standard 5 × 6 matrix with one cell containing:
+標準 5 × 6 マトリクス。1 セルに：
 
-- Mark (◎○△×)
-- Rationale one-liner (one sentence pointing to the source signal)
+- マーク（◎○△×）
+- 一行根拠（ソースシグナルを指す 1 文）
 
-Reference URLs collected per size segment (not per cell — easier audit).
+参考 URL は規模セグメント単位で収集（セル単位ではなく、監査しやすさ重視）。
 
-## Matrix B construction
+## Matrix B の構築
 
-See `skills/phase-3-matrix-b/skill.md` for the execution skill. Key
-methodology points:
+実行スキルは `skills/phase-3-matrix-b/skill.md`。主要な方法論ポイント：
 
-### Cell structure (4 numbered sections, parallel numbering)
+### セル構造（4 番号付きセクション、番号付き縦対応）
 
 ```
-Issue (What — observed gap):
+課題（What — 観察された事象・アーキレベルのギャップ）：
   1. ...
   2. ...
   3. ...
 
-Background (Where / When / How — factual context):
-  1. ... (context of issue 1)
-  2. ... (context of issue 2)
-  3. ... (context of issue 3)
+背景（Where / When / How — 事実としての文脈）：
+  1. ...（課題 1 の文脈）
+  2. ...（課題 2 の文脈）
+  3. ...（課題 3 の文脈）
 
-Reason (Why — hypothesis):
-  1. ... (why issue 1 occurs)
-  2. ... (why issue 2 occurs)
-  3. ... (why issue 3 occurs)
+理由（Why — なぜそれが起きているかの仮説）：
+  1. ...（課題 1 の理由仮説）
+  2. ...（課題 2 の理由仮説）
+  3. ...（課題 3 の理由仮説）
 
-Things to explore (= session theme seeds):
-  1. ... (abstract topic from issue 1)
-  2. ... (abstract topic from issue 2)
-  3. ... (abstract topic from issue 3)
+知りたいこと（= セッションテーマ素材）：
+  1. ...（課題 1 から派生した抽象トピック）
+  2. ...（課題 2 から派生した抽象トピック）
+  3. ...（課題 3 から派生した抽象トピック）
 ```
 
-### Hard gates (G1-G7) for source acceptance
+### ハードゲート（G1-G7）
 
-See `skills/validation/hardgate-evaluation/` and ADR-0003.
+`skills/validation/hardgate-evaluation/` と ADR-0003 を参照。
 
-### Adjacent-job rules
+### 隣接職種ルール
 
-| Adjacent role | Default placement |
+| 隣接職種 | デフォルト配置 |
 |---|---|
-| VPoE | EM row, or own section |
-| Architect | TL row (overlapping job desc only) |
-| Data eng / Data platform eng | Data row |
-| ML engineer | Prerequisite knowledge section (not Matrix B rows) |
-| Pre-PMF CTO with TL hands-on | TL row OK |
-| Tech-enterprise / growth-stage CTO | Matrix A only |
+| VPoE | EM 行、または独自セクション |
+| アーキテクト | TL 行（職務範囲が重なる場合のみ） |
+| データエンジニア | データ行 |
+| ML エンジニア | 前提知識枠（Matrix B 行ではなく） |
+| スタートアップ CTO（TL 兼任明示） | TL 行 OK |
+| メガベン以上の CTO | Matrix A のみ |
 
-## Phase 4: Core theme extraction
+## Phase 4：コアテーマ抽出
 
-### 4-a: Mechanical extraction
+### 4-a：機械的抽出
 
-Find cross-cutting topics (appearing in 2+ Matrix B cells across different
-jobs × purposes).
+クロスカットトピック（複数の Matrix B セル — 異なる職種 × 目的 — に出現するもの）を探す。
 
-### 4-b: Topic-origin heatmap
+### 4-b：トピック起点ヒートマップ
 
-For each topic, mark per-size × per-job temperature (◎○△×).
+各トピックについて、規模 × 職種ごとに温度マーク（◎○△×）を割り当てる。
+1 トピックにつき 1 ヒートマップ。トピックは通常 10〜16 のクロスカットテーマに落ち着く。
 
-Build one heatmap per topic. Topics typically settle to 10-16 cross-cutting
-themes.
+### 4-c：audience-shape クラスタリング
 
-### 4-c: Audience-shape clustering
+トピックを **聴衆形** で束ねる（同じホットゾーン）、トピック類似性ではなく。
 
-Group topics by **audience shape** (same hot zones), not by topic similarity.
+典型クラスタ（あなたの領域ごとに生まれる）：
 
-Common clusters (your domain will produce its own):
-
-| Cluster axis | Linking sizes | Example topics |
+| クラスタ軸 | 結ぶ規模 | 例トピック |
 |---|---|---|
-| Legacy / regulation | Non-tech ↔ Tech enterprise | Phased modernization, vendor responsibility, on-prem return |
-| Common-platform / governance | Tech enterprise ↔ Growth-stage | Shared DB exit, autonomy vs control, cross-cutting ADR |
-| First-specialization | Growth-stage ↔ Startup | Specialist SRE/Sec hire, SSO/OIDC phased, SLO rollout |
-| Pre-PMF + part-time | Startup ↔ Pre-PMF | Pre-PMF minimum, Make-Buy, small-team SRE |
-| AI common (horizontal) | All sizes | AI inference SLO, AI inference infra, AI agent new threats |
+| レガシー／規制 | 非 IT ↔ IT 大手 | 段階刷新、ベンダー責任、オンプレ回帰 |
+| 共通基盤／統制 | IT 大手 ↔ メガベン | 共有 DB 脱却、自律 vs 統制、横断 ADR |
+| 最初の専任化 | メガベン ↔ ベンチャー | 専任 SRE/Sec、SSO/OIDC 段階導入 |
+| PMF 前・兼任 | ベンチャー ↔ スタートアップ | PMF 前最小構成、Make-Buy |
+| AI 共通（横串） | 全規模 | AI 推論 SLO、AI Agent 新脅威 |
 
-### Cross-cutting theme ranking
+### クロスカットテーマ・ランキング
 
-| Reach | Condition | Slot type |
+| 強さ | 条件 | 用途 |
 |---|---|---|
-| Widest | 6 jobs × 5 sizes | Keynote |
-| Wide | 4-5 jobs × 4-5 sizes | Main track |
-| Narrow / hot | 2-3 jobs × 1-2 sizes | Sub-track / pickup |
+| 最広射程 | 横 6 職種 × 縦 5 規模 | 基調軸 |
+| 広射程 | 横 4〜5 職種 × 縦 4〜5 規模 | メイントラック |
+| 限定射程・高熱量 | 横 2〜3 職種 × 縦 1〜2 規模 | サブトラック |
 
-## Phase 4.5: Internal validation
+## Phase 4.5：内部検証
 
-Matrix B is built from public sources, so internal hypotheses need testing
-against real practitioners.
+Matrix B は公開情報ベースの仮説なので、ターゲットに直接当てる前に内部実践者で
+検証する。
 
-### Implementation procedure
+### 実施手順
 
-1. Select 2-4 engineers in your target audience (job diversity preserved)
-2. Send DM with: purpose axis definition + your Matrix B hypotheses +
-   "matches your experience or not?" questions
-3. Interpret responses: their self-located purpose / actual issues /
-   confirmations / additions
-4. Pattern map: if their description matches a known pattern (Data Mesh,
-   Modular Monolith, Conway's Law, etc.) → send second-round DM to confirm
-5. Update Matrix B to v2
+1. ターゲット聴衆の中から 2〜4 名のエンジニアを選定（職種多様性を担保）
+2. DM 送信：目的軸定義 ＋ Matrix B 仮説抜粋 ＋ 「実感と合うか・ズレるか」質問
+3. 回答の解釈：自己 P 帰属、実際の課題、確認・追加事項
+4. パターンマッピング：構造が既知パターン（Data Mesh、Modular Monolith、Conway の法則 等）に
+   一致するか観察。一致するなら第 2 ラウンド DM
+5. Matrix B v2 に反映
 
-### DM template (first round) — see `skills/phase-4-5-internal-validation/skill.md` for the full template
+### DM テンプレート（初回・追投げ）
 
-## Phase 4.6: Session theme structuring
+`skills/phase-4-5-internal-validation/skill.md` 内のテンプレ参照。
 
-See `skills/phase-4-6-session-theme-structuring/skill.md` for the execution
-skill. Methodology highlights:
+## Phase 4.6：セッションテーマ構造化
 
-### Sub-steps
+実行スキルは `skills/phase-4-6-session-theme-structuring/skill.md`。
+方法論ハイライト：
 
-1. Input review + focus setting (tagline candidate)
-2. Provisional top themes (3-5)
-3. **Accept granularity asymmetry** (Strategy ≈ 3, Implementation ≈ 5-6,
-   Organization ≈ 4)
-4. Mid-theme axis selection (try multiple)
-5. Sub themes = discussion points, not labels
-6. Critical review loop ×2 minimum
-7. Missing-topics check (past data / adjacent conferences / Matrix B aggregation)
-8. Horizontal layer + tagline finalization
+### サブステップ
 
-### Axis options for mid themes
+1. 入力レビュー ＋ 焦点設定（キャッチコピー候補）
+2. 大テーマの仮設定（3〜5）
+3. **粒度の非対称性を許容**（戦略 ≈ 3、実装 ≈ 5-6、組織 ≈ 4）
+4. 中テーマの軸選び（複数試行）
+5. 小テーマは議論ポイント、ラベルではない
+6. 批判的見直しループ ×2 最低
+7. 抜け論点チェック（過去データ／隣接カンファ／Matrix B 集計）
+8. 横軸 ＋ キャッチコピー最終化
 
-| Axis | Example | Fits |
+### 中テーマの軸候補
+
+| 軸 | 例 | 適する大テーマ |
 |---|---|---|
-| Time | Future / Present / Past+Future | Strategy themes |
-| Layer | App / Data / Ops / Infra / Security | Implementation themes |
-| Decision | Expand / Connect / Separate | Multi-product strategy |
-| Contrast | Autonomy vs. Control / Sync vs. Async | Philosophy themes |
-| Phase | Launch / Scale / Mature | Business-stage themes |
-| Agent | Human / Deterministic / AI | Responsibility themes |
-| Hierarchy | Macro / Mid / Micro / Individual | Organization themes |
+| 時間 | 未来 / 現在 / 過去 + 未来 | 戦略系 |
+| レイヤー | アプリ / データ / 運用 / インフラ / セキュリティ | 実装系 |
+| 判断 | 広げる / つなぐ / 分ける | マルチプロダクト戦略 |
+| 対立 | 自律 vs 統制 / 同期 vs 非同期 | 思想系 |
+| フェーズ | 立ち上げ / 拡張 / 成熟 | 事業段階系 |
+| 主体 | 人 / 決定論的 / AI | 責任分担系 |
+| 階層 | マクロ / 中 / マイクロ / 個人 | 組織系 |
 
-## Phase Z: Reusability checklist (when adapting for a new conference)
+## Phase Z：再利用チェックリスト
 
-- [ ] Confirm: New conference or major rebrand (not annual update)
-- [ ] Adapt 5 size segments to domain
-- [ ] Adapt P1-P6 (purpose axis) to domain
-- [ ] Adapt high-priority 7 jobs to domain
-- [ ] Customize claude.ai prompts (Matrix A, Matrix B)
-- [ ] Inherit ADR-0001/0002/0003/0004 disciplines (source evaluation,
-  framework, hardgates, theme structuring)
-- [ ] Adjust adjacent-job rules per domain
-- [ ] Apply prerequisite knowledge section as needed
-- [ ] Pre-read failure patterns #1-20
-- [ ] Apply Phase 4.6 (session theme structuring as a first-class step)
-- [ ] Document new failure patterns (open Issue or PR)
+新カンファレンスに本フレームを再利用する際の確認項目：
 
-## Failure patterns
+- [ ] 確認：新カンファレンスまたは大規模リブランド（年次更新ではない）
+- [ ] 5 規模セグメントを領域に適応
+- [ ] P1-P6（目的軸）を領域に適応
+- [ ] 高優先 7 職種を領域に適応
+- [ ] claude.ai プロンプトをカスタマイズ（Matrix A、Matrix B）
+- [ ] ADR-0001/0002/0003/0004 の規律を継承
+- [ ] 領域に応じて隣接職種ルールを調整
+- [ ] 必要なら前提知識枠を活用
+- [ ] 失敗パターン #1-20 を事前読み込み
+- [ ] Phase 4.6（セッションテーマ構造化を一級ステップとして適用）
+- [ ] 新しい失敗パターンが見つかれば文書化（Issue or PR）
 
-See `failure-patterns.md` for the full catalog.
+## 失敗パターン
 
-## Related
+全カタログは `failure-patterns.md` を参照。
 
-- ADRs in `decisions/` explain *why* methodology choices are made
-- Skills in `skills/` provide step-by-step execution procedures
-- Templates in `templates/` are output schemas
-- This file is the bridge between the two
+## 関連
+
+- `decisions/` の ADR は方法論の *なぜ* を説明
+- `skills/` のスキルはステップバイステップの実行手順
+- `templates/` のテンプレートはアウトプットスキーマ
+- このファイルは両者の橋渡し

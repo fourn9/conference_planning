@@ -1,26 +1,26 @@
 ---
-name: Question
-about: Ask about how to use the framework, when to skip a phase, etc.
+name: 質問
+about: フレームワークの使い方、フェーズスキップのタイミング 等を質問
 title: '[Question] '
 labels: ['question']
 assignees: []
 ---
 
-## Your context
+## あなたのコンテキスト
 
-- Conference domain: ...
-- Approximate size: ...
-- Is-first-time: yes / no
-- Current phase: ...
+- カンファレンス領域：...
+- 大まかな規模：...
+- 初回開催：はい / いいえ
+- 現在のフェーズ：...
 
-## Your question
+## 質問
 
-(Be specific. "Should I use Matrix A for a 50-person internal meetup?" is
-more answerable than "Is this framework good?")
+（具体的に。「50 人の社内ミートアップで Matrix A を使うべき？」のほうが、
+「このフレームワークは良い？」より答えやすい。）
 
-## What you've tried
+## 試したこと
 
-- [ ] Read `docs/when-to-use.md`
-- [ ] Read the relevant skill in `skills/`
-- [ ] Read the relevant ADR in `decisions/`
-- [ ] Searched existing Issues
+- [ ] `docs/when-to-use.md` を読んだ
+- [ ] `skills/` の関連スキルを読んだ
+- [ ] `decisions/` の関連 ADR を読んだ
+- [ ] 既存 Issue を検索した

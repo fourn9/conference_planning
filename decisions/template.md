@@ -1,22 +1,20 @@
-# ADR-NNNN: [Short title]
+# ADR-NNNN: [短いタイトル]
 
 - **Status**: Proposed / Accepted / Superseded / Deprecated
 - **Date**: YYYY-MM-DD
-- **Deciders**: [Names or GitHub handles]
-- **Tags**: methodology, research, theme-structuring, etc.
-- **Supersedes / Extends**: [ADR-XXXX](...) (if applicable)
+- **Deciders**: [氏名または GitHub ハンドル]
+- **Tags**: methodology, research, theme-structuring 等
+- **Supersedes / Extends**: [ADR-XXXX](...)（該当する場合）
 
-## Context
+## Context（背景・問題）
 
-The problem being addressed. Why does this need a decision? What's at stake
-if we don't decide?
+対処している問題。なぜこれが判断を必要としているか？決めない場合何が危険か？
 
-## Decision
+## Decision（決定）
 
-What the framework chooses to do. Be specific enough that someone reading this
-in 6 months can implement it correctly.
+フレームワークが何をすると選ぶか。6 ヶ月後に読む人が正しく実装できる程度に具体的に。
 
-## Consequences
+## Consequences（結果・影響）
 
 ### Positive
 - ...
@@ -27,23 +25,23 @@ in 6 months can implement it correctly.
 ### Risks
 - ...
 
-## Alternatives Considered
+## Alternatives Considered（検討した代替案）
 
-### Alternative A: [name]
-- Description
-- Why not chosen
+### 代替案 A：[名称]
+- 説明
+- 採用しなかった理由
 
-### Alternative B: [name]
-- Description
-- Why not chosen
+### 代替案 B：[名称]
+- 説明
+- 採用しなかった理由
 
 ## References
 
-- Related ADRs: ...
-- Related skills: ...
-- Related methodology sections: ...
+- 関連 ADR：...
+- 関連スキル：...
+- 関連方法論セクション：...
 
 ## Revision History
 
-- YYYY-MM-DD: Initial draft
-- YYYY-MM-DD: Accepted / amended (note what changed)
+- YYYY-MM-DD：初版ドラフト
+- YYYY-MM-DD：Accepted ／改訂（何が変わったかメモ）

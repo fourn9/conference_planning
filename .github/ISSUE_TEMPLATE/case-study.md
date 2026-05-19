@@ -1,59 +1,59 @@
 ---
-name: Case study (used this framework for my conference)
-about: Share what worked, what didn't, what you'd change
+name: 事例共有（このフレームワークを自分のカンファレンスで使った）
+about: 何がうまくいったか、何がうまくいかなかったか、何を変えるかを共有
 title: '[Case Study] '
 labels: ['case-study']
 assignees: []
 ---
 
-> Thank you for sharing! Confidential details (real conference name, speakers,
-> sponsors) are NOT needed — focus on patterns.
+> 共有ありがとうございます！機密情報（実カンファレンス名、登壇者、スポンサー）は
+> **必要ありません** — パターンに焦点を。
 
-## Conference context (abstracted)
+## カンファレンスコンテキスト（抽象化）
 
-- **Domain**: (e.g., "software architecture", "product management", "data engineering")
-- **Size**: (e.g., "~500 attendees", "~2000 attendees")
-- **Is-first-time**: (yes/no — first edition?)
-- **Region**: (e.g., "Japan", "North America")
+- **領域**：（例：「ソフトウェアアーキテクチャ」「プロダクトマネジメント」「データエンジニアリング」）
+- **規模**：（例：「約 500 人」「約 2000 人」）
+- **初回開催**：（はい / いいえ — 初版？）
+- **地域**：（例：「日本」「北米」）
 
-## Which phases did you use?
+## どのフェーズを使ったか？
 
-- [ ] Phase 1: Axis Definition
-- [ ] Phase 2: Matrix A
-- [ ] Phase 3: Matrix B
-- [ ] Phase 4: Core Theme Extraction
-- [ ] Phase 4.5: Internal Validation
-- [ ] Phase 4.6: Session Theme Structuring
-- [ ] Phase 5: Speaker Research (your own implementation)
-- [ ] Analysis skills (which?): ...
+- [ ] Phase 1：軸定義
+- [ ] Phase 2：Matrix A
+- [ ] Phase 3：Matrix B
+- [ ] Phase 4：コアテーマ抽出
+- [ ] Phase 4.5：内部検証
+- [ ] Phase 4.6：セッションテーマ構造化
+- [ ] Phase 5：登壇者リサーチ（独自実装）
+- [ ] 分析スキル（どれ？）：...
 
-## Adaptations
+## 適応
 
-What did you change from the defaults? Why?
+デフォルトから何を変更しましたか？なぜ？
 
-- Size axis adaptations: ...
-- Purpose axis adaptations: ...
-- Job axis adaptations: ...
-- Other: ...
+- 規模軸の適応：...
+- 目的軸の適応：...
+- 職種軸の適応：...
+- その他：...
 
-## What worked
-
-- ...
-
-## What didn't work
+## うまくいったこと
 
 - ...
 
-## What you'd change
+## うまくいかなかったこと
 
 - ...
 
-## Time spent
+## 変えたいこと
 
-- Total planning time: ...
-- Per phase (rough): ...
+- ...
 
-## Permission
+## 費やした時間
 
-- [ ] I confirm I've removed all confidential data (real names, sponsors, etc.)
-- [ ] I understand my anonymized case study may be referenced in framework docs
+- 企画合計時間：...
+- フェーズごと（大まかに）：...
+
+## 許可
+
+- [ ] すべての機密データ（実名、スポンサー 等）を除去したことを確認
+- [ ] 匿名化された事例がフレームワークドキュメントで参照される可能性があることを理解

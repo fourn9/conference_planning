@@ -5,177 +5,169 @@ prerequisites: [phase-4-core-themes, phase-4-5-internal-validation]
 estimated_time: 2-3 days
 ---
 
-# Skill: Phase 4.6 — Session Theme Structuring
+# スキル：Phase 4.6 — セッションテーマ構造化
 
-## Purpose
+## 目的
 
-Turn cross-cutting themes (Phase 4) into a hierarchical structure (top → mid
-→ sub themes) that CFP applicants and speakers can locate themselves in.
+クロスカットテーマ（Phase 4）を、CFP 応募者と登壇者が自分を位置付けられる
+階層構造（大 → 中 → 小テーマ）に変換する。
 
-## When to call this skill
+## このスキルを呼び出すとき
 
-- Phases 4 and 4.5 are `completed`
-- `conference-planning.yml` shows
-  `phase_4_6_session_theme_structuring: pending`
+- Phase 4 と Phase 4.5 が `completed`
+- `conference-planning.yml` に `phase_4_6_session_theme_structuring: pending`
 
-## Steps (for the agent)
+## 手順（エージェント向け）
 
-### Step 4.6.1: Input review & focus setting
+### Step 4.6.1：入力レビューと焦点設定
 
-Collect:
+収集：
 
-- Core themes (Phase 4)
-- Audience-shape clusters (Phase 4-c)
-- Target attendee growth axis (whose count you want to grow)
-- Past session distribution (if available)
-- Internal validation insights (Phase 4.5)
+- コアテーマ（Phase 4）
+- audience-shape クラスタ（Phase 4-c）
+- ターゲット聴衆の成長軸（増やしたい職種）
+- 過去セッション分布（あれば）
+- 内部検証の洞察（Phase 4.5）
 
-If no past data:
-- Use `skills/analysis/matrix-b-genre-aggregation/`
-- Optionally `skills/analysis/adjacent-conference-analysis/`
+過去データなしなら：
+- `skills/analysis/matrix-b-genre-aggregation/` を使用
+- オプションで `skills/analysis/adjacent-conference-analysis/`
 
-Then ask: **"What's the conference about, in one sentence?"** This is the
-tagline candidate.
+その上で質問：**「カンファレンスは一文で何について？」** これがキャッチコピー候補。
 
-### Step 4.6.2: Provisional top-themes (3-5)
+### Step 4.6.2：大テーマ仮設定（3〜5）
 
-Default split is Why/What, How, Who, Other:
+デフォルト分割は Why/What、How、Who、その他：
 
-- **Strategy & design philosophy** (Why/What)
-- **Implementation & operations** (How)
-- **Organization & people** (Who)
-- **Other / supplements** (timeless principles, international trends, etc.)
+- **戦略・設計思想**（Why/What）
+- **実装・運用**（How）
+- **組織・人**（Who）
+- **その他 / 補足**（時代を超えた原則、海外動向 等）
 
-3 + Other is the most stable. 5+ creates confusion at CFP application time.
+3 + その他で 4 つが最も安定。5 つ以上は CFP 応募時に混乱を生む。
 
-### Step 4.6.3: Accept granularity asymmetry
+### Step 4.6.3：粒度の非対称性を許容
 
-Don't force equal counts across top themes:
+大テーマ間で均等なカウントを強制しない：
 
-- Strategy ≈ 3 mid themes (abstract is fine)
-- Implementation ≈ 5-6 mid themes (specialist domains)
-- Organization ≈ 4 mid themes (hierarchy: macro → micro → individual)
-- Other ≈ 1-2 mid themes
+- 戦略 ≈ 3 中テーマ（抽象で OK）
+- 実装 ≈ 5〜6 中テーマ（専門領域）
+- 組織 ≈ 4 中テーマ（階層：マクロ → マイクロ → 個人）
+- その他 ≈ 1〜2 中テーマ
 
-**Critical**: This asymmetry is the framework's strongest opinion. Resist
-the urge to "tidy up" the counts.
+**重要**：この非対称性はフレームワークの最も強い意見。カウントを「整える」誘惑に抵抗する。
 
-### Step 4.6.4: Mid-theme axis selection (try multiple)
+### Step 4.6.4：中テーマ軸選び（複数試行）
 
-For each top theme, pick an axis style:
+各大テーマについて、軸スタイルを選ぶ：
 
-| Axis | Examples | Fits |
+| 軸 | 例 | 適する |
 |---|---|---|
-| Time | Future / Present / Past+Future | Strategy |
-| Layer | App / Data / Ops / Infra / Security | Implementation |
-| Decision | Expand / Connect / Separate | Multi-product strategy |
-| Contrast | Autonomy vs. Control / Sync vs. Async | Philosophy themes |
-| Phase | Launch / Scale / Mature | Business-stage themes |
-| Agent | Human / Deterministic / AI | Responsibility themes |
-| Hierarchy | Macro / Mid / Micro / Individual | Organization themes |
+| 時間 | 未来 / 現在 / 過去 + 未来 | 戦略 |
+| レイヤー | アプリ / データ / 運用 / インフラ / セキュリティ | 実装 |
+| 判断 | 拡張 / 統合 / 分離 | マルチプロダクト戦略 |
+| 対立 | 自律 vs 統制 / 同期 vs 非同期 | 哲学テーマ |
+| フェーズ | 立ち上げ / スケール / 成熟 | 事業段階テーマ |
+| 主体 | 人 / 決定論的 / AI | 責任テーマ |
+| 階層 | マクロ / 中 / マイクロ / 個人 | 組織テーマ |
 
-**Try 3-5 candidate axes per top theme**, then pick the one matching the
-target audience's mental model.
+**大テーマあたり 3〜5 候補軸を試行**、その後ターゲット聴衆のメンタルモデルに
+合うものを選ぶ。
 
-### Step 4.6.5: Sub-themes = "discussion points"
+### Step 4.6.5：小テーマ = 「議論ポイント」
 
-Sub themes should be **what's actually debated when executing**, not labels:
+小テーマは **実行時に実際に議論されること** であるべき、ラベルではない：
 
 | ✅ OK | ❌ NG |
 |---|---|
-| Service boundaries and modular-monolith rollback | "Microservices" (label only) |
-| Data migration from a shared DB, no downtime | "Legacy migration" (too vague) |
-| SLO/SLI setup and organizational rollout | "SRE" (label) |
-| "Change in flight" — modernization without downtime | "Modernization" (label) |
+| サービス境界の引き直しとモジュラモノリスへの揺り戻し | 「マイクロサービス」（ラベルだけ） |
+| 共有 DB からのデータ移行、停止なし | 「レガシー移行」（曖昧すぎ） |
+| SLO/SLI 設定と組織浸透 | 「SRE」（ラベル） |
+| 「動かしながら変える」 — 停止なしモダナイゼーション | 「モダナイゼーション」（ラベル） |
 
-Each mid theme: 4-5 sub themes.
+各中テーマ：4〜5 小テーマ。
 
-### Step 4.6.6: Critical review loop (×2 minimum)
+### Step 4.6.6：批判的見直しループ（最低 ×2）
 
-For the whole structure, ask:
+構造全体について、問う：
 
-| Check | Question |
+| チェック | 質問 |
 |---|---|
-| Granularity | Are top/mid/sub gaps appropriate per axis? |
-| MECE-ness | Overlaps? Gaps? |
-| Proper nouns | Any "[Company]-style X" leaking in? |
-| Currency | Does it reflect the target event date's reality? |
-| Target alignment | Are these the actual debates of your target jobs? |
-| Binary trap | Forcing things into 2 when 3 or spectrum is more honest? |
-| Discussion vs. labels | Sub themes are debates, not categories? |
-| AI bias | Forcing AI into every theme where it doesn't belong? |
+| 粒度 | 大／中／小のギャップは軸ごとに適切か？ |
+| MECE 性 | 重複？ ギャップ？ |
+| 固有名詞 | 「[企業]-style X」が漏れていないか？ |
+| 時代性 | ターゲットイベント日の現実を反映しているか？ |
+| ターゲット整合 | これらはターゲット職種の実際の議論か？ |
+| 二項対立トラップ | 3 つやスペクトラムの方が誠実なときに 2 つに強制していないか？ |
+| 議論 vs ラベル | 小テーマは議論であって、カテゴリではないか？ |
+| AI バイアス | AI が適合しないテーマにまで AI を強制していないか？ |
 
-Minimum 2 passes. Bias often appears only on the second look.
+最低 2 パス。バイアスはしばしば 2 回目の見直しでのみ現れる。
 
-### Step 4.6.7: Missing-topics check
+### Step 4.6.7：抜け論点チェック
 
-Cross-reference against:
+クロスリファレンス：
 
-- Past session distribution (if `use_historical_data: true`)
-- Adjacent conference distribution (Skill: `skills/analysis/adjacent-conference-analysis/`)
-- Matrix B genre distribution (Skill: `skills/analysis/matrix-b-genre-aggregation/`)
-- Heatmap top themes (do all keynote-candidate themes appear somewhere?)
-- Target audience growth axis (jobs you want to grow — are their interests
-  covered?)
+- 過去セッション分布（`use_historical_data: true` なら）
+- 隣接カンファレンス分布（スキル：`skills/analysis/adjacent-conference-analysis/`）
+- Matrix B ジャンル分布（スキル：`skills/analysis/matrix-b-genre-aggregation/`）
+- ヒートマップトップテーマ（基調候補テーマがどこかに登場するか？）
+- ターゲット聴衆の成長軸（増やしたい職種 — 関心がカバーされているか？）
 
-Add or rearrange if anything material is missing.
+実質的なものが欠けていれば追加または並べ替え。
 
-### Step 4.6.8: Horizontal layer + tagline
+### Step 4.6.8：横軸 + キャッチコピー
 
-- **Horizontal layer**: cross-cutting design philosophy (modular monolith vs
-  microservices choice, autonomy vs control, etc.). Sits beside top themes,
-  not inside them.
-- **Tagline**: one-sentence summary of the whole structure. Should
-  encapsulate the conference's why.
+- **横軸**：クロスカットの設計思想（モジュラモノリス vs マイクロサービス選択論、
+  自律 vs 統制 等）。大テーマの隣に、すべての大テーマの「容器」として位置する。
+- **キャッチコピー**：構造全体の一文サマリ。カンファレンスの「なぜ」を内包すべき。
 
-### Step 4.6.9: Output
+### Step 4.6.9：アウトプット
 
-Have the user save to their working directory:
+ユーザーが作業ディレクトリに保存：
 
 ```
-[your-working-dir]/session-theme-structure.md
+[あなたの作業ディレクトリ]/session-theme-structure.md
 ```
 
-Format per `templates/session-theme-structure.md`.
+`templates/session-theme-structure.md` 形式で。
 
-### Step 4.6.10: Update state
+### Step 4.6.10：状態を更新
 
 ```yaml
 phases:
   phase_4_6_session_theme_structuring:
     status: completed
-    notes: "Tagline: [tagline]. [X] top themes, [Y] mid themes, [Z] sub themes."
+    notes: "キャッチコピー：[コピー]。[X] 大テーマ、[Y] 中テーマ、[Z] 小テーマ。"
 ```
 
-Log to `decisions-log.md` with the final tagline.
+`decisions-log.md` に最終キャッチコピーをログ。
 
-## Templates used
+## 使うテンプレート
 
 - `templates/session-theme-structure.md`
 
-## Validation
+## 検証
 
-- [ ] Granularity is intentionally asymmetric across top themes
-- [ ] Sub themes are discussion points, not labels
-- [ ] Critical review loop applied ≥2 times
-- [ ] Missing topics check completed (past data, adjacent conferences, or
-  Matrix B aggregation, depending on what's available)
-- [ ] Horizontal layer documented separately from top themes
-- [ ] Tagline is one sentence and captures the whole
+- [ ] 大テーマ間で粒度が意図的に非対称
+- [ ] 小テーマは議論ポイント、ラベルではない
+- [ ] 批判的見直しループを ≥2 回適用
+- [ ] 抜け論点チェック完了（過去データ、隣接カンファ、Matrix B 集計のいずれか）
+- [ ] 横軸を大テーマと別に文書化
+- [ ] キャッチコピーは一文で全体を捉える
 
-## Related
+## 関連
 
-- ADR: `decisions/0004-session-theme-structuring-methodology.md`
-- ADR: `decisions/0002-3d-research-framework.md`
-- Methodology: `methodology/conference-planning-framework.md` (Phase 4.6)
-- Next phase: Speaker research (Phase 5, lightly templated)
+- ADR：`decisions/0004-session-theme-structuring-methodology.md`
+- ADR：`decisions/0002-3d-research-framework.md`
+- 方法論：`methodology/conference-planning-framework.md`（Phase 4.6）
+- 次フェーズ：登壇者リサーチ（Phase 5、軽くテンプレ化）
 
-## Failure patterns to watch
+## 注意すべき失敗パターン
 
-- **Forcing uniform granularity** (#16): the most common failure here
-- **One theme = one session count thinking** (#17): themes are sorting axes,
-  not session quotas
-- **AI overrepresentation** (#18): if 70%+ of subs invoke AI, you've drifted
-- **Binary-trap framing** (#19): "X vs Y" sometimes hides a third option
-- **Label-only sub themes** (#20): "Data platform" is not a sub theme; "Data
-  platform genre normalization across multiple products" is
+- **均等粒度を強制**（#16）：ここで最も多い失敗
+- **1 テーマ = 1 セッション思考**（#17）：テーマはソート軸、セッション割り当てではない
+- **AI 過剰表現**（#18）：小テーマの 70%+ で AI が出てきたらドリフトしている
+- **二項対立のフレーミング**（#19）：「X vs Y」が時々第 3 の選択肢を隠す
+- **ラベルだけの小テーマ**（#20）：「データ基盤」は小テーマではない；
+  「マルチプロダクト間のデータ基盤ジャンル統一」は小テーマ

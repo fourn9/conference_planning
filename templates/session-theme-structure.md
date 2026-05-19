@@ -1,112 +1,111 @@
-# Session Theme Structure
+# セッションテーマ構造
 
-> **Template**: Replace placeholders with your event's actual structure.
-> Output goes to YOUR working directory, NOT into this repo.
+> **テンプレート**：イベントの実際の構造でプレースホルダを置き換えてください。
+> アウトプットは **あなたの** 作業ディレクトリへ、このリポには入れません。
 
-## Event
+## イベント
 
-- **Conference**: [Your conference name]
-- **Tagline**: [One-sentence summary, finalized at end of Phase 4.6]
+- **カンファレンス**：[あなたのカンファレンス名]
+- **キャッチコピー**：[一文サマリ、Phase 4.6 終わりに最終化]
 
-## Top themes (3-5)
+## 大テーマ（3〜5）
 
-> Granularity is intentionally asymmetric. Don't force uniform mid-theme count.
+> 粒度は意図的に非対称。均等な中テーマ数を強制しない。
 
-### Top theme A: [Name, e.g., "Strategy & Design"]
+### 大テーマ A：[名称、例：「戦略 & 設計」]
 
-**Axis style**: [time axis / contrast axis / agent axis / etc.]
+**軸スタイル**：[時間軸 / 対立軸 / 主体軸 等]
 
-#### Mid A-1: [Name]
-- Sub A-1-a: [discussion point]
-- Sub A-1-b: ...
-- Sub A-1-c: ...
-- Sub A-1-d: ...
+#### 中 A-1：[名称]
+- 小 A-1-a：[議論ポイント]
+- 小 A-1-b：...
+- 小 A-1-c：...
+- 小 A-1-d：...
 
-#### Mid A-2: [Name]
-- Sub A-2-a: ...
-- Sub A-2-b: ...
+#### 中 A-2：[名称]
+- 小 A-2-a：...
+- 小 A-2-b：...
 - ...
 
-#### Mid A-3: [Name]
-- Sub A-3-a: ...
+#### 中 A-3：[名称]
+- 小 A-3-a：...
 - ...
 
-### Top theme B: [Name, e.g., "Implementation & Operations"]
+### 大テーマ B：[名称、例：「実装 & 運用」]
 
-**Axis style**: layer axis
+**軸スタイル**：レイヤー軸
 
-#### Mid B-1: [Application layer]
-- Sub B-1-a: ...
-- Sub B-1-b: ...
+#### 中 B-1：[アプリケーション層]
+- 小 B-1-a：...
+- 小 B-1-b：...
 - ...
 
-#### Mid B-2: [Data layer]
+#### 中 B-2：[データ層]
 - ...
 
-#### Mid B-3: [Operations / SRE]
+#### 中 B-3：[運用 / SRE]
 - ...
 
-#### Mid B-4: [Infrastructure]
+#### 中 B-4：[インフラ]
 - ...
 
-#### Mid B-5: [Security (cross-cutting)]
+#### 中 B-5：[セキュリティ（横断）]
 - ...
 
-### Top theme C: [Name, e.g., "Organization & People"]
+### 大テーマ C：[名称、例：「組織 & 人」]
 
-**Axis style**: hierarchy axis
+**軸スタイル**：階層軸
 
-#### Mid C-1: [Organization × architecture]
-- Sub C-1-a: ...
+#### 中 C-1：[組織 × アーキ]
+- 小 C-1-a：...
 
-#### Mid C-2: [Role redefinition]
+#### 中 C-2：[役割再定義]
 - ...
 
-#### Mid C-3: [Team processes]
+#### 中 C-3：[チームプロセス]
 - ...
 
-#### Mid C-4: [Growth / hiring]
+#### 中 C-4：[成長 / 採用]
 - ...
 
-### Top theme D: [Other / supplement]
+### 大テーマ D：[その他 / 補足]
 
-#### Mid D-1: [Unchanging principles]
-#### Mid D-2: [International trends]
+#### 中 D-1：[時代を超えた原則]
+#### 中 D-2：[海外動向]
 
-## Horizontal layer (NOT in the hierarchy)
+## 横軸（階層内ではない）
 
-> Design philosophy / cross-cutting principles. Sits beside the top themes
-> as the "container" of all top themes.
+> 設計思想 / クロスカット原則。大テーマの隣に位置、すべての大テーマの「コンテナ」として。
 
-- [Principle 1, e.g., "Modular monolith vs microservices choice"]
-- [Principle 2, e.g., "Autonomy and control balance"]
-- [Principle 3, e.g., "Evolutionary architecture"]
+- [原則 1、例：「モジュラモノリス vs マイクロサービス選択論」]
+- [原則 2、例：「自律と統制のバランス」]
+- [原則 3、例：「進化的アーキテクチャ」]
 - ...
 
-## Priority annotations (optional, from prioritization step)
+## 優先度アノテーション（任意、優先度づけステップから）
 
-For each mid theme (and each sub theme if you've done detailed prioritization):
+各中テーマ（詳細優先度づけ済みなら各小テーマ）について：
 
-- ★★★ = critical (3-5 sessions worth)
-- ★★ = important (2-3 sessions worth)
-- ★ = supplementary (1-2 sessions worth)
+- ★★★ = 重要（3〜5 セッション分）
+- ★★ = 重要（2〜3 セッション分）
+- ★ = 補足（1〜2 セッション分）
 
-Priorities flow from:
-1. Target audience growth axis (which jobs you want more of)
-2. Past session distribution (if available)
-3. Adjacent conference distribution (if no past data)
+優先度は以下から流れる：
+1. ターゲット聴衆の成長軸（増やしたい職種）
+2. 過去セッション分布（あれば）
+3. 隣接カンファレンス分布（過去データなしなら）
 
-## Validation checklist
+## 検証チェックリスト
 
-- [ ] Granularity is intentionally asymmetric across top themes
-- [ ] Sub themes are "discussion points", not "what we'll do"
-- [ ] No proper-noun-dependent sub themes (no "LayerX-style X")
-- [ ] AI bias check: not every mid theme has an AI angle
-- [ ] Past data / adjacent conference distribution check completed
-- [ ] Critical review loop applied (×2 minimum)
-- [ ] Tagline summarizes the whole structure in one sentence
+- [ ] 大テーマ間で粒度が意図的に非対称
+- [ ] 小テーマは「議論ポイント」、ラベルではない
+- [ ] 固有名詞依存の小テーマなし（「LayerX-style X」なし）
+- [ ] AI バイアスチェック：すべての中テーマに AI 角度があるわけではない
+- [ ] 過去データ / 隣接カンファ分布チェック完了
+- [ ] 批判的見直しループ適用（×2 最低）
+- [ ] キャッチコピーが構造全体を一文で要約
 
-## Output management
+## アウトプット管理
 
-This file is YOURS. The framework repo provides templates; your event data
-lives in your own private space.
+このファイルは **あなたのもの**。フレームワークリポはテンプレートを提供する；
+あなたのイベントデータはあなたのプライベート空間に住む。

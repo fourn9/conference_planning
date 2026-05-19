@@ -1,126 +1,121 @@
-# Glossary
+# 用語集
 
-Terms you'll see in skills, decisions, and methodology.
+スキル、decisions、methodology で見かける用語。
 
-## Core terms
+## コア用語
 
 **Matrix A**
-The 2D matrix of *company size × purpose*. Sources are IR docs, mid-term
-plans, executive interviews. Answers "what are companies of this size
-investing in?"
+*企業規模 × 目的* の 2D マトリクス。ソースは IR 文書、中期計画、経営層インタビュー。
+「この規模の企業は何に投資しているか？」に答える。
 
 **Matrix B**
-The 2D matrix of *job × purpose*. Sources are tech blogs, conference talks,
-podcasts. Answers "what do engineers in this job care about?"
+*職種 × 目的* の 2D マトリクス。ソースは技術ブログ、カンファレンス登壇、ポッドキャスト。
+「この職種のエンジニアは何を気にしているか？」に答える。
 
-**Purpose axis (P1-P6)**
-Six default purposes a company is pursuing for any given product:
+**目的軸（P1-P6）**
+プロダクトに対して企業が追求している 6 つのデフォルト目的：
 
-- P1: New product launch (0→1, MVP, PMF exploration)
-- P2: Scaling an existing product (1→N, scalability)
-- P3: Multi-service integration (M&A, internal consolidation, platforming)
-- P4: Modernization (legacy modernization, the 7Rs)
-- P5: AI add-on (adding AI to existing products, architecture preserved)
-- P6: AI-native (rebuilding with AI as the core, or starting AI-first)
+- P1：新規プロダクト立ち上げ（0→1、MVP、PMF 探索）
+- P2：既存プロダクトのスケール（1→N、スケーラビリティ）
+- P3：マルチサービス統合（M&A、社内統合、プラットフォーム化）
+- P4：モダナイゼーション（レガシーモダナイゼーション、7R）
+- P5：AI 組み込み（既存アーキ維持で AI 追加）
+- P6：AI ネイティブ（AI を中核に再構築、または AI ファーストで開始）
 
-**Activity level (◎○△×)**
-Marks used in Matrix A to indicate how active a size segment is in each purpose:
-- ◎ Main battlefield (explicit investment, executive commitment)
-- ○ Sub-battlefield (in-progress at some BUs or in recent press)
-- △ Limited (early exploration)
-- × Not applicable (rare given business profile)
+**活動レベル（◎○△×）**
+Matrix A で、各規模セグメントが各目的にどれくらい活発かを示すマーク：
+- ◎ 主戦場（明示的な投資、経営層コミット）
+- ○ サブ戦場（一部 BU で進行、または近年のプレスで主軸）
+- △ 限定的（早期探索）
+- × 該当少（事業特性上ほぼ発生しない）
 
-## Structural concepts
+## 構造的コンセプト
 
-**Audience-shape clustering**
-Phase 4-c. Group topics not by topic similarity but by *who would show up*
-(which size × job combination has the same temperature for that topic).
+**audience-shape クラスタリング**
+Phase 4-c。トピックを類似性ではなく、*誰が参加するか* で束ねる（同じ温度を持つ
+規模 × 職種の組み合わせ）。
 
-**Cross-cutting theme**
-A topic that appears across multiple cells in Matrix B (multiple jobs × multiple
-purposes). These become candidate session themes.
+**クロスカットテーマ**
+Matrix B の複数セル（複数職種 × 複数目的）に出現するトピック。
+これらが候補セッションテーマになる。
 
-**Top / Mid / Sub theme**
-The three-level theme hierarchy produced in Phase 4.6.
-- Top: 3-5 high-level themes (strategy, implementation, people, other)
-- Mid: 2-6 themes per top (granularity varies on purpose — see DESIGN.md)
-- Sub: 3-5 "discussion points" per mid
+**大／中／小テーマ**
+Phase 4.6 で作る 3 階層テーマ構造。
+- 大：3〜5 のハイレベルテーマ（戦略、実装、組織、その他）
+- 中：大テーマあたり 2〜6（粒度は目的次第で異なる — DESIGN.md 参照）
+- 小：中テーマあたり 3〜5 の「議論ポイント」
 
-**Tagline**
-A one-sentence summary of the conference, finalized in Phase 4.6. Anchors
-all subsequent communication.
+**キャッチコピー**
+カンファレンスを一文で表すサマリ。Phase 4.6 で最終化。
+その後のすべてのコミュニケーションのアンカーになる。
 
-## Validation concepts
+## 検証コンセプト
 
-**Hard gates (G1-G7)**
-The seven gates every research candidate must pass before adoption. See
-`skills/validation/hardgate-evaluation/skill.md`.
+**ハードゲート（G1-G7）**
+すべてのリサーチ候補が採用前に通過しなければならない 7 つのゲート。
+`skills/validation/hardgate-evaluation/skill.md` を参照。
 
-**Critical review loop**
-"Is this really correct?" applied at least twice to every structured artifact.
-Catches AI bias, uniform-granularity errors, same-company concentration.
+**批判的見直しループ**
+構造化された成果物に対して「本当にそうか？」を最低 2 回適用する。
+AI バイアス、均等粒度エラー、同一企業集中を捉える。
 
-**Adjacent conference analysis**
-A "no past data" alternative input: collect session lists from 2-4 conferences
-in your domain or adjacent, categorize by genre, use as a distribution proxy.
+**隣接カンファレンス分析**
+「過去データなし」の代替入力：領域内または隣接領域から 2〜4 カンファレンスのセッション
+リストを収集、ジャンル別にカテゴリ分けし、分布の代理として使う。
 
-**Matrix B genre aggregation**
-Another "no past data" alternative: aggregate the "things to explore" entries
-across all Matrix B cells, grouped by genre.
+**Matrix B ジャンル集計**
+別の「過去データなし」代替：Matrix B 全セルにわたる「知りたいこと」エントリを
+ジャンル別にグループ化して集計。
 
-## Process concepts
+## プロセスコンセプト
 
-**ADR (Architecture Decision Record)**
-A markdown file documenting *why* a methodology choice was made. Located in
-`decisions/`.
+**ADR（Architecture Decision Record）**
+方法論判断の *なぜ* を文書化する markdown ファイル。`decisions/` にあり。
 
-**Decisions log**
-A timeline of small decisions and discoveries. Located in `decisions-log.md`
-(auto-created in your working directory). Promotes to ADR when patterns
-emerge.
+**判断ログ**
+小さな判断と発見のタイムライン。`decisions-log.md`（あなたの作業ディレクトリに
+自動作成）にあり。パターンが見えてきたら ADR に昇格する。
 
 **Phase Z**
-A reusability checklist for adapting this framework to a *new* conference.
-See `methodology/conference-planning-framework.md`.
+このフレームワークを *新しい* カンファレンスに適応する再利用チェックリスト。
+`methodology/conference-planning-framework.md` を参照。
 
-## Sponsor / speaker concepts
+## スポンサー／登壇者コンセプト
 
-**Sponsor likelihood check**
-A pre-acceptance filter for special-talk speaker candidates: does the
-candidate's company post jobs on your sponsor judgement source? If yes,
-they're better as a sponsor session, not a special talk.
+**スポンサー可能性チェック**
+特別登壇候補の事前フィルタ：候補者の所属企業があなたのスポンサー判定先で求人を出しているか？
+出していれば、特別登壇よりスポンサーセッションの方が良い候補。
 
-**Same-company concentration**
-Failure pattern #13. When candidate research keeps returning the same 2-3
-companies, you've found a bias, not the truth.
+**同一企業集中**
+失敗パターン #13。候補リサーチが同じ 2〜3 社を返し続ける場合、それはバイアスであって
+真実ではない。
 
-**Pre-existing platform conflict**
-A filter against accepting speakers from companies that directly compete with
-the conference host's primary business.
+**既存プラットフォーム競合**
+カンファレンス主催者の主事業と直接競合する企業から登壇者を受け入れることへのフィルタ。
 
-## Specialized roles (defaults in Phase 3)
+## 特化した役割（Phase 3 のデフォルト）
 
-- **BE / FS**: Backend engineer / Full-stack engineer
-- **TL**: Tech lead
-- **EM**: Engineering manager
-- **VPoE**: VP of Engineering
-- **SRE**: Site reliability engineer
-- **Infra**: Infrastructure engineer
-- **Security**: Security engineer
-- **Data**: Data engineer / data platform engineer
-- **CTO**: Chief Technology Officer (typically excluded from Matrix B, kept
-  for Matrix A and persona work — see `decisions/0002`)
+- **BE / FS**：バックエンドエンジニア / フルスタックエンジニア
+- **TL**：テックリード
+- **EM**：エンジニアリングマネージャー
+- **VPoE**：VP of Engineering
+- **SRE**：サイト信頼性エンジニア
+- **インフラ**：インフラエンジニア
+- **セキュリティ**：セキュリティエンジニア
+- **データ**：データエンジニア / データプラットフォームエンジニア
+- **CTO**：Chief Technology Officer（通常 Matrix B から除外、Matrix A とペルソナで扱う —
+  `decisions/0002` 参照）
 
-## Terms you might encounter from the source domain
+## ソース領域で見るかもしれない用語
 
-The framework was distilled from a software architecture conference project,
-so you'll occasionally see references to:
+このフレームワークはソフトウェアアーキテクチャカンファレンスプロジェクトから蒸留されたため、
+時折以下への言及が見られる：
 
-- Modular monolith vs. microservices
-- Adaptive function / fitness function
+- モジュラモノリス vs マイクロサービス
+- 適応関数 / フィットネス関数
 - Inverse Conway maneuver
 - Team Topologies
-- Domain-Driven Design (DDD)
+- ドメイン駆動設計（DDD）
 - Data Mesh
 
-These are illustrative. The framework itself is domain-agnostic.
+これらは例示。フレームワーク自体は領域非依存。

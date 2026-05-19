@@ -5,144 +5,140 @@ prerequisites: [phase-1-axis-definition, phase-2-matrix-a]
 estimated_time: 3-5 hours
 ---
 
-# Skill: Phase 3 — Matrix B Creation (Job × Purpose)
+# スキル：Phase 3 — Matrix B 作成（職種 × 目的）
 
-## Purpose
+## 目的
 
-Build the 2D matrix of *job × purpose* — 42 cells (7 jobs × 6 purposes), each
-containing a four-section structure (issue / background / reason /
-things-to-explore) sourced from first-hand engineering output.
+*職種 × 目的* の 2D マトリクスを構築する — 42 セル（7 職種 × 6 目的）、
+各セルに 4 セクション構造（課題 / 背景 / 理由 / 知りたいこと）を当事者エンジニアの
+アウトプットから引き出す。
 
-## When to call this skill
+## このスキルを呼び出すとき
 
-- Phases 1 and 2 are `completed`
-- `conference-planning.yml` shows `phase_3_matrix_b: pending`
+- Phase 1 と Phase 2 が `completed`
+- `conference-planning.yml` に `phase_3_matrix_b: pending`
 
-## Steps (for the agent)
+## 手順（エージェント向け）
 
-### Step 3.1: Per-job claude.ai research prompts
+### Step 3.1：職種別の claude.ai リサーチプロンプト
 
-Generate one prompt per job (7 jobs total). The agent uses this template:
+職種ごとに 1 つのプロンプトを生成（7 職種で計 7 プロンプト）。エージェントは以下のテンプレを使う：
 
 ```
-# [Conference name] — Matrix B research for job: [Job name]
+# [カンファレンス名] — Matrix B リサーチ：職種 [職種名]
 
-## Goal
-For [Job name], identify the most-cited current issues, contexts, and
-"things to explore" across P1-P6 purposes, using first-hand engineer output.
+## 目的
+[職種名] について、P1-P6 目的にわたって最もよく言及される現在の課題、文脈、
+「知りたいこと」を、当事者エンジニアのアウトプットから特定する。
 
-## Source priority (highest to lowest)
-1. First-hand author (personal blog, conference deck where they were the
-   author, podcast where they're the guest)
-2. Company tech blog with explicit author attribution
-3. Books / talks
-4. Industry reports (last resort, marked as such)
+## ソース優先順位（高い順）
+1. 当事者の本人発信（個人ブログ、登壇者本人としてのスライド、ゲスト出演ポッドキャスト）
+2. 企業技術ブログで著者明示あり
+3. 書籍 / 登壇
+4. 業界レポート（最終手段、その旨明示）
 
-## Hard gates (G1-G7) for source acceptance
-G1: Author's job is explicitly identifiable (matches [Job name])
-G2: Output dated 2024-01 or later
-G3: Content reflects first-hand experience (not concept articles)
-G4: URL is verifiable and quote can be reproduced
-G5: Strictly applicable to [Job name] (adjacent jobs not acceptable for this cell)
-G6: Content beyond title (substance, not branding)
-G7: Contextual match with the purpose category (not just keyword)
+## ソース採用のハードゲート（G1-G7）
+G1：著者の職種が明示的に識別可能（[職種名] に一致）
+G2：アウトプットが 2024-01 以降
+G3：内容が当事者経験を反映（概念記事ではない）
+G4：URL が検証可能で引用が再現できる
+G5：[職種名] に厳密適合（隣接職種はこのセルでは不可）
+G6：タイトルを超えたコンテンツ（実質、ブランディングではない）
+G7：目的カテゴリと文脈的一致（キーワードではない）
 
-## Output structure per cell (P1 to P6)
-Issues (What — observed gaps):
+## セルごと（P1〜P6）の出力構造
+課題（What — 観察された事象・ギャップ）：
 1. ...
 2. ...
 3. ...
 
-Background (Where / When / How — factual context):
-1. (background of issue 1)
+背景（Where / When / How — 事実としての文脈）：
+1. （課題 1 の背景）
 2. ...
 3. ...
 
-Reasons (Why — hypotheses):
+理由（Why — 仮説）：
 1. ...
 2. ...
 3. ...
 
-Things to explore (= session theme seeds):
+知りたいこと（= セッションテーマ素材）：
 1. ...
 2. ...
 3. ...
 
-Active scope: which size segments mostly apply (from Matrix A)
+該当する規模：Matrix A から判定
 
-Reference URLs (G1-G7 passing only):
-- [Title] | YYYY-MM-DD | URL | author / cited quote
+参考 URL（G1-G7 通過のみ）：
+- [タイトル] | YYYY-MM-DD | URL | 著者 / 引用
 
-## Critical rules
-- "No candidate found" is acceptable. Do not pad with weak sources.
-- One article = potentially multiple "things to explore" entries (M:N).
-- Cite the article's quote, not just the title.
-- Companies named are examples, not closed list.
+## 重要なルール
+- 「該当者なし」は許容。弱いソースで水増ししない。
+- 1 記事 = 複数「知りたいこと」（M:N）可。
+- タイトルではなく記事の引用を明示。
+- 言及される企業は例示であり、closed list ではない。
 ```
 
-Generate one prompt per job. The user pastes each into claude.ai Deep
-Research mode.
+職種ごとに 1 プロンプト生成。ユーザーが claude.ai Deep Research モードに貼り付ける。
 
-### Step 3.2: Receive and integrate per-job output
+### Step 3.2：職種別アウトプットを受領・統合
 
-For each job (7 jobs):
+各職種（7 職種）について：
 
-1. Save raw output to the user's working directory
-2. Apply hard-gate filtering (`skills/validation/hardgate-evaluation/`)
-3. Format into `templates/matrix-b.md` cell structure (per cell, 4 sections)
-4. Cross-check active-scope against Matrix A
+1. 生アウトプットをユーザーの作業ディレクトリに保存
+2. ハードゲートフィルタを適用（`skills/validation/hardgate-evaluation/`）
+3. `templates/matrix-b.md` セル構造（セルあたり 4 セクション）にフォーマット
+4. Matrix A に対して該当規模をクロスチェック
 
-Adoption rate from raw research is typically 15-25%. This is normal.
+生リサーチからの採用率は通常 15-25%。これは正常。
 
-### Step 3.3: Genre distribution check (early warning)
+### Step 3.3：ジャンル分布チェック（早期警告）
 
-Aggregate "things to explore" across all 42 cells. Tally by genre (AI /
-modernization / multi-product / data / observability / security / org).
+全 42 セルにわたる「知りたいこと」を集計。ジャンル別に集計（AI / モダナイゼーション /
+マルチプロダクト / データ / 可観測性 / セキュリティ / 組織）。
 
-If AI > 60% of all entries: warn the user. Phase 4 will need to actively
-diversify.
+AI が全エントリの 60% を超えたら：ユーザーに警告。Phase 4 で意識的に多様化が必要。
 
-### Step 3.4: Update state
+### Step 3.4：状態を更新
 
 ```yaml
 phases:
   phase_3_matrix_b:
     status: completed
-    notes: "7 jobs × 6 purposes = 42 cells. Adoption rate Z%. AI overrepresentation [Y/N]."
+    notes: "7 職種 × 6 目的 = 42 セル。採用率 Z%。AI 過剰表現 [Y/N]。"
 ```
 
-Log to `decisions-log.md`.
+`decisions-log.md` にログ。
 
-### Step 3.5: Flag for internal validation
+### Step 3.5：内部検証用にフラグ
 
-Identify 3-5 cells where hypotheses feel weakest. These become priority
-targets for Phase 4.5 internal hearing.
+仮説が最も弱く感じる 3〜5 セルを特定。これらが Phase 4.5 内部ヒアリングの優先対象。
 
-## Templates used
+## 使うテンプレート
 
 - `templates/matrix-b.md`
 
-## Validation
+## 検証
 
-- [ ] All 42 cells attempted ("no candidate" acceptable)
-- [ ] Hard gates G1-G7 applied to every URL
-- [ ] No adjacent-job leakage (security article in BE/FS row, etc.)
-- [ ] Same-company concentration < 30%
-- [ ] Genre distribution check (no extreme AI-bias)
-- [ ] Numbering consistency (issue n ↔ background n ↔ reason n ↔ explore n)
+- [ ] 42 セルすべて試行（「該当なし」許容）
+- [ ] すべての URL にハードゲート G1-G7 適用
+- [ ] 隣接職種のリークなし（BE/FS 行のセキュリティ記事 等）
+- [ ] 同一企業集中 < 30%
+- [ ] ジャンル分布チェック（極端な AI バイアスなし）
+- [ ] 番号付き対応の一貫性（課題 n ↔ 背景 n ↔ 理由 n ↔ 知りたい n）
 
-## Related
+## 関連
 
-- ADR: `decisions/0003-matrix-b-research-hardgate-and-process.md`
-- ADR: `decisions/0002-3d-research-framework.md`
-- Methodology: `methodology/conference-planning-framework.md` (Phase 3)
-- Validation: `skills/validation/hardgate-evaluation/`
-- Next skill: `skills/phase-4-core-themes/`
+- ADR：`decisions/0003-matrix-b-research-hardgate-and-process.md`
+- ADR：`decisions/0002-3d-research-framework.md`
+- 方法論：`methodology/conference-planning-framework.md`（Phase 3）
+- 検証：`skills/validation/hardgate-evaluation/`
+- 次スキル：`skills/phase-4-core-themes/`
 
-## Failure patterns to watch
+## 注意すべき失敗パターン
 
-- Method-name keyword searches return concept articles (#11)
-- Job-category boundary breaks (adjacent jobs leak in) (#12)
-- Company-level (vs product-level) purpose judgment (#13)
-- Industry-trend articles miscounted as first-hand (#14)
-- Mixed criteria conflating activity, organization, and architectural assumptions (#15)
+- 手法名キーワード検索が概念記事を返す（#11）
+- 職種カテゴリの境界が壊れる（隣接職種がリーク）（#12）
+- 会社レベル（プロダクトレベルではなく）の目的判断（#13）
+- 業界トレンド記事を当事者発信として誤数（#14）
+- 活動／組織／アーキ前提を混在させた判定基準（#15）
