@@ -34,6 +34,9 @@
 
 **アウトプット**：5 × 6 マトリクス、活動レベルマーク（◎○△×）と参考 URL 付き。
 
+**リサーチ成果の保管**：[`research-pipeline.md`](research-pipeline.md) — claude.ai と
+Claude Code の間で Deep Research 出力を受け渡すパイプラインの参考実装。
+
 **なぜ最初に**：その後の作業すべてを、技術的な誇大宣伝ではなく実際の事業戦略に
 アンカーする。
 
@@ -58,6 +61,10 @@
 
 **検証**：G1-G7 ハードゲート（`skills/validation/hardgate-evaluation/`）。
 生リサーチからの採用率は通常 15-25%。
+
+**リサーチ成果の保管**：[`research-pipeline.md`](research-pipeline.md) — クラウド LLM 側で
+生成した raw リサーチを `00-inbox/` で受け、ハードゲートを通過したものだけを
+`01-research/` に昇格させる運用。
 
 ---
 

@@ -16,6 +16,7 @@
 - [0002 — 3D リサーチフレームワーク（規模 × 目的 × 職種）](0002-3d-research-framework.md) — 2026-05
 - [0003 — Matrix B リサーチの採否ハードゲートとプロセス規律](0003-matrix-b-research-hardgate.md) — 2026-05
 - [0004 — セッションテーマ構造化方法論](0004-session-theme-structuring.md) — 2026-05
+- [0005 — リサーチナレッジパイプライン（claude.ai ↔ Claude Code）](0005-research-knowledge-pipeline.md) — 2026-05
 
 ## 新しい ADR の作成
 
